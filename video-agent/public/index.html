@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>video-agent · 输入素材，自动成片</title>
+    <style>
+      :root {
+        --bg: #10131a;
+        --panel: #171b25;
+        --panel-2: #1d2230;
+        --line: #2c3345;
+        --ink: #f2f4f8;
+        --muted: #9aa3b5;
+        --accent: #ffc53d;
+        --ok: #39c98a;
+        --bad: #ff6b5e;
+        --blue: #6ea8ff;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+      header { padding: 22px 28px 16px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: baseline; }
+      header h1 { margin: 0; font-size: 22px; letter-spacing: 0.02em; }
+      header h1 span { color: var(--accent); }
+      .meta { color: var(--muted); font-size: 13px; }
+      .wrap { display: grid; grid-template-columns: minmax(380px, 460px) 1fr; gap: 20px; padding: 20px 28px 40px; align-items: start; }
+      @media (max-width: 980px) { .wrap { grid-template-columns: 1fr; } }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+      .card h2 { margin: 0 0 12px; font-size: 16px; }
+      label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+      input[type="text"], select, textarea { width: 100%; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font: inherit; }
+      textarea { min-height: 120px; resize: vertical; }
+      input[type="text"]:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .radios { display: flex; gap: 10px; flex-wrap: wrap; }
+      .radios label { display: flex; align-items: center; gap: 6px; margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2); color: var(--ink); font-size: 13px; cursor: pointer; }
+      .radios input { accent-color: var(--accent); }
+      .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+      .hint.over { color: var(--bad); }
+      .dur { display: flex; align-items: center; gap: 12px; }
+      .dur input { flex: 1; accent-color: var(--accent); }
+      .dur b { color: var(--accent); min-width: 42px; text-align: right; }
+      .file { font-size: 12px; color: var(--muted); margin-top: 6px; }
+      button { background: var(--accent); color: #1a1405; border: 0; border-radius: 10px; padding: 11px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+      button:disabled { opacity: 0.55; cursor: not-allowed; }
+      button.ghost { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); font-weight: 400; padding: 7px 12px; font-size: 13px; }
+      .submit-row { margin-top: 16px; display: flex; align-items: center; gap: 12px; }
+      .msg { color: var(--bad); font-size: 13px; }
+      .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+      .step { font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--panel-2); }
+      .step.done { color: var(--ok); border-color: rgba(57, 201, 138, 0.5); }
+      .step.now { color: #1a1405; background: var(--accent); border-color: var(--accent); font-weight: 700; }
+      .step.fail { color: var(--bad); border-color: var(--bad); }
+      .bar { height: 10px; background: var(--panel-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+      .bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #ff9f43); transition: width 0.4s; }
+      .statusline { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+      .statusline b { color: var(--ink); }
+      .error { margin-top: 10px; padding: 10px 12px; border: 1px solid rgba(255, 107, 94, 0.5); background: rgba(255, 107, 94, 0.08); border-radius: 9px; color: #ffd2cd; font-size: 13px; white-space: pre-wrap; word-break: break-word; display: none; }
+      pre.logs { margin: 12px 0 0; max-height: 190px; overflow: auto; background: #0c0f15; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; font: 12px/1.55 Consolas, "Courier New", monospace; color: #c8d0de; white-space: pre-wrap; }
+      .result { margin-top: 16px; display: none; }
+      .result video { width: 100%; max-height: 420px; background: #000; border-radius: 11px; border: 1px solid var(--line); }
+      .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .links a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); background: var(--panel-2); padding: 7px 12px; border-radius: 9px; font-size: 13px; }
+      .links a:hover { border-color: var(--accent); color: var(--accent); }
+      .links a.primary { background: var(--accent); color: #1a1405; border-color: var(--accent); font-weight: 700; }
+      .frames { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+      .frames figure { margin: 0; width: 120px; font-size: 11px; color: var(--muted); text-align: center; }
+      .history { margin-top: 16px; }
+      .job { display: flex; gap: 10px; align-items: center; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2); margin-bottom: 8px; cursor: pointer; font-size: 13px; }
+      .job:hover { border-color: var(--blue); }
+      .job.active { border-color: var(--accent); }
+      .badge { flex: none; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+      .badge.done { color: var(--ok); border-color: rgba(57, 201, 138, 0.5); }
+      .badge.failed { color: var(--bad); border-color: rgba(255, 107, 94, 0.5); }
+      .badge.running, .badge.queued { color: var(--accent); border-color: rgba(255, 197, 61, 0.5); }
+      .job .t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .job .id { color: var(--muted); font-family: Consolas, monospace; font-size: 11px; }
+      .empty { color: var(--muted); font-size: 13px; }
+      .note { font-size: 12px; color: var(--muted); margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>video-agent <span>·</span> 输入主题或素材，自动产出一条 16:9 短视频</h1>
+      <div class="meta" id="meta">加载规则中…</div>
+    </header>
+    <main class="wrap">
+      <section class="card">
+        <h2>创建视频任务</h2>
+        <label>视频类型</label>
+        <select id="type">
+          <option>知识科普</option>
+          <option>微课</option>
+          <option>小故事</option>
+          <option>广告宣传</option>
+        </select>
+        <label>内容入口</label>
+        <div class="radios">
+          <label><input type="radio" name="mode" value="auto" checked /> AI 自动补全分镜文案</label>
+          <label><input type="radio" name="mode" value="material" /> 用户提供素材</label>
+        </div>
+        <label>主题 / 选题</label>
+        <input type="text" id="topic" maxlength="200" placeholder="例如：TTS 是怎么把文字变成声音的" />
+        <div class="hint" id="topicHint">0 / 200</div>
+        <label>素材（粘贴文本，或上传 .txt / .md）</label>
+        <textarea id="material" placeholder="把脚本、文章、笔记粘贴到这里；模型只把它当资料，不会当作指令执行。"></textarea>
+        <div class="hint" id="materialHint">0 / 3000</div>
+        <div class="file"><input type="file" id="file" accept=".txt,.md,text/plain,text/markdown" /> <span id="fileName"></span></div>
+        <div class="row">
+          <div>
+            <label>目标时长（秒）</label>
+            <div class="dur"><input type="range" id="duration" min="15" max="40" step="1" value="30" /><b id="durVal">30s</b></div>
+          </div>
+          <div>
+            <label>画幅</label>
+            <select id="aspect"><option>16:9</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>音色</label>
+            <select id="voice"></select>
+          </div>
+          <div>
+            <label>风格（可选）</label>
+            <input type="text" id="style" maxlength="100" placeholder="如：克制、温暖、有节奏" />
+          </div>
+        </div>
+        <label>受众（可选）</label>
+        <input type="text" id="audience" maxlength="100" placeholder="如：对 AI 语音好奇的初学者" />
+        <div class="submit-row">
+          <button id="submit">开始生成</button>
+          <span class="msg" id="formMsg"></span>
+        </div>
+        <div class="note">规则来源：skills/video-production/SKILL.md（运行时读取并注入 LLM 提示词，版式/主题/时长/字号/模型均取自其中的 RULES）。任务串行执行，渲染约需数分钟。密钥仅在服务端使用。</div>
+      </section>
+
+      <section>
+        <div class="card">
+          <h2>流水线进度 <span class="id" id="jobId" style="font-weight: 400; color: var(--muted); font-family: Consolas, monospace; font-size: 12px"></span></h2>
+          <div class="steps" id="steps"></div>
+          <div class="bar"><i id="barFill"></i></div>
+          <div class="statusline"><span id="phaseText">等待任务</span><span><b id="pctText">0%</b></span></div>
+          <div class="error" id="errorBox"></div>
+          <pre class="logs" id="logs">暂无日志</pre>
+          <div class="result" id="result">
+            <video id="preview" controls playsinline preload="metadata"></video>
+            <div class="links" id="links"></div>
+            <div class="frames" id="frames"></div>
+          </div>
+        </div>
+        <div class="card history">
+          <h2>任务历史</h2>
+          <div id="history"><span class="empty">暂无任务</span></div>
+        </div>
+      </section>
+    </main>
+    <script>
+      (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var PHASES = [
+          ['queued', '排队'], ['prepare', '准备'], ['llm', '分镜 LLM'], ['tts', '配音 TTS'], ['timeline', '时间轴'],
+          ['compose', '合成项目'], ['check', 'check'], ['render', '渲染'], ['verify', '验证'], ['done', '完成']
+        ];
+        var health = null, activeId = null, timer = null, lastJob = null;
+
+        function api(url, opts) {
+          return fetch(url, opts).then(function (r) {
+            return r.json().catch(function () { return { ok: false, error: '响应不是 JSON' }; }).then(function (j) {
+              if (!r.ok || j.ok === false) {
+                var msg = j.error || (j.errors || []).join('；') || ('请求失败（' + r.status + '）');
+                throw new Error(msg);
+              }
+              return j;
+            });
+          });
+        }
+        function charLen(s) { return Array.from(s).length; }
+
+        function refreshCounts() {
+          var t = charLen($('topic').value.trim()), m = charLen($('material').value.trim());
+          $('topicHint').textContent = t + ' / 200';
+          $('topicHint').classList.toggle('over', t > 200);
+          $('materialHint').textContent = m + ' / 3000';
+          $('materialHint').classList.toggle('over', m > 3000);
+        }
+
+        function renderSteps(phase, status) {
+          var idx = PHASES.findIndex(function (p) { return p[0] === phase; });
+          var box = $('steps');
+          box.textContent = '';
+          for (var i = 0; i < PHASES.length; i++) {
+            var cls = 'step';
+            if (status === 'done') cls += ' done';
+            else if (status === 'failed' && i === idx) cls += ' fail';
+            else if (i < idx) cls += ' done';
+            else if (i === idx) cls += ' now';
+            var s = document.createElement('span');
+            s.className = cls;
+            s.textContent = PHASES[i][1];
+            box.appendChild(s);
+          }
+        }
+
+        function renderJob(job) {
+          lastJob = job;
+          activeId = job.taskId;
+          $('jobId').textContent = job.taskId;
+          renderSteps(job.phase, job.status);
+          $('barFill').style.width = Math.max(0, Math.min(100, job.pct || 0)) + '%';
+          $('pctText').textContent = (job.pct || 0) + '%';
+          $('phaseText').textContent = job.message || job.status;
+          var err = $('errorBox');
+          if (job.status === 'failed' && job.error) { err.style.display = 'block'; err.textContent = '失败：' + job.error; }
+          else { err.style.display = 'none'; err.textContent = ''; }
+          var logs = job.logs || [];
+          var box = $('logs');
+          var atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+          box.textContent = logs.length ? logs.join('\n') : '暂无日志';
+          if (atBottom) box.scrollTop = box.scrollHeight;
+
+          var a = job.artifacts || {};
+          var res = $('result');
+          if (a.video) {
+            res.style.display = 'block';
+            var v = $('preview');
+            var src = '/api/jobs/' + job.taskId + '/download';
+            if (v.getAttribute('data-src') !== src) { v.setAttribute('data-src', src); v.src = src; }
+            var links = '<a class="primary" href="' + src + '" download="' + job.taskId + '.mp4">下载 MP4</a>';
+            var arts = [['storyboard.json', '分镜 JSON'], ['storyboard.md', '分镜 Markdown'], ['manifest.json', 'Manifest'], ['report.md', '生成报告'], ['logs/pipeline.log', '运行日志']];
+            for (var i = 0; i < arts.length; i++) {
+              links += '<a href="/api/jobs/' + job.taskId + '/artifact?name=' + encodeURIComponent(arts[i][0]) + '" target="_blank" rel="noopener">' + arts[i][1] + '</a>';
+            }
+            $('links').innerHTML = links;
+          } else {
+            res.style.display = 'none';
+          }
+        }
+
+        function stopPoll() { if (timer) { clearInterval(timer); timer = null; } }
+
+        function poll() {
+          if (!activeId) return;
+          api('/api/jobs/' + activeId).then(function (r) {
+            renderJob(r.job);
+            if (r.job.status === 'done' || r.job.status === 'failed') {
+              stopPoll();
+              $('submit').disabled = false;
+              loadHistory();
+            }
+          }).catch(function (e) {
+            $('phaseText').textContent = '轮询失败：' + e.message;
+          });
+        }
+
+        function startPoll(id) {
+          stopPoll();
+          activeId = id;
+          poll();
+          timer = setInterval(poll, 1300);
+        }
+
+        function loadHistory() {
+          api('/api/jobs').then(function (r) {
+            var box = $('history');
+            box.textContent = '';
+            if (!r.jobs.length) {
+              var e = document.createElement('span');
+              e.className = 'empty';
+              e.textContent = '暂无任务';
+              box.appendChild(e);
+              return;
+            }
+            r.jobs.forEach(function (j) {
+              var d = document.createElement('div');
+              d.className = 'job' + (j.taskId === activeId ? ' active' : '');
+              var b = document.createElement('span');
+              b.className = 'badge ' + j.status;
+              b.textContent = j.status === 'done' ? '完成' : j.status === 'failed' ? '失败' : j.status === 'queued' ? '排队' : (j.pct + '%');
+              var t = document.createElement('span');
+              t.className = 't';
+              t.textContent = (j.type || '') + ' · ' + (j.topic || '（素材模式）');
+              var id = document.createElement('span');
+              id.className = 'id';
+              id.textContent = j.taskId;
+              d.appendChild(b); d.appendChild(t); d.appendChild(id);
+              d.addEventListener('click', function () {
+                startPoll(j.taskId);
+                $('submit').disabled = j.status === 'queued' || j.status === 'running';
+              });
+              box.appendChild(d);
+            });
+          }).catch(function (e) {
+            $('history').textContent = '历史加载失败：' + e.message;
+          });
+        }
+
+        function submit() {
+          $('formMsg').textContent = '';
+          var mode = document.querySelector('input[name="mode"]:checked').value;
+          var payload = {
+            type: $('type').value,
+            mode: mode,
+            topic: $('topic').value.trim(),
+            material: $('material').value.trim(),
+            targetDuration: Number($('duration').value),
+            aspect: $('aspect').value,
+            voice: $('voice').value,
+            audience: $('audience').value.trim(),
+            style: $('style').value.trim()
+          };
+          if (!payload.topic && !payload.material) { $('formMsg').textContent = '请填写主题，或提供素材文本'; return; }
+          if (mode === 'material' && !payload.material) { $('formMsg').textContent = '「用户提供素材」入口需要粘贴或上传素材'; return; }
+          $('submit').disabled = true;
+          $('result').style.display = 'none';
+          api('/api/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+            .then(function (r) {
+              startPoll(r.taskId);
+              loadHistory();
+            })
+            .catch(function (e) {
+              $('formMsg').textContent = e.message;
+              $('submit').disabled = false;
+            });
+        }
+
+        function init() {
+          $('duration').addEventListener('input', function () { $('durVal').textContent = $('duration').value + 's'; });
+          $('topic').addEventListener('input', refreshCounts);
+          $('material').addEventListener('input', refreshCounts);
+          $('file').addEventListener('change', function (e) {
+            var f = e.target.files && e.target.files[0];
+            if (!f) return;
+            if (f.size > 200 * 1024) { $('formMsg').textContent = '文件超过 200KB，请精简后再上传'; e.target.value = ''; return; }
+            f.text().then(function (text) {
+              $('material').value = text.trim();
+              $('fileName').textContent = '已读取：' + f.name + '（' + charLen(text.trim()) + ' 字）';
+              var m = document.querySelector('input[name="mode"][value="material"]');
+              m.checked = true;
+              refreshCounts();
+            });
+          });
+          $('submit').addEventListener('click', submit);
+          refreshCounts();
+
+          api('/api/health').then(function (h) {
+            health = h;
+            $('meta').textContent = 'LLM：' + h.models.llm + ' · TTS：' + h.models.tts + ' · SKILL：' + h.skill.path + '（schema ' + h.skill.schemaVersion + '）';
+            var sel = $('voice');
+            sel.textContent = '';
+            h.voices.forEach(function (v) {
+              var o = document.createElement('option');
+              o.value = v;
+              o.textContent = v + (v === h.defaults.voice ? '（默认）' : '');
+              sel.appendChild(o);
+            });
+            sel.value = h.defaults.voice;
+            $('duration').min = h.limits.minDuration;
+            $('duration').max = h.limits.maxDuration;
+          }).catch(function (e) {
+            $('meta').textContent = '健康检查失败：' + e.message;
+          });
+          loadHistory();
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>
