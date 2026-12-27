@@ -1,7 +1,7 @@
 # 分镜脚本 · 01-skill-demo（完整版 3:46）
 
 > **片名**：《用灭霸做灭霸视频》——从漫威霸主到「灭霸的霸爸爸是灭建国」，再到用 AI 做出一条灭霸小剧场
-> **题材**：知识科普（现象钩子 → 梗科普 → AI 实操教学） · **画幅**：16:9 / 1920×1080 / 30fps · **时长**：225.91s（3 分 46 秒） · **旁白**：`longanlingxin_v3.1`（`qwen-audio-3.1-tts-plus`，speed 1.08，逐镜 TTS）
+> **题材**：知识科普（现象钩子 → 梗科普 → AI 实操教学） · **画幅**：16:9 / 1920×1080 / 30fps · **时长**：225.91s（3 分 46 秒） · **旁白**：`longanlingxin_v3.1`（`qwen-audio-3.1-tts-plus`，speed 1.08，逐镜 TTS） · **音乐/音效**：科普向 BGM《Carefree》（CC BY 3.0）+ 71 处音效（详见音画同步规范）
 > **来源**：用户《用灭霸做灭霸视频-分镜脚本.docx》29 镜原案（约 3:46）；按用户反馈重写开头钩子为「漫威高高在上的灭霸 → 被谐音梗《灭霸的霸爸爸是灭建国》带火 → 各种灭霸小剧场刷不完」，并完整使用用户重命名后的 `视频素材/` 5 个文件。
 > **视觉**：漫画分镜海报——深紫墨底 `#140b20`、暖白大字 `#f7f1e3`、金色重点 `#ffc53d`、紫色块 `#7c4dff`、硬边投影；中文用本机 Microsoft YaHei（`@font-face local`，不联网）。
 > **机读版**：同目录 `01-skill-demo.json`（时间轴与 `video-projects/01-skill-demo/index.html` 逐项一致）；工程由 `video-projects/01-skill-demo/tools/*.cjs` 程序化生成。
@@ -57,7 +57,8 @@
 - 23 个旁白镜用 `node qwen-tts.mjs` 逐镜合成到 `video-projects/01-skill-demo/assets/audio/sNN.wav`，`ffprobe` 实测时长写入 `tools/audio-meta.json`；镜头时长 = 前 0.25s 留白 + 实测音频时长 + 尾部 0.3s（最短 2.7s）；5 个素材镜时长 = 素材实际时长；末镜 s29 延长至 3.2s 收尾定格。
 - 每条字幕按中文标点切为 1–4 组（每组 ≤18 字），组内起止时间按字数比例分配到音频区间；字幕在画面底部居中（bottom 84px）、44px 白字 + 半透明黑底；切换先隐后显避免叠字。
 - 画面重点（高亮下划线、要点卡点亮、发送点击、素材切换）用 `tAt` / `tPhrase` 对齐字幕分句起点，随旁白逐步出现。
-- 音效来自 media-use 内置 Pixabay 库（见 `assets/sfx/CREDITS.md`）：whoosh 用于切场/素材入场、pop 用于点评/导出、click 用于发送/导出点击、impact 用于结尾「下课」，全部压在旁白之下。
+- 音效来自 media-use 内置 Pixabay 库（见 `assets/sfx/CREDITS.md`），共 71 处（旧 18 + 新增 53）：whoosh 用于切场/素材入场、pop 用于点评/导出/小剧场、click 用于发送/导出点击、impact 用于结尾「下课」；新增 chime（通过/完成）、click-soft（要点与公式词块）、typing/key-press（三回合打字机）、sparkle（宝石/流量密码/金光）、ping/notification（标题落定/发送等待/导出）、glitch-1（谐音梗爆火）、error（「第二句被切掉」）、riser（10 秒上升顶到 s29 揭晓），音量 0.08–0.18 压在旁白之下。
+- 科普向 BGM：Kevin MacLeod《Carefree》（CC BY 3.0，见 `assets/music/CREDITS.md`），由 `tools/build-bgm.cjs` 剪成 225.9667s 的 BGM 床 `assets/music/carefree-bed.mp3`：只在 6 个非素材区间以 0.30 增益铺底（旁白下约 −33 dB），s29 抬至 0.55，5 段素材原声区间完全静音（−91 dB），不叠素材原声、不抢旁白。
 
 ## 素材与授权
 
@@ -69,7 +70,8 @@
 | `视频素材/圣诞素材3.mp4` | 用户提供（灵光 AI 生成，8.04s） | s23 | 用户自有素材；转码为 `assets/video/xmas3.mp4` |
 | `视频素材/成片（剪辑后）.mp4` | 用户提供（剪映拼接成片，24.78s） | s27 | 用户自有素材；转码为 `assets/video/final24.mp4` |
 | 图解 / 角色 / 印章 / 播放器 UI | HTML/CSS/SVG 自绘 | 其余镜头 | 原创，无外部图片 |
-| 音效 | media-use skill 内置 Pixabay 素材 | 切场 / 角标 / 点击 / 结尾 | Pixabay Content License（可商用、免署名，CREDITS 已随片保留） |
+| 音效（14 种 71 处） | media-use skill 内置 Pixabay 素材 | 切场 / 角标 / 点击 / 打字机 / 提示 / 结尾 | Pixabay Content License（可商用、免署名，CREDITS 已随片保留） |
+| 科普向 BGM | Kevin MacLeod《Carefree》，Wikimedia Commons / Openverse | 01 非素材区间的纯音乐铺底 | **CC BY 3.0（公开发布需署名）**，署名行见 `assets/music/CREDITS.md` |
 | 字体 | 本机 Microsoft YaHei | 全片中文 | 本机 `@font-face local`，不使用在线字体 |
 
 ## 迭代记录（自评四维度）
@@ -86,5 +88,10 @@
 3. 完整教学闭环：s08 三步流程、s09 铁律（8 秒=1 镜 1 句台词，第二句被切掉）；三轮实操各 5 镜（s10–s14、s15–s19、s20–s24）：提示词打字机 → 划重点 → 点发送等待 → 对应素材②③④完整 8.04s 原声 → 一句点评；随后 s25 剪映轨道拼接 + 音量 30% + 自动字幕 + 导出 1080P、s26 导出成功、s27 成片⑤完整 24.78s 播放器（三段刻度进度条）、s28 五词公式收束、s29「下课」彩蛋。
 4. 5 段素材全部完整播放并保留原声，位置为 s05 素材①（钩子版）、s13 素材②（圣诞1）、s18 素材③（圣诞2）、s23 素材④（圣诞3）、s27 成片⑤（24.78s）；总素材时长 56.94s。
 5. check 修复：s01 补 `id="s01-glabel"` 消除 GSAP 空目标警告；s29 教棍旋转改用 `svgOrigin` 并允许 SVG 溢出，Layout 0 warning；s29 时长 2.8→3.2s 缓解结尾读秒。最终 `check` 结果：Lint/Runtime/Layout/Motion/Contrast/Craft/Audio 全部 0 error（Craft 仍有 20 条 `line_unread` 短字幕/短文案停留提示、Runtime 有 1 条根级音频 `clip_media_fit` 误报、Lint 有 29 条本机字体 `font_face_local_only` 提示，均为 warning/info）。
+
+**迭代 3（2026-12-28 音频增强：按用户反馈「只有人声有些枯燥，加一点有趣的音效和科普向的纯音乐」）**
+1. 新增科普向 BGM：Kevin MacLeod《Carefree》（CC BY 3.0）→ `assets/music/carefree.ogg`，`tools/build-bgm.cjs` 生成 225.9667s 的 `assets/music/carefree-bed.mp3`，只在 6 个非素材区间铺底（旁白下约 −33 dB，s29 抬高至约 −31 dB），5 段素材原声区间 −91 dB 全静音。
+2. 音效从 18 处扩到 71 处（保留旧 18 + 新增 53，新增 10 种）：click-soft 23、typing 7、chime 6、sparkle 5、ping 4、notification 3、glitch-1/error/key-press/riser/pop 各 1；按画面动作与旁白分句对位；自动分配到 Studio 4–7 轨，避免 `duplicate_audio_track`。
+3. 画面与 29 镜时间轴未改动、未重渲染画面；重跑 `check` 仍 0 error（warning 数量与类型同迭代 2）；重新混音 100 轨（23 旁白 + 71 音效 + 1 BGM + 5 素材原声）并 mux：size 42,021,839 B、225.966667s、整体 mean −23.6 dB / max −2.7 dB（无削波），5 段素材区段 mean 与首版完全一致（证明原声未被叠加）。
 
 详细实测证据见 `deliverables/report-01.md`。

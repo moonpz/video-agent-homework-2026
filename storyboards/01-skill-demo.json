@@ -21,6 +21,40 @@
     "green": "#3ddc97",
     "font": "Microsoft YaHei（本机 @font-face local）"
   },
+  "audio": {
+    "narration": "23 段百炼 TTS（qwen-audio-3.1-tts-plus / longanlingxin_v3.1，speed 1.08）",
+    "bgm": {
+      "file": "assets/music/carefree-bed.mp3",
+      "title": "Carefree",
+      "creator": "Kevin MacLeod",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=88991467",
+      "usage": "科普向轻快纯音乐铺底：旁白下约 -33dB；5 段用户素材原声区间完全静音；s29 收尾抬高并淡出"
+    },
+    "sfx": {
+      "cues": 71,
+      "newCues": 53,
+      "library": "Pixabay / media-use 内置音效库",
+      "credits": "assets/sfx/CREDITS.md",
+      "types": [
+        "whoosh-short",
+        "pop",
+        "click",
+        "impact-bass-1",
+        "chime",
+        "notification",
+        "ping",
+        "sparkle",
+        "click-soft",
+        "typing",
+        "key-press",
+        "riser",
+        "glitch-1",
+        "error"
+      ]
+    },
+    "materialOriginalAudio": "5 段素材完整播放、保留原声、不叠旁白与 BGM"
+  },
   "shots": [
     {
       "id": "s01",

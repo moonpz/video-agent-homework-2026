@@ -35,7 +35,7 @@ console.log('TOTAL video', TOTAL);
 const html = fs.readFileSync(path.join(PROJ, 'index.html'), 'utf8');
 const tracks = [];
 for (const m of html.matchAll(/<audio [^>]*src="([^"]+)"[^>]*data-start="([^"]+)"[^>]*data-duration="([^"]+)"[^>]*data-track-index="([^"]+)"[^>]*data-volume="([^"]+)"/g)) {
-  tracks.push({ src: m[1], start: +m[2], dur: +m[3], vol: +m[5], kind: m[4] === '1' ? 'vo' : 'sfx' });
+  tracks.push({ src: m[1], start: +m[2], dur: +m[3], vol: +m[5], kind: m[4] === '1' ? 'vo' : m[4] === '3' ? 'bgm' : 'sfx' });
 }
 for (const s of sb.shots.filter((x) => x.material)) {
   tracks.push({ src: s.material.projectFile, start: +s.start, dur: +s.material.duration, vol: 1, kind: 'material' });
@@ -47,7 +47,7 @@ for (const t of tracks) {
   t.start = +(t.start + p.shift).toFixed(6);
 }
 tracks.sort((a, b) => a.start - b.start);
-console.log('tracks', tracks.length, 'vo', tracks.filter((t) => t.kind === 'vo').length, 'sfx', tracks.filter((t) => t.kind === 'sfx').length, 'material', tracks.filter((t) => t.kind === 'material').length);
+console.log('tracks', tracks.length, 'vo', tracks.filter((t) => t.kind === 'vo').length, 'sfx', tracks.filter((t) => t.kind === 'sfx').length, 'bgm', tracks.filter((t) => t.kind === 'bgm').length, 'material', tracks.filter((t) => t.kind === 'material').length);
 
 const inputs = [];
 const filters = [];

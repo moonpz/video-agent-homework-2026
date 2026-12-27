@@ -11,7 +11,7 @@
       {
         "code": "composition_file_too_large",
         "severity": "warning",
-        "message": "This HTML composition file has 355 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "message": "This HTML composition file has 411 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\01-skill-demo\\index.html",
@@ -500,7 +500,7 @@
       {
         "code": "clip_media_fit",
         "severity": "warning",
-        "message": "41 media element(s) failed to load (vo-s01, vo-s02, vo-s03, vo-s04, vo-s06, vo-s07, vo-s08, vo-s09, vo-s10, vo-s11, vo-s12, vo-s14, vo-s15, vo-s16, vo-s17, vo-s19, vo-s20, vo-s21, vo-s22, vo-s24, vo-s25, vo-s26, vo-s28, sfx-whoosh-short-1, sfx-whoosh-short-2, sfx-whoosh-short-3, sfx-whoosh-short-4, sfx-whoosh-short-5, sfx-whoosh-short-6, sfx-whoosh-short-7, sfx-whoosh-short-8, sfx-whoosh-short-9, sfx-pop-10, sfx-pop-11, sfx-pop-12, sfx-pop-13, sfx-click-14, sfx-click-15, sfx-click-16, sfx-click-17, sfx-impact-bass-1-18), so their slot vs. source fit was not checked. A longer --timeout will not help: check that the source exists and plays in Chrome.",
+        "message": "95 media element(s) failed to load (vo-s01, vo-s02, vo-s03, vo-s04, vo-s06, vo-s07, vo-s08, vo-s09, vo-s10, vo-s11, vo-s12, vo-s14, vo-s15, vo-s16, vo-s17, vo-s19, vo-s20, vo-s21, vo-s22, vo-s24, vo-s25, vo-s26, vo-s28, sfx-whoosh-short-1, sfx-whoosh-short-2, sfx-whoosh-short-3, sfx-whoosh-short-4, sfx-whoosh-short-5, sfx-whoosh-short-6, sfx-whoosh-short-7, sfx-whoosh-short-8, sfx-whoosh-short-9, sfx-pop-10, sfx-pop-11, sfx-pop-12, sfx-pop-13, sfx-click-14, sfx-click-15, sfx-click-16, sfx-click-17, sfx-impact-bass-1-18, sfx-ping-19, sfx-sparkle-20, sfx-notification-21, sfx-glitch-1-22, sfx-click-soft-23, sfx-click-soft-24, sfx-click-soft-25, sfx-click-soft-26, sfx-pop-27, sfx-notification-28, sfx-chime-29, sfx-ping-30, sfx-sparkle-31, sfx-click-soft-32, sfx-click-soft-33, sfx-click-soft-34, sfx-chime-35, sfx-error-36, sfx-typing-37, sfx-typing-38, sfx-key-press-39, sfx-click-soft-40, sfx-click-soft-41, sfx-click-soft-42, sfx-ping-43, sfx-chime-44, sfx-typing-45, sfx-typing-46, sfx-sparkle-47, sfx-click-soft-48, sfx-click-soft-49, sfx-click-soft-50, sfx-chime-51, sfx-typing-52, sfx-typing-53, sfx-sparkle-54, sfx-ping-55, sfx-click-soft-56, sfx-click-soft-57, sfx-click-soft-58, sfx-click-soft-59, sfx-chime-60, sfx-click-soft-61, sfx-typing-62, sfx-notification-63, sfx-sparkle-64, sfx-click-soft-65, sfx-click-soft-66, sfx-click-soft-67, sfx-click-soft-68, sfx-click-soft-69, sfx-riser-70, sfx-chime-71, bgm-main), so their slot vs. source fit was not checked. A longer --timeout will not help: check that the source exists and plays in Chrome.",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",

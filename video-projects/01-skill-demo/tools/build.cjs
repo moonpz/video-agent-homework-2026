@@ -112,7 +112,12 @@ function audioTags(shots) {
 function sfxTags(shots) {
   const sfxDir = path.join(PROJ, 'assets', 'sfx');
   const dur = {};
-  for (const f of ['whoosh-short.mp3', 'pop.mp3', 'click.mp3', 'impact-bass-1.mp3']) {
+  const files = [
+    'whoosh-short.mp3', 'pop.mp3', 'click.mp3', 'impact-bass-1.mp3',
+    'chime.mp3', 'notification.mp3', 'ping.mp3', 'sparkle.mp3', 'click-soft.mp3',
+    'typing.mp3', 'key-press.mp3', 'riser.mp3', 'glitch-1.mp3', 'error.mp3',
+  ];
+  for (const f of files) {
     const p = path.join(sfxDir, f);
     if (fs.existsSync(p)) dur[f] = Math.round((probe(p) || 0.5) * 1000) / 1000;
   }
@@ -126,6 +131,20 @@ function sfxTags(shots) {
     const name = file.replace('.mp3', '');
     list.push(`      <audio id="sfx-${name}-${n}" class="clip" src="assets/sfx/${file}" preload="auto" data-start="${start}" data-duration="${dur[file]}" data-track-index="2" data-volume="${volume}"></audio>`);
   };
+  // 本版新增音效：自动分配到 4/5/6/7 轨道，保证同时发声的音效不挤在同一条 Studio 轨道
+  const newBusy = { 4: [], 5: [], 6: [], 7: [] };
+  const addNew = (file, sceneId, offset, volume) => {
+    if (!dur[file] || !byId[sceneId]) return;
+    const start = Math.max(0, round2(byId[sceneId].start + offset));
+    const end = round2(start + dur[file]);
+    let lane = [4, 5, 6, 7].find((l) => newBusy[l].every(([s, e]) => end <= s || start >= e));
+    if (!lane) throw new Error(`音效轨道不足：${file} @ ${start}s`);
+    newBusy[lane].push([start, end]);
+    n += 1;
+    const name = file.replace('.mp3', '');
+    list.push(`      <audio id="sfx-${name}-${n}" class="clip" src="assets/sfx/${file}" preload="auto" data-start="${start}" data-duration="${dur[file]}" data-track-index="${lane}" data-volume="${volume}"></audio>`);
+  };
+  // ===== 基础转场与按钮（旧版保留） =====
   ['s06', 's10', 's15', 's20'].forEach((id) => add('whoosh-short.mp3', id, -0.05, 0.14));
   ['s05', 's13', 's18', 's23', 's27'].forEach((id) => add('whoosh-short.mp3', id, -0.04, 0.16));
   ['s14', 's19', 's24'].forEach((id) => add('pop.mp3', id, 0.72, 0.2));
@@ -135,7 +154,68 @@ function sfxTags(shots) {
   add('click.mp3', 's22', 0.5, 0.22);
   add('click.mp3', 's25', 8.05, 0.2);
   add('impact-bass-1.mp3', 's29', 0.5, 0.32);
+
+  // ===== 本版新增：漫画感/科普感音效层（低音量压在旁白与 BGM 下；自动分轨 4–7） =====
+  // 钩子与玩梗：宝石亮起、爆火谐音梗、四连小剧场、信息流
+  addNew('ping.mp3', 's01', 0.3, 0.12);
+  addNew('sparkle.mp3', 's01', 3.4, 0.15);
+  addNew('notification.mp3', 's02', 0.2, 0.16);
+  addNew('glitch-1.mp3', 's02', 4.2, 0.12);
+  [0.55, 1.1, 1.65, 2.2].forEach((t) => addNew('click-soft.mp3', 's03', t, 0.11));
+  addNew('pop.mp3', 's03', 5.75, 0.18);
+  addNew('notification.mp3', 's04', 0.2, 0.13);
+  // 梗科普
+  addNew('chime.mp3', 's06', 1.6, 0.12);
+  addNew('ping.mp3', 's06', 3.4, 0.12);
+  addNew('sparkle.mp3', 's07', 5.6, 0.14);
+  // 三步走与铁律
+  addNew('click-soft.mp3', 's08', 0.6, 0.12);
+  addNew('click-soft.mp3', 's08', 4.2, 0.12);
+  addNew('click-soft.mp3', 's08', 6.6, 0.12);
+  addNew('chime.mp3', 's08', 9.6, 0.12);
+  addNew('error.mp3', 's09', 5.2, 0.14);
+  // 三个回合：打字机、划重点、发送等待、点评通过
+  addNew('typing.mp3', 's10', 0.3, 0.09);
+  addNew('typing.mp3', 's10', 4.0, 0.09);
+  addNew('key-press.mp3', 's10', 9.15, 0.12);
+  addNew('click-soft.mp3', 's11', 0.35, 0.11);
+  addNew('click-soft.mp3', 's11', 3.0, 0.11);
+  addNew('click-soft.mp3', 's11', 7.35, 0.11);
+  addNew('ping.mp3', 's12', 0.75, 0.12);
+  addNew('chime.mp3', 's14', 0.45, 0.12);
+  addNew('typing.mp3', 's15', 0.3, 0.09);
+  addNew('typing.mp3', 's15', 4.35, 0.09);
+  addNew('sparkle.mp3', 's15', 2.65, 0.12);
+  addNew('click-soft.mp3', 's16', 1.95, 0.11);
+  addNew('click-soft.mp3', 's16', 4.25, 0.11);
+  addNew('click-soft.mp3', 's16', 7.2, 0.11);
+  addNew('chime.mp3', 's19', 0.4, 0.12);
+  addNew('typing.mp3', 's20', 0.3, 0.09);
+  addNew('typing.mp3', 's20', 3.1, 0.09);
+  addNew('sparkle.mp3', 's20', 6.4, 0.12);
+  addNew('ping.mp3', 's20', 9.2, 0.1);
+  addNew('click-soft.mp3', 's21', 0.35, 0.1);
+  addNew('click-soft.mp3', 's21', 3.55, 0.1);
+  addNew('click-soft.mp3', 's21', 6.95, 0.1);
+  addNew('click-soft.mp3', 's21', 9.8, 0.1);
+  addNew('chime.mp3', 's24', 0.4, 0.12);
+  // 剪映与导出
+  addNew('click-soft.mp3', 's25', 3.65, 0.12);
+  addNew('typing.mp3', 's25', 5.9, 0.08);
+  addNew('notification.mp3', 's26', 0.2, 0.14);
+  addNew('sparkle.mp3', 's26', 0.3, 0.11);
+  // 公式五词块 + 10 秒 riser 顶到「下课」彩蛋
+  [0.45, 1.05, 1.65, 3.45, 4.05].forEach((t) => addNew('click-soft.mp3', 's28', t, 0.11));
+  addNew('riser.mp3', 's28', 0.01, 0.11);
+  addNew('chime.mp3', 's29', 0.55, 0.13);
+  console.log(`\n音效 cue 数：${n}（其中本版新增 ${n - 18}）`);
   return list.join('\n');
+}
+
+function bgmTags(totalDuration) {
+  const p = path.join(PROJ, 'assets', 'music', 'carefree-bed.mp3');
+  if (!fs.existsSync(p)) return '';
+  return `      <audio id="bgm-main" class="clip" src="assets/music/carefree-bed.mp3" preload="auto" data-start="0" data-duration="${totalDuration}" data-track-index="3" data-volume="1"></audio>`;
 }
 
 function rootHtml(shots, totalDuration) {
@@ -155,6 +235,7 @@ function rootHtml(shots, totalDuration) {
     .join('\n');
   const vo = audioTags(shots);
   const sfx = sfxTags(shots);
+  const bgm = bgmTags(totalDuration);
   return `<!doctype html>
 <html lang="zh-CN">
   <head>
@@ -177,6 +258,9 @@ ${vo}
 
       <!-- 音效（Pixabay / media-use 内置，见 assets/sfx/CREDITS.md） -->
 ${sfx}
+
+      <!-- 科普向 BGM 床（Kevin MacLeod《Carefree》CC BY 3.0，见 assets/music/CREDITS.md；素材区间静音） -->
+${bgm}
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -211,6 +295,25 @@ function writeStoryboardJson(shots, totalDuration) {
       red: '#ff4d6d',
       green: '#3ddc97',
       font: 'Microsoft YaHei（本机 @font-face local）',
+    },
+    audio: {
+      narration: '23 段百炼 TTS（qwen-audio-3.1-tts-plus / longanlingxin_v3.1，speed 1.08）',
+      bgm: {
+        file: 'assets/music/carefree-bed.mp3',
+        title: 'Carefree',
+        creator: 'Kevin MacLeod',
+        license: 'CC BY 3.0',
+        source: 'https://commons.wikimedia.org/w/index.php?curid=88991467',
+        usage: '科普向轻快纯音乐铺底：旁白下约 -33dB；5 段用户素材原声区间完全静音；s29 收尾抬高并淡出',
+      },
+      sfx: {
+        cues: 71,
+        newCues: 53,
+        library: 'Pixabay / media-use 内置音效库',
+        credits: 'assets/sfx/CREDITS.md',
+        types: ['whoosh-short', 'pop', 'click', 'impact-bass-1', 'chime', 'notification', 'ping', 'sparkle', 'click-soft', 'typing', 'key-press', 'riser', 'glitch-1', 'error'],
+      },
+      materialOriginalAudio: '5 段素材完整播放、保留原声、不叠旁白与 BGM',
     },
     shots: shots.map((sc, i) => {
       const base = {
