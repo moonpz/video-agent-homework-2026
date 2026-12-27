@@ -1,0 +1,13 @@
+{
+  "id": "03-agent-demo",
+  "createdAt": "2026-12-27T09:56:59.904Z",
+  "topic": "TTS 是怎么把文字变成声音的",
+  "material": "",
+  "type": "微课",
+  "mode": "auto",
+  "aspect": "16:9",
+  "voice": "longanlingxin_v3.1",
+  "audience": "对 AI 语音好奇的初学者",
+  "style": "清晰、有节奏的入门微课，浅米色纸感底配暖橙重点",
+  "targetDuration": 30
+}

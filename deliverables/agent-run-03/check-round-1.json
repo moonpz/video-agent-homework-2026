@@ -1,0 +1,298 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-agent\\jobs\\03-agent-demo\\compositions\\s1.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-agent\\jobs\\03-agent-demo\\compositions\\s2.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-agent\\jobs\\03-agent-demo\\compositions\\s3.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-agent\\jobs\\03-agent-demo\\compositions\\s4.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-agent\\jobs\\03-agent-demo\\compositions\\s5.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      }
+    ],
+    "filesScanned": 6
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "12 media element(s) failed to load (vo-s1, vo-s2, vo-s3, vo-s4, vo-s5, sfx-whoosh-1, sfx-whoosh-2, sfx-whoosh-3, sfx-whoosh-4, sfx-pop-s1, sfx-pop-s3, sfx-pop-s5), so their slot vs. source fit was not checked. A longer --timeout will not help: check that the source exists and plays in Chrome.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "28.19",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 28.19,
+    "samples": [
+      1.566,
+      4.698,
+      7.831,
+      10.963,
+      14.095,
+      17.227,
+      20.359,
+      23.492,
+      26.624,
+      28.157
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.566,
+      7.831,
+      14.095,
+      20.359,
+      26.624
+    ],
+    "checked": 31,
+    "passed": 31
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"标出停顿和重音。\" (6 words) is on screen 1.47 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "标出停顿和重音。",
+        "selector": "#s2-cap-1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2.html",
+        "bbox": {
+          "x": 780.47,
+          "y": 925,
+          "width": 359.04999999999995,
+          "height": 59
+        },
+        "time": 7.734,
+        "words": 6,
+        "seconds": 1.473,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 7.359,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.484,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.609,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.734,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 7.858,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 7.983,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 8.108,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 8.731,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 8.856,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 8.981,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 9.106,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 9.23,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.355,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.48,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 226
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -1,0 +1,473 @@
+{
+  "pipelineVersion": "1.0.0",
+  "taskId": "03-agent-demo",
+  "status": "done",
+  "createdAt": "2026-12-27T09:56:59.904Z",
+  "finishedAt": "2026-12-27T10:15:40.039Z",
+  "skill": {
+    "path": "skills/video-production/SKILL.md",
+    "sha256": "57f613345e97584627acc7ab0131fab130ed9c0734068e7a49bccdb718cd021a",
+    "rulesHash": "c0fa2e350efb267626cdf2f84bbe1afde3dd1bb0f918a4ed62bafd4f9e6bf5b4"
+  },
+  "input": {
+    "topic": "TTS 是怎么把文字变成声音的",
+    "material": "",
+    "type": "微课",
+    "mode": "auto",
+    "aspect": "16:9",
+    "voice": "longanlingxin_v3.1",
+    "audience": "对 AI 语音好奇的初学者",
+    "style": "清晰、有节奏的入门微课，浅米色纸感底配暖橙重点",
+    "targetDuration": 30
+  },
+  "llm": {
+    "model": "deepseek-v4.1-flash-1214",
+    "calls": [
+      {
+        "label": "storyboard-round-1",
+        "model": "deepseek-v4.1-flash-1214",
+        "requestId": "b2ffde14-6c8b-98bd-8b09-0addee5c609a",
+        "usage": {
+          "prompt_tokens": 9083,
+          "completion_tokens": 9891,
+          "total_tokens": 18974,
+          "prompt_tokens_details": {
+            "cached_tokens": 8576,
+            "image_tokens": 0,
+            "text_tokens": 9083
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 8826,
+            "text_tokens": 1064
+          }
+        },
+        "latencyMs": 64400,
+        "cached": false
+      },
+      {
+        "label": "storyboard-round-2",
+        "model": "deepseek-v4.1-flash-1214",
+        "requestId": "a8c97b9b-d3ee-9509-8096-533c61d87a36",
+        "usage": {
+          "prompt_tokens": 10230,
+          "completion_tokens": 4153,
+          "total_tokens": 14383,
+          "prompt_tokens_details": {
+            "cached_tokens": 9024,
+            "image_tokens": 0,
+            "text_tokens": 10230
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3122,
+            "text_tokens": 1030
+          }
+        },
+        "latencyMs": 32750,
+        "cached": false
+      }
+    ]
+  },
+  "tts": {
+    "model": "qwen-audio-3.1-tts-plus",
+    "voice": "longanlingxin_v3.1",
+    "speed": 1.05,
+    "shots": [
+      {
+        "id": "s1",
+        "text": "手机里的语音，怎么从文字变出来？三步看懂。",
+        "voice": "longanlingxin_v3.1",
+        "speed": 1.05,
+        "file": "assets/audio/s1.wav",
+        "duration": 4.343,
+        "cacheKey": "ff4bafc555db5dc3",
+        "cached": false,
+        "ms": 6690
+      },
+      {
+        "id": "s2",
+        "text": "第一步，把文字拆成发音单位，标出停顿和重音。",
+        "voice": "longanlingxin_v3.1",
+        "speed": 1.05,
+        "file": "assets/audio/s2.wav",
+        "duration": 4.038,
+        "cacheKey": "bc1cc3b6a7f463e0",
+        "cached": false,
+        "ms": 2787
+      },
+      {
+        "id": "s3",
+        "text": "停顿、重音和语气最影响自然度，错一个就会变味。",
+        "voice": "longanlingxin_v3.1",
+        "speed": 1.05,
+        "file": "assets/audio/s3.wav",
+        "duration": 4.571,
+        "cacheKey": "dc5047f6e0a114f9",
+        "cached": false,
+        "ms": 3698
+      },
+      {
+        "id": "s4",
+        "text": "难的不是发声，而是让每个字落在对的位置，节奏才像人。",
+        "voice": "longanlingxin_v3.1",
+        "speed": 1.05,
+        "file": "assets/audio/s4.wav",
+        "duration": 5.638,
+        "cacheKey": "9d5d7a682a44b3d3",
+        "cached": false,
+        "ms": 3670
+      },
+      {
+        "id": "s5",
+        "text": "记住，语音合成就是分析、韵律、合成，看懂链路就懂了。",
+        "voice": "longanlingxin_v3.1",
+        "speed": 1.05,
+        "file": "assets/audio/s5.wav",
+        "duration": 4.952,
+        "cacheKey": "fadbb03aa69255a5",
+        "cached": false,
+        "ms": 3716
+      }
+    ]
+  },
+  "timeline": {
+    "totalDuration": 28.19,
+    "shots": [
+      {
+        "id": "s1",
+        "layout": "hook",
+        "start": 0,
+        "duration": 4.89,
+        "audioStart": 0.25,
+        "audioEnd": 4.59,
+        "audioDuration": 4.343,
+        "spoken": "手机里的语音，怎么从文字变出来？三步看懂。",
+        "onScreenText": [
+          "文字怎么变声音",
+          "三步看懂语音合成",
+          "输入一行字",
+          "输出一句话"
+        ],
+        "captions": [
+          {
+            "text": "手机里的语音，怎么从文字变出来？",
+            "start": 0.25,
+            "end": 3.56
+          },
+          {
+            "text": "三步看懂。",
+            "start": 3.56,
+            "end": 4.59
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "layout": "steps",
+        "start": 4.89,
+        "duration": 4.59,
+        "audioStart": 5.14,
+        "audioEnd": 9.18,
+        "audioDuration": 4.038,
+        "spoken": "第一步，把文字拆成发音单位，标出停顿和重音。",
+        "onScreenText": [
+          "文字变声音三步",
+          "分析文字",
+          "预测韵律",
+          "生成声波"
+        ],
+        "captions": [
+          {
+            "text": "第一步，把文字拆成发音单位，",
+            "start": 5.14,
+            "end": 7.71
+          },
+          {
+            "text": "标出停顿和重音。",
+            "start": 7.71,
+            "end": 9.18
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "layout": "list",
+        "start": 9.48,
+        "duration": 5.12,
+        "audioStart": 9.73,
+        "audioEnd": 14.3,
+        "audioDuration": 4.571,
+        "spoken": "停顿、重音和语气最影响自然度，错一个就会变味。",
+        "onScreenText": [
+          "像人的三个关键",
+          "停顿",
+          "重音",
+          "语气"
+        ],
+        "captions": [
+          {
+            "text": "停顿、重音和语气最影响自然度，",
+            "start": 9.73,
+            "end": 12.71
+          },
+          {
+            "text": "错一个就会变味。",
+            "start": 12.71,
+            "end": 14.3
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "layout": "quote",
+        "start": 14.6,
+        "duration": 6.19,
+        "audioStart": 14.85,
+        "audioEnd": 20.49,
+        "audioDuration": 5.638,
+        "spoken": "难的不是发声，而是让每个字落在对的位置，节奏才像人。",
+        "onScreenText": [
+          "难的从来不是发声，而是节奏",
+          "语音合成的核心"
+        ],
+        "captions": [
+          {
+            "text": "难的不是发声，",
+            "start": 14.85,
+            "end": 16.37
+          },
+          {
+            "text": "而是让每个字落在对的位置，",
+            "start": 16.37,
+            "end": 19.19
+          },
+          {
+            "text": "节奏才像人。",
+            "start": 19.19,
+            "end": 20.49
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "layout": "end",
+        "start": 20.79,
+        "duration": 7.4,
+        "audioStart": 21.04,
+        "audioEnd": 25.99,
+        "audioDuration": 4.952,
+        "spoken": "记住，语音合成就是分析、韵律、合成，看懂链路就懂了。",
+        "onScreenText": [
+          "三步让机器开口",
+          "分析",
+          "韵律",
+          "合成"
+        ],
+        "captions": [
+          {
+            "text": "记住，语音合成就是分析、韵律、合成，",
+            "start": 21.04,
+            "end": 24.47
+          },
+          {
+            "text": "看懂链路就懂了。",
+            "start": 24.47,
+            "end": 25.99
+          }
+        ]
+      }
+    ]
+  },
+  "compose": {
+    "files": [
+      "compositions/s1.html",
+      "compositions/s2.html",
+      "compositions/s3.html",
+      "compositions/s4.html",
+      "compositions/s5.html",
+      "index.html",
+      "hyperframes.json",
+      "meta.json"
+    ],
+    "sfx": [
+      {
+        "id": "sfx-whoosh-1",
+        "file": "assets/sfx/whoosh-short.mp3",
+        "start": 4.81,
+        "duration": 0.575,
+        "volume": 0.18
+      },
+      {
+        "id": "sfx-whoosh-2",
+        "file": "assets/sfx/whoosh-short.mp3",
+        "start": 9.4,
+        "duration": 0.575,
+        "volume": 0.18
+      },
+      {
+        "id": "sfx-whoosh-3",
+        "file": "assets/sfx/whoosh-short.mp3",
+        "start": 14.52,
+        "duration": 0.575,
+        "volume": 0.18
+      },
+      {
+        "id": "sfx-whoosh-4",
+        "file": "assets/sfx/whoosh-short.mp3",
+        "start": 20.71,
+        "duration": 0.575,
+        "volume": 0.18
+      },
+      {
+        "id": "sfx-pop-s1",
+        "file": "assets/sfx/pop.mp3",
+        "start": 0.7,
+        "duration": 0.72,
+        "volume": 0.18
+      },
+      {
+        "id": "sfx-pop-s3",
+        "file": "assets/sfx/pop.mp3",
+        "start": 10.18,
+        "duration": 0.72,
+        "volume": 0.18
+      },
+      {
+        "id": "sfx-pop-s5",
+        "file": "assets/sfx/pop.mp3",
+        "start": 21.49,
+        "duration": 0.72,
+        "volume": 0.18
+      }
+    ],
+    "theme": {
+      "ground": "#f4efe4",
+      "ink": "#1f2430",
+      "accent": "#c2410c",
+      "support": "#2b6cb0",
+      "muted": "#5b6472",
+      "accentText": "#9a3412"
+    }
+  },
+  "checkRounds": [
+    {
+      "round": 1,
+      "exitCode": 0,
+      "ms": 324373,
+      "ok": true,
+      "errors": [],
+      "warningCount": 7,
+      "warningCodes": [
+        "font_face_local_only",
+        "clip_media_fit",
+        "line_unread"
+      ],
+      "reportFile": ".hyperframes/artifacts/checks/8ef5bad2-fcae-438d-8ffe-ddc1f9e82a37.json",
+      "fixes": [],
+      "unfixed": []
+    }
+  ],
+  "render": {
+    "command": "hyperframes render --workers 4 --no-browser-gpu --output renders/03-agent-demo.mp4",
+    "exitCode": 0,
+    "ms": 655218,
+    "timedOut": false,
+    "output": "renders/03-agent-demo.mp4",
+    "exists": true,
+    "sizeBytes": 2201131,
+    "logTail": "  █████████████████░░░░░░░░  69%  Capturing frame 826/846 (1 workers)\n  █████████████████░░░░░░░░  69%  Capturing frame 827/846 (1 workers)\n  █████████████████░░░░░░░░  69%  Capturing frame 828/846 (1 workers)\n  █████████████████░░░░░░░░  69%  Capturing frame 829/846 (1 workers)\n  █████████████████░░░░░░░░  69%  Capturing frame 830/846 (1 workers)\n  █████████████████░░░░░░░░  69%  Capturing frame 831/846 (1 workers)\n  █████████████████░░░░░░░░  69%  Capturing frame 832/846 (1 workers)\n  █████████████████░░░░░░░░  69%  Capturing frame 833/846 (1 workers)\n  █████████████████░░░░░░░░  69%  Capturing frame 834/846 (1 workers)\n  █████████████████░░░░░░░░  69%  Capturing frame 835/846 (1 workers)\n  █████████████████░░░░░░░░  69%  Capturing frame 836/846 (1 workers)\n  █████████████████░░░░░░░░  70%  Capturing frame 837/846 (1 workers)\n  █████████████████░░░░░░░░  70%  Capturing frame 838/846 (1 workers)\n  █████████████████░░░░░░░░  70%  Capturing frame 839/846 (1 workers)\n  █████████████████░░░░░░░░  70%  Capturing frame 840/846 (1 workers)\n  █████████████████░░░░░░░░  70%  Capturing frame 841/846 (1 workers)\n  █████████████████░░░░░░░░  70%  Capturing frame 842/846 (1 workers)\n  █████████████████░░░░░░░░  70%  Capturing frame 843/846 (1 workers)\n  █████████████████░░░░░░░░  70%  Capturing frame 844/846 (1 workers)\n  █████████████████░░░░░░░░  70%  Capturing frame 845/846 (1 workers)\n  █████████████████░░░░░░░░  70%  Capturing frame 846/846 (1 workers)\n  █████████████████░░░░░░░░  70%  Collecting frame 1/846\n  █████████████████░░░░░░░░  70%  Collecting frame 846/846\n  ██████████████████░░░░░░░  75%  Encoding video\n  ██████████████████████░░░  90%  Encoding frame 846/846\n  ██████████████████████░░░  90%  Assembling final video\n  ████████████████████████░  99%  Assembling final video\n  █████████████████████████  100%  Render complete\n◇  E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-agent\\jobs\\03-agent-demo\\renders\\03-agent-demo.mp4\n   2.1 MB · 28.2s video · rendered in 7m 21.8s\n   screenshot capture · software gpu · compile 2.4s · extract 0.0s · audio 24.3s · probe 0.1s · setup 2.2s · capture 6m 52.7s · encode 0.4s · assemble 1.2s\n@hf-result {\"version\":1,\"operation\":\"render\",\"reference_background\":{\"kind\":\"solid\",\"rgb\":[0,0,0]}}\nChecking browser...\nBrowser: env\n  Waiting for another render to finish (pid 10180, project E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\02-skill-acceptance, running 18m 53s). Renders run one at a time per user account; pass --no-wait to stop instead.\n  Lock: E:\\FDE前言\\deepseek_项目开发\\default-workspace\\hyperframes\\.cache\\locks\\render.lock\n[INFO] streaming-encode gate {\"renderJobId\":\"79d7d764-efae-4c46-9e7a-e95eac3eea27\",\"enabled\":false,\"reason\":\"multi_worker\",\"configFlag\":true,\"durationCapEnabled\":false,\"outputFormat\":\"mp4\",\"workerCount\":4,\"durationSeconds\":28.19,\"maxDurationSeconds\":240}\n[Parallel] Chrome has no WebGL context; capturing on one worker\n[static-dedup] reused 545/846 frame(s) (64%), est. ~61585ms saved (avg 113ms/frame)\n[FrameCapture] Timed out closing browser; forcing browser process shutdown"
+  },
+  "verify": {
+    "ok": true,
+    "problems": [],
+    "ffprobe": {
+      "file": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-agent\\jobs\\03-agent-demo\\renders\\03-agent-demo.mp4",
+      "duration": 28.2,
+      "sizeBytes": 2201131,
+      "formatName": "mov,mp4,m4a,3gp,3g2,mj2",
+      "video": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "pixFmt": "yuv420p"
+      },
+      "audio": {
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2
+      }
+    },
+    "blackdetect": {
+      "segments": [],
+      "clean": true,
+      "ok": true
+    },
+    "volumedetect": {
+      "ok": true,
+      "meanDb": -23.2,
+      "maxDb": -6.8
+    },
+    "frames": {
+      "ok": true,
+      "frameIndices": [
+        0,
+        211,
+        423,
+        634,
+        845
+      ],
+      "frames": [
+        "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-agent\\jobs\\03-agent-demo\\frames\\03-agent-demo-01.jpg",
+        "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-agent\\jobs\\03-agent-demo\\frames\\03-agent-demo-02.jpg",
+        "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-agent\\jobs\\03-agent-demo\\frames\\03-agent-demo-03.jpg",
+        "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-agent\\jobs\\03-agent-demo\\frames\\03-agent-demo-04.jpg",
+        "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-agent\\jobs\\03-agent-demo\\frames\\03-agent-demo-05.jpg"
+      ],
+      "stderr": ""
+    }
+  },
+  "timings": {
+    "llmAndTtsMs": 133146,
+    "checkMs": 324373,
+    "renderMs": 655218,
+    "totalMs": 1119008
+  },
+  "deliverables": {
+    "mp4": "deliverables/03-agent-demo.mp4",
+    "meta": "deliverables/agent-run-03"
+  },
+  "files": [
+    "logs/pipeline.log",
+    "logs/llm-round-1.raw.txt",
+    "logs/llm-round-2.raw.txt",
+    "input.json",
+    "status.json",
+    "assets/audio/s1.wav",
+    "assets/audio/s2.wav",
+    "assets/audio/s3.wav",
+    "assets/audio/s4.wav",
+    "assets/audio/s5.wav",
+    "assets/vendor/gsap.min.js",
+    "assets/sfx/whoosh-short.mp3",
+    "assets/sfx/pop.mp3",
+    "assets/sfx/CREDITS.md",
+    "compositions/s1.html",
+    "compositions/s2.html",
+    "compositions/s3.html",
+    "compositions/s4.html",
+    "compositions/s5.html",
+    "renders/03-agent-demo.mp4",
+    "frames/03-agent-demo-01.jpg",
+    "frames/03-agent-demo-02.jpg",
+    "frames/03-agent-demo-03.jpg",
+    "frames/03-agent-demo-04.jpg",
+    "frames/03-agent-demo-05.jpg",
+    "index.html",
+    "hyperframes.json",
+    "meta.json",
+    "storyboard.json",
+    "storyboard.md",
+    "debug.log",
+    "check-round-1.json"
+  ]
+}
