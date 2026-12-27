@@ -1,0 +1,29 @@
+# 本机凭据，切勿提交或分享
+.env
+.env.*
+!.env.example
+video-agent/.env
+
+# 临时与调试产物
+out/
+output.*
+*.pcm
+*.log
+long/
+debug.log
+Thumbs.db
+.DS_Store
+
+# HyperFrames 本地工具链（安装目录整体不入库：含 node_modules、内置 Node、FFmpeg、缓存）
+hyperframes/
+hyperframes-demo/renders/
+
+# 视频工程中间产物（成片统一放 deliverables/）
+video-projects/*/renders/
+video-projects/*/frames/
+**/.hyperframes/
+
+# 应用依赖与任务输出
+node_modules/
+video-agent/jobs/
+video-agent/outputs/
