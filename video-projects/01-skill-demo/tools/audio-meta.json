@@ -1,0 +1,513 @@
+{
+  "tts": {
+    "model": "qwen-audio-3.1-tts-plus",
+    "voice": "longanlingxin_v3.1",
+    "speed": 1.08,
+    "leadIn": 0.25,
+    "tail": 0.3
+  },
+  "scenes": {
+    "s01": {
+      "file": "assets/audio/s01.wav",
+      "chars": 33,
+      "duration": 6.148,
+      "audioStart": 0.25,
+      "audioEnd": 6.4,
+      "captions": [
+        {
+          "text": "你印象里的灭霸，",
+          "start": 0.25,
+          "end": 1.74
+        },
+        {
+          "text": "是漫威里那个戴着无限手套、",
+          "start": 1.74,
+          "end": 4.16
+        },
+        {
+          "text": "一个响指毁灭宇宙的霸主。",
+          "start": 4.16,
+          "end": 6.4
+        }
+      ]
+    },
+    "s02": {
+      "file": "assets/audio/s02.wav",
+      "chars": 40,
+      "duration": 7.852,
+      "audioStart": 0.25,
+      "audioEnd": 8.1,
+      "captions": [
+        {
+          "text": "可谁能想到，这位高高在上的霸主，",
+          "start": 0.25,
+          "end": 3.39
+        },
+        {
+          "text": "竟被一句谐音梗“灭霸的霸爸爸是灭建国”彻底带火。",
+          "start": 3.39,
+          "end": 8.1
+        }
+      ]
+    },
+    "s03": {
+      "file": "assets/audio/s03.wav",
+      "chars": 37,
+      "duration": 6.667,
+      "audioStart": 0.25,
+      "audioEnd": 6.92,
+      "captions": [
+        {
+          "text": "课堂版、厨房版、宿舍版、父子版，",
+          "start": 0.25,
+          "end": 3.13
+        },
+        {
+          "text": "各种灭霸小剧场一个比一个离谱，",
+          "start": 3.13,
+          "end": 5.84
+        },
+        {
+          "text": "刷都刷不完。",
+          "start": 5.84,
+          "end": 6.92
+        }
+      ]
+    },
+    "s04": {
+      "file": "assets/audio/s04.wav",
+      "chars": 18,
+      "duration": 2.667,
+      "audioStart": 0.25,
+      "audioEnd": 2.92,
+      "captions": [
+        {
+          "text": "看得我手痒，我也用 AI 做了一条。",
+          "start": 0.25,
+          "end": 2.92
+        }
+      ]
+    },
+    "s06": {
+      "file": "assets/audio/s06.wav",
+      "chars": 37,
+      "duration": 7.259,
+      "audioStart": 0.25,
+      "audioEnd": 7.51,
+      "captions": [
+        {
+          "text": "为什么偏偏是灭霸？因为反差：",
+          "start": 0.25,
+          "end": 3
+        },
+        {
+          "text": "宇宙级反派，被塞进课堂讲辈分梗，",
+          "start": 3,
+          "end": 6.14
+        },
+        {
+          "text": "越严肃越离谱。",
+          "start": 6.14,
+          "end": 7.51
+        }
+      ]
+    },
+    "s07": {
+      "file": "assets/audio/s07.wav",
+      "chars": 36,
+      "duration": 7.259,
+      "audioStart": 0.25,
+      "audioEnd": 7.51,
+      "captions": [
+        {
+          "text": "一本正经的紫脸，配最家常的台词，",
+          "start": 0.25,
+          "end": 3.48
+        },
+        {
+          "text": "这种冷幽默谁都能接两句，",
+          "start": 3.48,
+          "end": 5.9
+        },
+        {
+          "text": "这就是流量密码。",
+          "start": 5.9,
+          "end": 7.51
+        }
+      ]
+    },
+    "s08": {
+      "file": "assets/audio/s08.wav",
+      "chars": 58,
+      "duration": 10.593,
+      "audioStart": 0.25,
+      "audioEnd": 10.84,
+      "captions": [
+        {
+          "text": "看懂梗，再说手艺：把提示词发给灵光 AI，",
+          "start": 0.25,
+          "end": 4.08
+        },
+        {
+          "text": "它回你一段 8 秒视频；",
+          "start": 4.08,
+          "end": 6.28
+        },
+        {
+          "text": "换个词再来一段；最后丢进剪映拼起来、",
+          "start": 6.28,
+          "end": 9.56
+        },
+        {
+          "text": "配乐、加字幕。",
+          "start": 9.56,
+          "end": 10.84
+        }
+      ]
+    },
+    "s09": {
+      "file": "assets/audio/s09.wav",
+      "chars": 42,
+      "duration": 7.778,
+      "audioStart": 0.25,
+      "audioEnd": 8.03,
+      "captions": [
+        {
+          "text": "记住一条铁律：8 秒里只放一个镜头、",
+          "start": 0.25,
+          "end": 3.58
+        },
+        {
+          "text": "一句台词。塞两句，",
+          "start": 3.58,
+          "end": 5.25
+        },
+        {
+          "text": "后面那句一定被切掉，等于白做。",
+          "start": 5.25,
+          "end": 8.03
+        }
+      ]
+    },
+    "s10": {
+      "file": "assets/audio/s10.wav",
+      "chars": 59,
+      "duration": 10.667,
+      "audioStart": 0.25,
+      "audioEnd": 10.92,
+      "captions": [
+        {
+          "text": "第一段，我写的是：灭霸窝在沙发上玩手机，",
+          "start": 0.25,
+          "end": 3.87
+        },
+        {
+          "text": "手机亮着圣诞壁纸；他一边划一边说：",
+          "start": 3.87,
+          "end": 6.94
+        },
+        {
+          "text": "老妹在学校没人陪她过圣诞，",
+          "start": 6.94,
+          "end": 9.29
+        },
+        {
+          "text": "给她发个小红包吧。",
+          "start": 9.29,
+          "end": 10.92
+        }
+      ]
+    },
+    "s11": {
+      "file": "assets/audio/s11.wav",
+      "chars": 49,
+      "duration": 8.889,
+      "audioStart": 0.25,
+      "audioEnd": 9.14,
+      "captions": [
+        {
+          "text": "三个要点：人物和场景要写清楚；",
+          "start": 0.25,
+          "end": 2.97
+        },
+        {
+          "text": "台词单独写一句，",
+          "start": 2.97,
+          "end": 4.42
+        },
+        {
+          "text": "再补上“说的话就是字幕”；最后，",
+          "start": 4.42,
+          "end": 7.33
+        },
+        {
+          "text": "写出暖调和自然光影。",
+          "start": 7.33,
+          "end": 9.14
+        }
+      ]
+    },
+    "s12": {
+      "file": "assets/audio/s12.wav",
+      "chars": 12,
+      "duration": 2.444,
+      "audioStart": 0.25,
+      "audioEnd": 2.69,
+      "captions": [
+        {
+          "text": "行，点发送，等一两分钟。",
+          "start": 0.25,
+          "end": 2.69
+        }
+      ]
+    },
+    "s14": {
+      "file": "assets/audio/s14.wav",
+      "chars": 12,
+      "duration": 2.519,
+      "audioStart": 0.25,
+      "audioEnd": 2.77,
+      "captions": [
+        {
+          "text": "一句台词，一个人，够了。",
+          "start": 0.25,
+          "end": 2.77
+        }
+      ]
+    },
+    "s15": {
+      "file": "assets/audio/s15.wav",
+      "chars": 57,
+      "duration": 10.593,
+      "audioStart": 0.25,
+      "audioEnd": 10.84,
+      "captions": [
+        {
+          "text": "第二段加动作：承接上一幕，",
+          "start": 0.25,
+          "end": 2.67
+        },
+        {
+          "text": "手机炸开金色雪花，",
+          "start": 2.67,
+          "end": 4.34
+        },
+        {
+          "text": "戴圣诞帽的小浣熊钻出来扑向灭霸，",
+          "start": 4.34,
+          "end": 7.31
+        },
+        {
+          "text": "大喊：谢谢老姐，我爱你就像老鼠爱大米！",
+          "start": 7.31,
+          "end": 10.84
+        }
+      ]
+    },
+    "s16": {
+      "file": "assets/audio/s16.wav",
+      "chars": 53,
+      "duration": 8.741,
+      "audioStart": 0.25,
+      "audioEnd": 8.99,
+      "captions": [
+        {
+          "text": "重点：接、动、氛围。",
+          "start": 0.25,
+          "end": 1.9
+        },
+        {
+          "text": "“承接上一幕”让两镜接得上；",
+          "start": 1.9,
+          "end": 4.21
+        },
+        {
+          "text": "“钻出来、扑过来”，人物才动得起来；",
+          "start": 4.21,
+          "end": 7.18
+        },
+        {
+          "text": "雪花，是给画面加滤镜。",
+          "start": 7.18,
+          "end": 8.99
+        }
+      ]
+    },
+    "s17": {
+      "file": "assets/audio/s17.wav",
+      "chars": 5,
+      "duration": 1.111,
+      "audioStart": 0.25,
+      "audioEnd": 1.36,
+      "captions": [
+        {
+          "text": "再点一次。",
+          "start": 0.25,
+          "end": 1.36
+        }
+      ]
+    },
+    "s19": {
+      "file": "assets/audio/s19.wav",
+      "chars": 11,
+      "duration": 2,
+      "audioStart": 0.25,
+      "audioEnd": 2.25,
+      "captions": [
+        {
+          "text": "人物一动，梗就出来了。",
+          "start": 0.25,
+          "end": 2.25
+        }
+      ]
+    },
+    "s20": {
+      "file": "assets/audio/s20.wav",
+      "chars": 51,
+      "duration": 10.074,
+      "audioStart": 0.25,
+      "audioEnd": 10.32,
+      "captions": [
+        {
+          "text": "第三段加反转：灭霸扶额苦笑，",
+          "start": 0.25,
+          "end": 3.01
+        },
+        {
+          "text": "慢慢坐下说：扎啤老妹，你也是神了。",
+          "start": 3.01,
+          "end": 6.37
+        },
+        {
+          "text": "小浣熊掏出圣诞帽扣在他头上，",
+          "start": 6.37,
+          "end": 9.14
+        },
+        {
+          "text": "亲了他一口。",
+          "start": 9.14,
+          "end": 10.32
+        }
+      ]
+    },
+    "s21": {
+      "file": "assets/audio/s21.wav",
+      "chars": 62,
+      "duration": 12.519,
+      "audioStart": 0.25,
+      "audioEnd": 12.77,
+      "captions": [
+        {
+          "text": "关键是情绪：笑和苦笑都要写出来，",
+          "start": 0.25,
+          "end": 3.48
+        },
+        {
+          "text": "再在括号里补一句“此刻带着笑容”，",
+          "start": 3.48,
+          "end": 6.91
+        },
+        {
+          "text": "不然只剩一张面无表情的紫脸；",
+          "start": 6.91,
+          "end": 9.74
+        },
+        {
+          "text": "最后亲一口，是反转，也是结尾。",
+          "start": 9.74,
+          "end": 12.77
+        }
+      ]
+    },
+    "s22": {
+      "file": "assets/audio/s22.wav",
+      "chars": 8,
+      "duration": 1.556,
+      "audioStart": 0.25,
+      "audioEnd": 1.81,
+      "captions": [
+        {
+          "text": "最后一段，发送。",
+          "start": 0.25,
+          "end": 1.81
+        }
+      ]
+    },
+    "s24": {
+      "file": "assets/audio/s24.wav",
+      "chars": 9,
+      "duration": 1.926,
+      "audioStart": 0.25,
+      "audioEnd": 2.18,
+      "captions": [
+        {
+          "text": "有反转，才有结尾。",
+          "start": 0.25,
+          "end": 2.18
+        }
+      ]
+    },
+    "s25": {
+      "file": "assets/audio/s25.wav",
+      "chars": 45,
+      "duration": 8.963,
+      "audioStart": 0.25,
+      "audioEnd": 9.21,
+      "captions": [
+        {
+          "text": "打开剪映：按顺序拖进去，首尾对齐；",
+          "start": 0.25,
+          "end": 3.63
+        },
+        {
+          "text": "圣诞配乐音量压到三成；",
+          "start": 3.63,
+          "end": 5.83
+        },
+        {
+          "text": "自动字幕改错字，导出 1080P。",
+          "start": 5.83,
+          "end": 9.21
+        }
+      ]
+    },
+    "s26": {
+      "file": "assets/audio/s26.wav",
+      "chars": 16,
+      "duration": 3.333,
+      "audioStart": 0.25,
+      "audioEnd": 3.58,
+      "captions": [
+        {
+          "text": "一条 24 秒的灭霸视频，成了。",
+          "start": 0.25,
+          "end": 3.58
+        }
+      ]
+    },
+    "s28": {
+      "file": "assets/audio/s28.wav",
+      "chars": 47,
+      "duration": 9.556,
+      "audioStart": 0.25,
+      "audioEnd": 9.81,
+      "captions": [
+        {
+          "text": "所以真不难：谁、在哪、干什么、",
+          "start": 0.25,
+          "end": 3.3
+        },
+        {
+          "text": "说什么、什么情绪，一句话写清楚；",
+          "start": 3.3,
+          "end": 6.56
+        },
+        {
+          "text": "生成 8 秒，凑三段，剪映一拼。",
+          "start": 6.56,
+          "end": 9.81
+        }
+      ]
+    }
+  }
+}

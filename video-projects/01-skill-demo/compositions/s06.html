@@ -1,0 +1,81 @@
+<template>
+  <style>
+
+@font-face { font-family: "YaHei"; src: local("Microsoft YaHei"), local("微软雅黑"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "YaHei", sans-serif; color: #f7f1e3; background: #140b20; }
+.bg { position: absolute; inset: 0; background-color: #140b20; background-image: radial-gradient(rgba(124, 77, 255, 0.22) 1.6px, transparent 1.7px); background-size: 34px 34px; }
+.cap { position: absolute; left: 0; right: 0; bottom: 84px; text-align: center; opacity: 0; z-index: 60; }
+.cap span { display: inline-block; padding: 12px 36px; border-radius: 12px; background: rgba(8, 4, 14, 0.86); color: #ffffff; font-size: 44px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.pill { display: inline-block; padding: 10px 26px; border-radius: 14px; border: 4px solid #f7f1e3; font-weight: 900; }
+.gold { color: #ffc53d; }
+.shadow { text-shadow: 9px 9px 0 rgba(0, 0, 0, 0.85); }
+
+    #root { background: #140b20; }
+
+    .s06-pill { position: absolute; left: 112px; top: 68px; background: #ffc53d; color: #140b20; font-size: 42px; font-weight: 900; padding: 8px 26px; border-radius: 12px; }
+    .s06-title { position: absolute; left: 108px; top: 140px; font-size: 92px; font-weight: 900; text-shadow: 10px 10px 0 rgba(0,0,0,0.85); }
+    .s06-card { position: absolute; top: 300px; width: 640px; height: 450px; background: #1e1033; border: 5px solid #f7f1e3; border-radius: 26px; box-shadow: 14px 14px 0 rgba(0,0,0,0.85); padding: 30px 34px; }
+    .s06-left { left: 110px; }
+    .s06-right { left: 1170px; }
+    .s06-ch { font-size: 56px; font-weight: 900; color: #ffc53d; }
+    .s06-cbody { display: flex; align-items: center; gap: 26px; margin-top: 24px; }
+    .s06-cbody .txt { font-size: 40px; font-weight: 800; line-height: 1.5; color: #d8cbe8; }
+    .s06-vs { position: absolute; left: 50%; top: 420px; margin-left: -170px; width: 340px; height: 150px; background: #ffc53d; color: #140b20; border: 5px solid #f7f1e3; border-radius: 22px; box-shadow: 12px 12px 0 rgba(0,0,0,0.85); font-size: 92px; font-weight: 900; display: flex; align-items: center; justify-content: center; transform: rotate(-6deg); }
+    .s06-foot { position: absolute; left: 0; right: 0; top: 796px; text-align: center; font-size: 46px; font-weight: 900; color: #d8cbe8; }
+    .s06-foot .hl { color: #ffc53d; }
+  
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
+    
+    <div class="bg"></div>
+    <div class="s06-pill" id="s06-pill">梗科普</div>
+    <div class="s06-title" id="s06-title">为什么偏偏是灭霸？</div>
+    <div class="s06-card s06-left" id="s06-left">
+      <div class="s06-ch">宇宙霸主</div>
+      <div class="s06-cbody"><svg viewBox="0 0 160 170" width="190" height="202" aria-hidden="true">
+      <rect x="20" y="10" width="120" height="140" rx="30" fill="#7c4dff" stroke="#f7f1e3" stroke-width="5" />
+      <rect x="40" y="56" width="24" height="11" rx="5" fill="#ffc53d" /><rect x="96" y="56" width="24" height="11" rx="5" fill="#ffc53d" />
+      <path d="M48 112 H112" stroke="#2a1450" stroke-width="9" stroke-linecap="round" />
+      <circle cx="122" cy="146" r="24" fill="#ffc53d" stroke="#f7f1e3" stroke-width="4" /><path d="M112 146 H132 M122 136 V156" stroke="#140b20" stroke-width="5" stroke-linecap="round" />
+    </svg><div class="txt">戴着无限手套<br />一个响指毁灭宇宙<br />高高在上</div></div>
+    </div>
+    <div class="s06-vs" id="s06-vs">反差感</div>
+    <div class="s06-card s06-right" id="s06-right">
+      <div class="s06-ch">中国式日常</div>
+      <div class="s06-cbody">
+        <svg viewBox="0 0 170 170" width="200" height="200" aria-hidden="true">
+          <rect x="14" y="18" width="142" height="96" rx="10" fill="#173a2c" stroke="#8a5a2b" stroke-width="9" />
+          <path d="M34 52 H136 M34 76 H112" stroke="#f7f1e3" stroke-width="7" stroke-linecap="round" />
+          <rect x="76" y="112" width="70" height="46" rx="10" fill="#ff4d6d" stroke="#f7f1e3" stroke-width="4" />
+          <circle cx="111" cy="135" r="10" fill="#ffc53d" />
+        </svg>
+        <div class="txt">课堂辈分梗<br />“你爸叫灭建国”<br />给老妹发红包</div>
+      </div>
+    </div>
+    <div class="s06-foot" id="s06-foot">越严肃 <span class="hl">×</span> 越离谱 = 越有人看</div>
+    <!-- 字幕 -->
+    <div class="cap" id="s06-cap0"><span>为什么偏偏是灭霸？因为反差：</span></div>
+    <div class="cap" id="s06-cap1"><span>宇宙级反派，被塞进课堂讲辈分梗，</span></div>
+    <div class="cap" id="s06-cap2"><span>越严肃越离谱。</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s06-pill", { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.26, ease: "power2.out" }, 0.04);
+      tl.fromTo("#s06-title", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 0.12);
+      tl.fromTo("#s06-left", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.2);
+      tl.fromTo("#s06-right", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 4.31);
+      tl.fromTo("#s06-vs", { opacity: 0, scale: 2, rotate: -18 }, { opacity: 1, scale: 1, rotate: -6, duration: 0.3, ease: "back.out(1.8)" }, 1.96);
+      tl.fromTo("#s06-foot", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.55);
+      tl.fromTo("#s06-cap0", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.25);
+      tl.set("#s06-cap0", { opacity: 0 }, 2.96);
+      tl.fromTo("#s06-cap1", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 3);
+      tl.set("#s06-cap1", { opacity: 0 }, 6.1);
+      tl.fromTo("#s06-cap2", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 6.14);
+      tl.set("#s06-cap2", { opacity: 0 }, 7.47);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s06"] = tl;
+    })();
+  </script>
+</template>

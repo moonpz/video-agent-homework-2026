@@ -1,0 +1,56 @@
+<template>
+  <style>
+
+@font-face { font-family: "YaHei"; src: local("Microsoft YaHei"), local("微软雅黑"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "YaHei", sans-serif; color: #f7f1e3; background: #140b20; }
+.bg { position: absolute; inset: 0; background-color: #140b20; background-image: radial-gradient(rgba(124, 77, 255, 0.22) 1.6px, transparent 1.7px); background-size: 34px 34px; }
+.cap { position: absolute; left: 0; right: 0; bottom: 84px; text-align: center; opacity: 0; z-index: 60; }
+.cap span { display: inline-block; padding: 12px 36px; border-radius: 12px; background: rgba(8, 4, 14, 0.86); color: #ffffff; font-size: 44px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.pill { display: inline-block; padding: 10px 26px; border-radius: 14px; border: 4px solid #f7f1e3; font-weight: 900; }
+.gold { color: #ffc53d; }
+.shadow { text-shadow: 9px 9px 0 rgba(0, 0, 0, 0.85); }
+
+    #root { background: #140b20; }
+
+    .fin-title { position: absolute; left: 0; right: 0; top: 10px; text-align: center; font-size: 32px; font-weight: 800; color: #d8cbe8; letter-spacing: 0.04em; }
+    .fin-frame { position: absolute; left: 644px; top: 56px; width: 632px; height: 856px; border: 4px solid #f7f1e3; border-radius: 18px; overflow: hidden; background: #000000; box-shadow: 12px 12px 0 rgba(0,0,0,0.85); }
+    .fin-frame video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fin-rail { position: absolute; left: 220px; top: 936px; width: 1480px; height: 12px; border-radius: 6px; background: rgba(247,241,227,0.22); }
+    .fin-fill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 6px; background: #ffc53d; transform-origin: left center; }
+    .fin-tick { position: absolute; top: -6px; width: 4px; height: 24px; background: #f7f1e3; }
+    .fin-labels { position: absolute; left: 220px; top: 964px; width: 1480px; display: flex; }
+    .fin-labels span { flex: 1; text-align: center; font-size: 28px; font-weight: 800; color: #b9a8d6; }
+    .fin-time { position: absolute; right: 92px; top: 920px; font-size: 38px; font-weight: 900; color: #ffc53d; }
+  
+  </style>
+  <div id="root" data-composition-id="s27" data-width="1920" data-height="1080">
+    
+    <div class="bg"></div>
+    <div class="fin-title" id="s27-title">完整成片 · 24 秒 · 保留原声</div>
+    <div class="fin-frame" id="s27-frame">
+      <video id="s27-video" class="clip" src="assets/video/final24.mp4" playsinline preload="auto" data-has-audio="true" data-start="0" data-duration="24.78" data-track-index="0"></video>
+    </div>
+    <div class="fin-rail" id="s27-rail">
+      <div class="fin-fill" id="s27-fill"></div>
+      <div class="fin-tick" style="left:33.333%"></div>
+      <div class="fin-tick" style="left:66.666%"></div>
+    </div>
+    <div class="fin-labels" id="s27-labels"><span>第一段 8s</span><span>第二段 8s</span><span>第三段 8s</span></div>
+    <div class="fin-time" id="s27-time">00:24</div>
+    <!-- 字幕 -->
+    
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s27-frame", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0);
+      tl.fromTo("#s27-title", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1);
+      tl.fromTo("#s27-fill", { scaleX: 0 }, { scaleX: 1, duration: 24.78, ease: "none" }, 0.1);
+      tl.fromTo("#s27-labels", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, 0.2);
+      tl.fromTo("#s27-time", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.2);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s27"] = tl;
+    })();
+  </script>
+</template>

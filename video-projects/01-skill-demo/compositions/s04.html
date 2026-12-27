@@ -1,0 +1,94 @@
+<template>
+  <style>
+
+@font-face { font-family: "YaHei"; src: local("Microsoft YaHei"), local("微软雅黑"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "YaHei", sans-serif; color: #f7f1e3; background: #140b20; }
+.bg { position: absolute; inset: 0; background-color: #140b20; background-image: radial-gradient(rgba(124, 77, 255, 0.22) 1.6px, transparent 1.7px); background-size: 34px 34px; }
+.cap { position: absolute; left: 0; right: 0; bottom: 84px; text-align: center; opacity: 0; z-index: 60; }
+.cap span { display: inline-block; padding: 12px 36px; border-radius: 12px; background: rgba(8, 4, 14, 0.86); color: #ffffff; font-size: 44px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.pill { display: inline-block; padding: 10px 26px; border-radius: 14px; border: 4px solid #f7f1e3; font-weight: 900; }
+.gold { color: #ffc53d; }
+.shadow { text-shadow: 9px 9px 0 rgba(0, 0, 0, 0.85); }
+
+    #root { background: #140b20; }
+
+    .s04-phone { position: absolute; left: 150px; top: 78px; width: 520px; height: 838px; background: #0d0716; border: 6px solid #f7f1e3; border-radius: 46px; box-shadow: 16px 16px 0 rgba(0,0,0,0.85); padding: 24px 22px; overflow: hidden; }
+    .s04-top { font-size: 34px; font-weight: 900; color: #ffc53d; margin: 4px 6px 16px; }
+    .s04-card { position: relative; width: 464px; height: 168px; margin-bottom: 14px; background: #1e1033; border: 4px solid #f7f1e3; border-radius: 18px; padding: 20px 18px; }
+    .s04-face { position: absolute; left: 16px; top: 24px; }
+    .s04-name { position: absolute; left: 128px; top: 34px; font-size: 40px; font-weight: 900; }
+    .s04-views { position: absolute; left: 128px; bottom: 30px; font-size: 28px; font-weight: 700; color: #b9a8d6; }
+    .s04-card .boom { position: absolute; right: 12px; top: 12px; width: 54px; height: 54px; border-radius: 50%; background: #ff5a4e; border: 3px solid #f7f1e3; color: #fff; font-size: 28px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .s04-right { position: absolute; left: 770px; top: 220px; width: 1060px; }
+    .s04-kicker { font-size: 60px; font-weight: 900; color: #b79cff; letter-spacing: 0.04em; margin-bottom: 26px; }
+    .s04-head { font-size: 138px; font-weight: 900; line-height: 1.14; text-shadow: 12px 12px 0 rgba(0,0,0,0.85); }
+    .s04-head .hl { color: #ffc53d; }
+    .s04-sig { display: inline-block; margin-top: 44px; background: #7c4dff; border: 4px solid #f7f1e3; border-radius: 16px; padding: 12px 34px; font-size: 44px; font-weight: 900; }
+  
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
+    
+    <div class="bg"></div>
+    <div class="s04-phone" id="s04-phone">
+      <div class="s04-top">推荐 · 刷不完</div>
+        <div class="s04-card" id="s04-card1"><span class="s04-face"><svg id="" viewBox="0 0 200 220" width="92" height="101" aria-hidden="true">
+        <rect x="24" y="10" width="152" height="190" rx="38" fill="#7c4dff" stroke="#f7f1e3" stroke-width="6" />
+        <rect x="42" y="64" width="116" height="13" rx="6" fill="#2a1450" />
+        <rect x="52" y="88" width="32" height="14" rx="7" fill="#ffc53d" />
+        <rect x="116" y="88" width="32" height="14" rx="7" fill="#ffc53d" />
+        <path d="M100 106 V130" stroke="#2a1450" stroke-width="8" stroke-linecap="round" />
+        <path d="M64 160 H136" stroke="#2a1450" stroke-width="11" stroke-linecap="round" fill="none" />
+        <path d="M84 190 V204 M100 190 V206 M116 190 V204" stroke="#2a1450" stroke-width="6" stroke-linecap="round" />
+      </svg></span><span class="s04-name">灭霸发红包</span><span class="s04-views">128w 播放</span><span class="boom">爆</span></div>
+        <div class="s04-card" id="s04-card2"><span class="s04-face"><svg id="" viewBox="0 0 200 220" width="92" height="101" aria-hidden="true">
+        <rect x="24" y="10" width="152" height="190" rx="38" fill="#7c4dff" stroke="#f7f1e3" stroke-width="6" />
+        <rect x="42" y="64" width="116" height="13" rx="6" fill="#2a1450" />
+        <rect x="52" y="88" width="32" height="14" rx="7" fill="#ffc53d" />
+        <rect x="116" y="88" width="32" height="14" rx="7" fill="#ffc53d" />
+        <path d="M100 106 V130" stroke="#2a1450" stroke-width="8" stroke-linecap="round" />
+        <path d="M58 150 Q100 196 142 150 Z" fill="#2a1450" /><path d="M70 158 H130" stroke="#f7f1e3" stroke-width="7" stroke-linecap="round" />
+        <path d="M84 190 V204 M100 190 V206 M116 190 V204" stroke="#2a1450" stroke-width="6" stroke-linecap="round" />
+      </svg></span><span class="s04-name">灭霸上课</span><span class="s04-views">96w 播放</span><span class="boom">爆</span></div>
+        <div class="s04-card" id="s04-card3"><span class="s04-face"><svg id="" viewBox="0 0 200 220" width="92" height="101" aria-hidden="true">
+        <rect x="24" y="10" width="152" height="190" rx="38" fill="#7c4dff" stroke="#f7f1e3" stroke-width="6" />
+        <rect x="42" y="64" width="116" height="13" rx="6" fill="#2a1450" />
+        <rect x="52" y="88" width="32" height="14" rx="7" fill="#ffc53d" />
+        <rect x="116" y="88" width="32" height="14" rx="7" fill="#ffc53d" />
+        <path d="M100 106 V130" stroke="#2a1450" stroke-width="8" stroke-linecap="round" />
+        <path d="M64 160 H136" stroke="#2a1450" stroke-width="11" stroke-linecap="round" fill="none" />
+        <path d="M84 190 V204 M100 190 V206 M116 190 V204" stroke="#2a1450" stroke-width="6" stroke-linecap="round" />
+      </svg></span><span class="s04-name">灭霸做饭</span><span class="s04-views">73w 播放</span><span class="boom">爆</span></div>
+        <div class="s04-card" id="s04-card4"><span class="s04-face"><svg id="" viewBox="0 0 200 220" width="92" height="101" aria-hidden="true">
+        <rect x="24" y="10" width="152" height="190" rx="38" fill="#7c4dff" stroke="#f7f1e3" stroke-width="6" />
+        <rect x="42" y="64" width="116" height="13" rx="6" fill="#2a1450" />
+        <rect x="52" y="88" width="32" height="14" rx="7" fill="#ffc53d" />
+        <rect x="116" y="88" width="32" height="14" rx="7" fill="#ffc53d" />
+        <path d="M100 106 V130" stroke="#2a1450" stroke-width="8" stroke-linecap="round" />
+        <path d="M58 150 Q100 196 142 150 Z" fill="#2a1450" /><path d="M70 158 H130" stroke="#f7f1e3" stroke-width="7" stroke-linecap="round" />
+        <path d="M84 190 V204 M100 190 V206 M116 190 V204" stroke="#2a1450" stroke-width="6" stroke-linecap="round" />
+      </svg></span><span class="s04-name">灭霸带娃</span><span class="s04-views">152w 播放</span><span class="boom">爆</span></div>
+    </div>
+    <div class="s04-right">
+      <div class="s04-kicker" id="s04-kicker">怎么又是灭霸 · 看得我手痒</div>
+      <div class="s04-head" id="s04-head">我也用 <span class="hl">AI</span><br />做了一条</div>
+      <div class="s04-sig" id="s04-sig">小编 出品</div>
+    </div>
+    <!-- 字幕 -->
+    <div class="cap" id="s04-cap0"><span>看得我手痒，我也用 AI 做了一条。</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s04-phone", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+      tl.fromTo(".s04-card", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.16, ease: "power2.out" }, 0.2);
+      tl.fromTo("#s04-kicker", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 0.16);
+      tl.fromTo("#s04-head", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.26);
+      tl.fromTo("#s04-sig", { opacity: 0, scale: 0.7, rotate: -4 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.28, ease: "back.out(1.8)" }, 2.12);
+      tl.fromTo("#s04-cap0", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.25);
+      tl.set("#s04-cap0", { opacity: 0 }, 2.88);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>

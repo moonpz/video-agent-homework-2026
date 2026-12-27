@@ -1,9 +1,9 @@
 # 视频制作智能体作业 · HyperFrames + 百炼 TTS/LLM + 可复用 skill + video-agent
 
-用 HyperFrames（HTML/CSS/GSAP 渲染成视频）+ 百炼 TTS/LLM，完成 3 条 16:9（1920×1080 / 30fps）短片，并把整套工作流沉淀为可复用技能 `video-production`，再落成一个零 npm 依赖的智能体应用 `video-agent`（Web UI + 无头 CLI）。
+用 HyperFrames（HTML/CSS/GSAP 渲染成视频）+ 百炼 TTS/LLM，完成 3 条 16:9（1920×1080 / 30fps）视频（01 为按用户要求重做的 3 分 46 秒完整科普版，02/03 为 30 秒级短片），并把整套工作流沉淀为可复用技能 `video-production`，再落成一个零 npm 依赖的智能体应用 `video-agent`（Web UI + 无头 CLI）。
 
 - 三条成片恰好覆盖三类不同题材（知识科普 / 小故事 / 微课），证明流程不是为某一条视频写死的：
-  - 01《用灭霸做灭霸视频》：用户提供的脚本与素材 → 手写 HyperFrames 工程（作业 2、3）
+  - 01《用灭霸做灭霸视频》：用户脚本 + 用户重命名的 5 段视频素材 → 3 分 46 秒完整版手写 HyperFrames 工程（作业 2、3；按用户反馈由 39.54s 短版重做为 29 镜完整版，5 段素材全部完整播放并保留原声）
   - 02《最后一班地铁》：全新上下文只读 `SKILL.md` 独立验收（作业 4）
   - 03《三步看懂语音合成》：`video-agent` 端到端自动生成（作业 5，最终旗舰演示）
 
@@ -12,7 +12,7 @@
 | 作业项 | 交付物 | 说明 |
 | --- | --- | --- |
 | 1. 安装 HyperFrames + skills | `hyperframes/`（本地安装，**不入库**）、`hyperframes.cmd`、`%USERPROFILE%\.trae-cn\skills\{hyperframes,hyperframes-cli,media-use,video-production}`、`.trae\skills\video-production\` | CLI 0.10.68；启动器自动探测本机浏览器；技能同时注册到全局与项目 |
-| 2. 分镜 | `storyboards/01-skill-demo.storyboard.md`、`storyboards/01-skill-demo.json` | 7 镜，含 spoken / onScreenText / visual / 动画转场 / 时长；`视频素材/` 与 `用灭霸做灭霸视频-分镜脚本.docx` 为用户提供素材 |
+| 2. 分镜 | `storyboards/01-skill-demo.storyboard.md`、`storyboards/01-skill-demo.json` | 29 镜（3 分 46 秒），含 spoken / onScreenText / visual / 动画转场 / 时长 / 字幕与素材位；`视频素材/` 与 `用灭霸做灭霸视频-分镜脚本.docx` 为用户提供素材 |
 | 3. 迭代分镜 + TTS + 渲染 | `video-projects/01-skill-demo/`、`deliverables/01-skill-demo.mp4`、`deliverables/report-01.md`、`deliverables/check-01.json`、`deliverables/frames/01-*.jpg` | 逐镜 TTS（ffprobe 实测排轴）、check、渲染、四维度改前/改后自评 |
 | 4. 沉淀 skill 并验收 | `skills/video-production/SKILL.md`、`storyboards/02-skill-acceptance.{json,storyboard.md}`、`video-projects/02-skill-acceptance/`、`deliverables/02-skill-acceptance.mp4`、`deliverables/acceptance-report.md`、`deliverables/check-02.json` | 新上下文独立执行，7 镜小故事；SKILL 含机器可读 `RULES` 区块 |
 | 5. 智能体应用 | `video-agent/`（Web UI + CLI + 测试 + `README.md` + `package-lock.json`）、`deliverables/03-agent-demo.mp4`、`deliverables/agent-run-03/`、`deliverables/report-03.md` | LLM 分镜 → TTS → 实测排轴 → 生成 HyperFrames 工程 → check（自动修复）→ render → ffprobe/黑帧/响度/抽帧验证 → 交付 |
@@ -21,17 +21,17 @@
 
 | # | 成片 | 题材 / 角色 | 实测时长 | 大小 | 分镜与证据 |
 | --- | --- | --- | --- | --- | --- |
-| 01 | [deliverables/01-skill-demo.mp4](deliverables/01-skill-demo.mp4) | 知识科普《用灭霸做灭霸视频》（作业 2、3，用户脚本 + 素材） | 39.567s（1187 帧） | 7,512,597 B | `storyboards/01-skill-demo.*`、`deliverables/report-01.md`、`deliverables/frames/01-skill-demo-01..05.jpg` |
+| 01 | [deliverables/01-skill-demo.mp4](deliverables/01-skill-demo.mp4) | 知识科普《用灭霸做灭霸视频》（作业 2、3，用户脚本 + 5 段素材，29 镜完整版） | 225.967s（6779 帧，3:45.97） | 41,684,580 B | `storyboards/01-skill-demo.*`、`deliverables/report-01.md`、`deliverables/frames/01-skill-demo-01..05.jpg` + `01-skill-demo-material-1..5.jpg` |
 | 02 | [deliverables/02-skill-acceptance.mp4](deliverables/02-skill-acceptance.mp4) | 小故事《最后一班地铁》（作业 4，全新上下文按 SKILL 验收） | 33.967s（1019 帧） | 4,789,263 B | `storyboards/02-skill-acceptance.*`、`deliverables/acceptance-report.md`、`deliverables/frames/02-skill-acceptance-01..05.jpg` |
 | 03 | [deliverables/03-agent-demo.mp4](deliverables/03-agent-demo.mp4) | 微课《三步看懂语音合成》（作业 5，video-agent 端到端，**最终旗舰**） | 28.200s（846 帧） | 2,201,131 B | `deliverables/agent-run-03/{input,storyboard.json,storyboard.md,manifest.json,report.md,logs,frames}`、`deliverables/report-03.md` |
 
-三条均为 1920×1080、30fps、H.264（yuv420p）+ AAC 48kHz 双声道；`blackdetect` 均无黑段；`volumedetect` 均有人声；0/25/50/75/100% 五帧已抽到 `deliverables/frames/` 与 `deliverables/agent-run-03/frames/`。
+三条均为 1920×1080、30fps、H.264（yuv420p）+ AAC 48kHz 双声道；02、03 的 `blackdetect` 无黑段，01 仅 7 处 0.13–0.23s 深紫转场低谷（`#140b20`，YAVG≈28，非纯黑，无长黑段）；`volumedetect` 均有人声，01 的 5 段素材区段单独验证保留原声；0/25/50/75/100% 五帧已抽到 `deliverables/frames/` 与 `deliverables/agent-run-03/frames/`，01 另有 5 张素材播放中抽帧。
 
 ## 3. 验收结果汇总（均为真实运行，可复核）
 
 | 成片 | check（HyperFrames 0.10.68） | render | ffprobe | blackdetect | volumedetect mean / max | 抽帧 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 01 | exit 0，`ok=true`，0 error；warning：`font_face_local_only`×7、`clip_media_fit`×1、`line_unread`×1；layout 另有 1 条 info 级 `content_overlap`（详见 report-01） | exit 0，7m16.8s | 39.567s / 1920×1080 / 30fps / h264 + aac | 无黑段 | −22.8 dB / −3.6 dB | 5 张（96,900 / 175,691 / 156,473 / 113,691 / 152,078 B） |
+| 01 | exit 0，`ok=true`，0 error；warning：`font_face_local_only`×29、`composition_file_too_large`×1、`clip_media_fit`×1、`line_unread`×20；layout 3 条 info、contrast 35/35、audio 0 finding（详见 report-01 §3） | HyperFrames 0.10.68 分 5 段静音并行渲染（`--workers 1 --no-browser-gpu --experimental-fast-capture`），5 段均 exit 0；ffmpeg concat + 46 轨混音 + mux（单次全片渲染在长片 AAC 编码失败，详见 report-01 §4）；墙钟约 28m（含 p2/p3 首轮超时重跑） | 225.967s / 6779 帧 / 1920×1080 / 30fps / h264 + aac | 无长黑段；7 处 0.13–0.23s 深紫转场低谷（YAVG≈28，非纯黑） | −24.0 dB / −2.7 dB（5 段素材区段均有原声） | 5 张（152,389 / 201,771 / 198,148 / 176,052 / 144,822 B）+ 素材位 5 张 |
 | 02 | exit 0，`ok=true`，0 error；warning `font_face_local_only`×8、`clip_media_fit`×1；layout 0 warning、contrast 20/20、craft 272 采样 0 finding | exit 0，15m53.1s（另等待 03 占锁，墙钟约 22m26s） | 33.967s / 1920×1080 / 30fps / h264 + aac | 无黑段 | −22.9 dB / −1.8 dB | 5 张（44,534 / 31,919 / 101,131 / 76,404 / 88,937 B） |
 | 03 | 第 1 轮 exit 0，`ok=true`，0 error，7 warning（`font_face_local_only`×5、`clip_media_fit`×1、`line_unread`×1）；layout/motion/contrast/audio 0 finding；0 修复 | exit 0，655.2s（含等待 02 释放渲染锁约 3.5 分钟） | 28.200s / 1920×1080 / 30fps / h264 + aac / 624,434 bps | 无黑段 | −23.2 dB / −6.8 dB | 5 张（93,258 / 137,549 / 142,311 / 103,243 / 126,586 B） |
 
@@ -39,7 +39,7 @@
 - **video-agent 单元测试**：`cd video-agent; npm.cmd test` → 21 tests / 21 pass / 0 fail（输入校验、分镜 schema、时间轴、路径安全、composer 协议）。
 - **Web UI**：真实浏览器打开 `http://127.0.0.1:8787/` 验证通过——表单 4 种类型/2 种入口可见；任务历史显示 `完成 微课 · 03-agent-demo`；点击后进度 100%、`<video>` 预览 `readyState=4 / duration=28.2s`、下载链接与 5 个产物链接可用（见 `deliverables/report-03.md` 第 8 节）。
 - **API 冒烟**：`/api/health` 200（无密钥/endpoint）；非法 `POST /api/jobs` 400 并返回中文错误列表；`/api/jobs/..%2F..%2F.env`、`artifact?name=..%2F..%2F.env` 均 404。
-- **密钥扫描**：用根 `.env` 的真实 key/base_url 明文与 `sk-…`、内部 endpoint 域名等字面模式扫描 Git 跟踪的 125 个文件（文本类 67 个）→ 0 命中；`.env` 未入库。
+- **密钥扫描**：用根 `.env` 的真实 key/base_url 明文与 `sk-…`、内部 endpoint 域名等字面模式扫描 Git 跟踪的 183 个文件（全部源码/分镜/报告/配置模板；二进制音视频跳过）→ 0 命中；`.env` 未入库。
 - **如实说明**：当前运行环境模型不能读图，因此没有做目视检查；画面质量以 `check` 的 layout/contrast/craft 报告、`ffprobe`、`blackdetect`、`volumedetect`、`signalstats` 与抽帧文件大小等程序化证据佐证，5 张抽帧留档供人工目视复核。
 
 ## 4. 架构与目录
@@ -57,7 +57,7 @@ default-workspace/
 ├── .trae/skills/video-production/     项目内技能副本（与全局目录同步）
 ├── storyboards/              01、02 的分镜 JSON + Markdown
 ├── video-projects/
-│   ├── 01-skill-demo/        手写 HyperFrames 工程（index.html + compositions/s1..s7.html + assets）
+│   ├── 01-skill-demo/        手写 HyperFrames 工程（index.html + compositions/s01..s29.html + tools/ 生成脚本 + assets，含 5 段用户素材）
 │   └── 02-skill-acceptance/  独立验收工程（index.html + compositions/s1..s7.html + assets）
 ├── video-agent/              智能体应用（详见 video-agent/README.md）
 │   ├── server.js / cli.js / public/index.html / lib/ / test/ / assets/
@@ -116,6 +116,8 @@ cd video-projects/01-skill-demo
 ..\..\hyperframes.cmd render --workers 4 --no-browser-gpu --output renders/01-skill-demo.mp4
 ```
 
+> 01 完整版 3:45.97 的成片链路：本机 Chromium 无 WebGL 只能单 worker，且单次全片渲染在 46 条音轨的长片 AAC 编码阶段失败，因此先用 `node tools/build-parts.cjs` 拆 5 个无声分段并并行渲染，再用 `node tools/mix-final-audio.cjs`（读取 canonical `index.html` 的 41 条根音频 + 5 段素材原声）生成 `out/mix-01.wav`，最后 `ffmpeg` concat 5 段画面并 mux 音频；命令与实测见 `deliverables/report-01.md` §4、§5。02、03 为单次直接渲染。
+
 ## 6. 环境与模型
 
 - **Node**：系统 Node v24.21（要求 ≥ 18.17）；HyperFrames 启动器自带 Node 22.24。
@@ -144,8 +146,8 @@ cd video-projects/01-skill-demo
 
 | 来源 | 用途 | 授权/说明 |
 | --- | --- | --- |
-| 用户提供的 `用灭霸做灭霸视频-分镜脚本.docx`、`视频素材/`（含灵光AI 生成提示词与视频片段） | 01 分镜文案与 `clip-a.mp4`、`clip-b.mp4` 素材 | 用户为本作业提供，属作业输入；来源与用途记录在 `storyboards/01-skill-demo.storyboard.md` 的素材授权表 |
-| HTML/CSS/SVG 自绘 | 三条视频的全部图表、图解、剪影、动画 | 无外部图片/视频（01 的 2 段用户片段除外） |
+| 用户提供的 `用灭霸做灭霸视频-分镜脚本.docx`、`视频素材/`（用户重命名的 `开头钩子.mp4`、`圣诞素材1.mp4`、`圣诞素材2.mp4`、`圣诞素材3.mp4`、`成片（剪辑后）.mp4`） | 01 分镜文案与 5 段素材（s05/s13/s18/s23/s27 全部完整原声播放，转码为 `assets/video/hook-teacher.mp4`、`xmas1..3.mp4`、`final24.mp4`） | 用户为本作业提供，属作业输入；来源与用途记录在 `storyboards/01-skill-demo.storyboard.md` 的素材授权表 |
+| HTML/CSS/SVG 自绘 | 三条视频的全部图表、图解、剪影、动画 | 无外部图片/视频（01 的 5 段用户素材除外） |
 | 字体 | 全部中文字幕/标题 | 仅本机 `Microsoft YaHei`（`@font-face local(...)`），无在线字体 |
 | 音效 `whoosh-short.mp3`、`pop.mp3`、`impact-bass-1.mp3` | 01 转场与强调；03 的转场/点缀 | 来自 `/media-use` skill 内置的 Pixabay 免费音效，授权与来源见 `video-projects/01-skill-demo/assets/sfx/CREDITS.md`、`video-agent/assets/sfx/CREDITS.md` |
 | GSAP 3.15.0 | 时间轴动画 | 本地文件 `assets/vendor/gsap.min.js`（GreenSock 标准免费许可，允许在免费项目中使用），不依赖 CDN |
@@ -156,7 +158,7 @@ cd video-projects/01-skill-demo
 
 - **无目视检查**：模型不能读图；所有“无黑帧/无缺字/无溢出/音画同步”的结论来自 check 版面与对比度报告、TTS 实测时长排轴、ffprobe、blackdetect、volumedetect、signalstats 与抽帧留档，建议评阅时人工翻看 `deliverables/frames/`。
 - **check 预期 warning**：`font_face_local_only`（本机字体）、根级 `<audio>` 的 `clip_media_fit`（check 内加载超时误报，成片响度实测有声）；03 另有 1 条 `line_unread`（短字幕停留略短）。
-- **渲染耗时**：软件 GPU 路径约 9–16 分钟/条（02 因复杂 SVG 雨线特效达 15m53s）；同一账号全局渲染锁串行，两条并发时会排队等待。
+- **渲染耗时**：02、03 单次直接渲染约 11–16 分钟/条（02 因复杂 SVG 雨线特效达 15m53s）；同一 `HYPERFRAMES_CACHE_DIR` 全局渲染锁串行，两条并发时会排队等待。01 完整版为 5 段静音分段并发渲染 + ffmpeg 混音/mux，总墙钟约 28 分钟（含 2 段首轮并发启动浏览器超时重跑），原因与完整命令见 `deliverables/report-01.md` §4。
 - **App 范围**：仅 16:9、仅 HTML/CSS/SVG 自绘版式（7 种，不含 App 内 `material` 版式/视频素材上传）；`style` 只影响文案与节奏，配色按 SKILL 题材主题表；依赖工作区根的 `hyperframes/`、`qwen-tts.mjs`、`.env`，单独拷贝 `video-agent/` 不能运行。
 - **推理模型成本/时延**：单次 LLM 调用约 30–65s（含 reasoning tokens 3k–9k）；分镜不合规会多花 1 轮，App 以缓存与严格预算提示控制。
 - **仓库不带本地工具链**：`hyperframes/`（含 Node/FFmpeg/node_modules）与 `.env` 被 `.gitignore` 排除，克隆后需按第 6 节自备环境。

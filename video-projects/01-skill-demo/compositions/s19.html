@@ -1,0 +1,48 @@
+<template>
+  <style>
+
+@font-face { font-family: "YaHei"; src: local("Microsoft YaHei"), local("微软雅黑"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "YaHei", sans-serif; color: #f7f1e3; background: #140b20; }
+.bg { position: absolute; inset: 0; background-color: #140b20; background-image: radial-gradient(rgba(124, 77, 255, 0.22) 1.6px, transparent 1.7px); background-size: 34px 34px; }
+.cap { position: absolute; left: 0; right: 0; bottom: 84px; text-align: center; opacity: 0; z-index: 60; }
+.cap span { display: inline-block; padding: 12px 36px; border-radius: 12px; background: rgba(8, 4, 14, 0.86); color: #ffffff; font-size: 44px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.pill { display: inline-block; padding: 10px 26px; border-radius: 14px; border: 4px solid #f7f1e3; font-weight: 900; }
+.gold { color: #ffc53d; }
+.shadow { text-shadow: 9px 9px 0 rgba(0, 0, 0, 0.85); }
+
+    #root { background: #140b20; }
+
+    .cm-tag { position: absolute; left: 110px; top: 84px; background: #ffc53d; color: #140b20; font-size: 44px; font-weight: 900; padding: 8px 28px; border-radius: 14px; }
+    .cm-main { position: absolute; left: 110px; top: 342px; font-size: 124px; font-weight: 900; line-height: 1.25; white-space: nowrap; text-shadow: 12px 12px 0 rgba(0,0,0,0.85); }
+    .cm-main .em { color: #ffc53d; display: inline-block; }
+    .cm-check { position: absolute; left: 1610px; top: 402px; width: 196px; height: 196px; border-radius: 50%; border: 9px solid #3ddc97; background: rgba(20,11,32,0.9); color: #3ddc97; font-size: 112px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .cm-sub { position: absolute; left: 114px; top: 588px; font-size: 40px; font-weight: 700; color: #b9a8d6; }
+  
+  </style>
+  <div id="root" data-composition-id="s19" data-width="1920" data-height="1080">
+    
+    <div class="bg"></div>
+    <div class="cm-tag" id="s19-tag">第二镜 · 通过</div>
+    <div class="cm-main" id="s19-main">人物一<span class="em">动</span>，梗就出来了</div>
+    <div class="cm-check" id="s19-check">✓</div>
+    <div class="cm-sub" id="s19-sub">素材③ 第二镜 · 完整 8 秒 · 原声</div>
+    <!-- 字幕 -->
+    <div class="cap" id="s19-cap0"><span>人物一动，梗就出来了。</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s19-tag", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.26, ease: "power2.out" }, 0.04);
+      tl.fromTo("#s19-main", { opacity: 0, scale: 0.9, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(1.6)" }, 0.12);
+      tl.fromTo("#s19-main .em", { scale: 0.7 }, { scale: 1.18, duration: 0.2, ease: "back.out(2.2)" }, 0.42);
+      tl.to("#s19-main .em", { scale: 1, duration: 0.16, ease: "power2.out" }, 0.62);
+      tl.fromTo("#s19-sub", { opacity: 0 }, { opacity: 1, duration: 0.24 }, 0.5);
+      tl.fromTo("#s19-check", { opacity: 0, scale: 2.4, rotate: -40 }, { opacity: 1, scale: 1, rotate: -8, duration: 0.24, ease: "power4.in" }, 0.72);
+      tl.fromTo("#s19-cap0", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.25);
+      tl.set("#s19-cap0", { opacity: 0 }, 2.21);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s19"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,77 @@
+<template>
+  <style>
+
+@font-face { font-family: "YaHei"; src: local("Microsoft YaHei"), local("微软雅黑"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "YaHei", sans-serif; color: #f7f1e3; background: #140b20; }
+.bg { position: absolute; inset: 0; background-color: #140b20; background-image: radial-gradient(rgba(124, 77, 255, 0.22) 1.6px, transparent 1.7px); background-size: 34px 34px; }
+.cap { position: absolute; left: 0; right: 0; bottom: 84px; text-align: center; opacity: 0; z-index: 60; }
+.cap span { display: inline-block; padding: 12px 36px; border-radius: 12px; background: rgba(8, 4, 14, 0.86); color: #ffffff; font-size: 44px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.pill { display: inline-block; padding: 10px 26px; border-radius: 14px; border: 4px solid #f7f1e3; font-weight: 900; }
+.gold { color: #ffc53d; }
+.shadow { text-shadow: 9px 9px 0 rgba(0, 0, 0, 0.85); }
+
+    #root { background: #140b20; }
+
+    .s09-tag { position: absolute; left: 110px; top: 78px; background: #ffc53d; color: #140b20; font-size: 62px; font-weight: 900; padding: 4px 30px 8px; border-radius: 14px; letter-spacing: 0.12em; }
+    .s09-row { position: absolute; left: 110px; top: 206px; width: 1700px; height: 220px; display: flex; align-items: center; gap: 32px; }
+    .s09-big { font-size: 196px; font-weight: 900; color: #ffc53d; line-height: 1; text-shadow: 10px 10px 0 rgba(0,0,0,0.85); white-space: nowrap; }
+    .s09-eq { font-size: 146px; font-weight: 900; line-height: 1; }
+    .s09-card { width: 470px; height: 200px; background: #1e1033; border: 5px solid #f7f1e3; border-radius: 20px; box-shadow: 12px 12px 0 rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; font-size: 72px; font-weight: 900; white-space: nowrap; }
+    .s09-bar { position: absolute; left: 110px; top: 500px; width: 1700px; height: 110px; display: flex; gap: 10px; }
+    .s09-cell { position: relative; flex: 1; border: 3px solid rgba(247,241,227,0.28); border-radius: 12px; background: #2a1a44; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 900; }
+    .s09-cell.on { background: #ffc53d; border-color: #f7f1e3; color: #140b20; flex: 2.2; }
+    .s09-ticks { position: absolute; left: 112px; top: 620px; width: 1696px; display: flex; justify-content: space-between; font-size: 32px; font-weight: 700; color: #b9a8d6; }
+    .s09-bubble-wrap { position: absolute; left: 1080px; top: 700px; width: 620px; height: 140px; }
+    .s09-bubble { position: absolute; inset: 0; border: 4px dashed #b9a8d6; border-radius: 20px; background: #1e1033; display: flex; align-items: center; justify-content: center; font-size: 50px; font-weight: 900; }
+    .s09-stamp { position: absolute; left: 50%; top: 50%; margin-left: -190px; margin-top: -78px; width: 380px; height: 156px; border: 9px solid #ff5a4e; border-radius: 14px; background: rgba(20,11,32,0.94); color: #ff5a4e; font-size: 92px; font-weight: 900; display: flex; align-items: center; justify-content: center; letter-spacing: 0.06em; opacity: 0; }
+  
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+    
+    <div class="bg"></div>
+    <div class="s09-tag" id="s09-tag">铁律</div>
+    <div class="s09-row">
+      <div class="s09-big" id="s09-big">8 秒</div>
+      <div class="s09-eq" id="s09-eq">=</div>
+      <div class="s09-card" id="s09-c1">1 个镜头</div>
+      <div class="s09-card" id="s09-c2">1 句台词</div>
+    </div>
+    <div class="s09-bar" id="s09-bar">
+      <div class="s09-cell on">镜头 + 一句台词</div>
+      <div class="s09-cell"></div><div class="s09-cell"></div><div class="s09-cell"></div><div class="s09-cell"></div><div class="s09-cell"></div><div class="s09-cell"></div><div class="s09-cell"></div>
+    </div>
+    <div class="s09-ticks" id="s09-ticks"><span>0 秒</span><span>8 秒 = 上限</span></div>
+    <div class="s09-bubble-wrap" id="s09-bw" data-layout-allow-overlap>
+      <div class="s09-bubble">第二句台词</div>
+      <div class="s09-stamp" id="s09-stamp">被切掉</div>
+    </div>
+    <!-- 字幕 -->
+    <div class="cap" id="s09-cap0"><span>记住一条铁律：8 秒里只放一个镜头、</span></div>
+    <div class="cap" id="s09-cap1"><span>一句台词。塞两句，</span></div>
+    <div class="cap" id="s09-cap2"><span>后面那句一定被切掉，等于白做。</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s09-tag", { x: -60, rotate: -3 }, { x: 0, rotate: 0, duration: 0.28, ease: "power3.out" }, 0);
+      tl.fromTo("#s09-big", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.08);
+      tl.fromTo("#s09-eq", { opacity: 0 }, { opacity: 1, duration: 0.18 }, 0.2);
+      tl.fromTo("#s09-bar", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.3);
+      tl.fromTo("#s09-ticks", { opacity: 0 }, { opacity: 1, duration: 0.24 }, 0.42);
+      tl.fromTo("#s09-c1", { opacity: 0, y: 44, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.5)" }, 2.6);
+      tl.fromTo("#s09-c2", { opacity: 0, y: 44, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.5)" }, 3.52);
+      tl.fromTo("#s09-bw", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "back.out(1.6)" }, 4.45);
+      tl.fromTo("#s09-stamp", { opacity: 0, scale: 2.4, rotate: -24 }, { opacity: 1, scale: 1, rotate: -9, duration: 0.2, ease: "power4.in" }, 6.3);
+      tl.to("#s09-bw", { x: 170, y: -50, rotate: 12, opacity: 0, duration: 0.5, ease: "power2.in" }, 6.62);
+      tl.fromTo("#s09-cap0", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.25);
+      tl.set("#s09-cap0", { opacity: 0 }, 3.54);
+      tl.fromTo("#s09-cap1", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 3.58);
+      tl.set("#s09-cap1", { opacity: 0 }, 5.21);
+      tl.fromTo("#s09-cap2", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 5.25);
+      tl.set("#s09-cap2", { opacity: 0 }, 7.99);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s09"] = tl;
+    })();
+  </script>
+</template>

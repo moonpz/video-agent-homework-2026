@@ -1,0 +1,86 @@
+<template>
+  <style>
+
+@font-face { font-family: "YaHei"; src: local("Microsoft YaHei"), local("微软雅黑"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "YaHei", sans-serif; color: #f7f1e3; background: #140b20; }
+.bg { position: absolute; inset: 0; background-color: #140b20; background-image: radial-gradient(rgba(124, 77, 255, 0.22) 1.6px, transparent 1.7px); background-size: 34px 34px; }
+.cap { position: absolute; left: 0; right: 0; bottom: 84px; text-align: center; opacity: 0; z-index: 60; }
+.cap span { display: inline-block; padding: 12px 36px; border-radius: 12px; background: rgba(8, 4, 14, 0.86); color: #ffffff; font-size: 44px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.pill { display: inline-block; padding: 10px 26px; border-radius: 14px; border: 4px solid #f7f1e3; font-weight: 900; }
+.gold { color: #ffc53d; }
+.shadow { text-shadow: 9px 9px 0 rgba(0, 0, 0, 0.85); }
+
+    #root { background: #140b20; }
+
+    .s03-kicker { position: absolute; left: 112px; top: 64px; font-size: 42px; font-weight: 800; color: #b79cff; letter-spacing: 0.06em; }
+    .s03-title { position: absolute; left: 108px; top: 122px; font-size: 98px; font-weight: 900; text-shadow: 10px 10px 0 rgba(0,0,0,0.85); }
+    .s03-title .hl { color: #ffc53d; }
+    .s03-row { position: absolute; left: 110px; top: 288px; width: 1700px; display: flex; gap: 28px; }
+    .s03-card { position: relative; width: 404px; height: 466px; background: #1e1033; border: 5px solid #f7f1e3; border-radius: 24px; box-shadow: 14px 14px 0 rgba(0,0,0,0.85); padding: 24px 26px; }
+    .s03-icon { height: 200px; display: flex; align-items: center; justify-content: center; }
+    .s03-name { margin-top: 16px; font-size: 68px; font-weight: 900; }
+    .s03-views { margin-top: 10px; font-size: 32px; font-weight: 700; color: #b9a8d6; }
+    .s03-card .boom { position: absolute; right: 18px; top: 16px; width: 72px; height: 72px; border-radius: 50%; background: #ff5a4e; border: 4px solid #f7f1e3; color: #fff; font-size: 38px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .s03-foot { position: absolute; left: 0; right: 0; top: 792px; text-align: center; }
+    .s03-foot span { display: inline-block; background: #ffc53d; color: #140b20; font-size: 46px; font-weight: 900; padding: 10px 34px; border-radius: 14px; border: 4px solid #140b20; }
+  
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080">
+    
+    <div class="bg"></div>
+    <div class="s03-kicker" id="s03-kicker">现象 · 一个梗带火一个宇宙</div>
+    <div class="s03-title" id="s03-title">各种灭霸小剧场 <span class="hl">全网出道</span></div>
+    <div class="s03-row">
+      <div class="s03-card" id="s03-card1"><div class="s03-icon"><svg viewBox="0 0 200 160" width="200" height="160" aria-hidden="true">
+      <rect x="38" y="62" width="124" height="74" rx="16" fill="#ffc53d" stroke="#f7f1e3" stroke-width="5" />
+      <rect x="24" y="52" width="152" height="18" rx="9" fill="#f7f1e3" />
+      <path d="M154 44 L188 18" stroke="#f7f1e3" stroke-width="10" stroke-linecap="round" />
+      <path d="M66 36 Q58 20 70 10 M100 36 Q92 20 104 10 M134 36 Q126 20 138 10" stroke="#d8cbe8" stroke-width="7" stroke-linecap="round" fill="none" />
+    </svg></div><div class="s03-name">厨房版</div><div class="s03-views">128w+ 播放</div><span class="boom">爆</span></div>
+      <div class="s03-card" id="s03-card2"><div class="s03-icon"><svg viewBox="0 0 200 160" width="200" height="160" aria-hidden="true">
+      <rect x="24" y="26" width="152" height="102" rx="10" fill="#173a2c" stroke="#8a5a2b" stroke-width="10" />
+      <path d="M46 62 H150 M46 86 H126" stroke="#f7f1e3" stroke-width="8" stroke-linecap="round" />
+      <path d="M160 128 L188 108" stroke="#ffc53d" stroke-width="10" stroke-linecap="round" />
+    </svg></div><div class="s03-name">教室版</div><div class="s03-views">96w+ 播放</div><span class="boom">爆</span></div>
+      <div class="s03-card" id="s03-card3"><div class="s03-icon"><svg viewBox="0 0 200 160" width="200" height="160" aria-hidden="true">
+      <rect x="44" y="16" width="112" height="132" rx="8" fill="#3a2560" stroke="#f7f1e3" stroke-width="5" />
+      <rect x="62" y="36" width="28" height="24" fill="#ffc53d" /><rect x="110" y="36" width="28" height="24" fill="#ffc53d" />
+      <rect x="62" y="76" width="28" height="24" fill="#ffc53d" /><rect x="110" y="76" width="28" height="24" fill="#b79cff" />
+      <rect x="86" y="114" width="28" height="34" fill="#241238" stroke="#f7f1e3" stroke-width="4" />
+    </svg></div><div class="s03-name">宿舍版</div><div class="s03-views">73w+ 播放</div><span class="boom">爆</span></div>
+      <div class="s03-card" id="s03-card4"><div class="s03-icon"><svg viewBox="0 0 200 160" width="200" height="160" aria-hidden="true">
+      <rect x="26" y="24" width="92" height="112" rx="22" fill="#7c4dff" stroke="#f7f1e3" stroke-width="5" />
+      <rect x="44" y="58" width="22" height="10" rx="5" fill="#ffc53d" /><rect x="78" y="58" width="22" height="10" rx="5" fill="#ffc53d" />
+      <path d="M48 98 H96" stroke="#2a1450" stroke-width="8" stroke-linecap="round" />
+      <circle cx="144" cy="96" r="38" fill="#8b6b4a" stroke="#f7f1e3" stroke-width="5" />
+      <path d="M114 74 L120 52 L138 66 Z" fill="#7a5a3a" /><path d="M174 74 L168 52 L150 66 Z" fill="#7a5a3a" />
+      <rect x="116" y="84" width="56" height="18" rx="9" fill="#2a2018" />
+      <circle cx="130" cy="93" r="6" fill="#f7f1e3" /><circle cx="158" cy="93" r="6" fill="#f7f1e3" />
+    </svg></div><div class="s03-name">父子版</div><div class="s03-views">152w+ 播放</div><span class="boom">爆</span></div>
+    </div>
+    <div class="s03-foot" id="s03-foot"><span>一个比一个离谱 · 刷都刷不完</span></div>
+    <!-- 字幕 -->
+    <div class="cap" id="s03-cap0"><span>课堂版、厨房版、宿舍版、父子版，</span></div>
+    <div class="cap" id="s03-cap1"><span>各种灭霸小剧场一个比一个离谱，</span></div>
+    <div class="cap" id="s03-cap2"><span>刷都刷不完。</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s03-kicker", { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.28, ease: "power2.out" }, 0.04);
+      tl.fromTo("#s03-title", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: "power2.out" }, 0.12);
+      tl.fromTo(".s03-card", { opacity: 0, y: 200, rotate: 3 }, { opacity: 1, y: 0, rotate: 0, duration: 0.42, stagger: 0.18, ease: "back.out(1.4)" }, 3.07);
+      tl.fromTo(".s03-card .boom", { scale: 0 }, { scale: 1, duration: 0.22, stagger: 0.18, ease: "back.out(2.2)" }, 3.33);
+      tl.fromTo("#s03-foot", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 5.78);
+      tl.fromTo("#s03-cap0", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.25);
+      tl.set("#s03-cap0", { opacity: 0 }, 3.09);
+      tl.fromTo("#s03-cap1", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 3.13);
+      tl.set("#s03-cap1", { opacity: 0 }, 5.8);
+      tl.fromTo("#s03-cap2", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 5.84);
+      tl.set("#s03-cap2", { opacity: 0 }, 6.88);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

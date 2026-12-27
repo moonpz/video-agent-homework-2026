@@ -1,106 +1,208 @@
-# 交付报告 · 01-skill-demo
+# 交付报告 · 01-skill-demo（完整版 3:46）
 
-> 选题：《用灭霸做灭霸视频》——AI 是怎么把一段文字变成视频的（知识科普，用户提供脚本与灵光 AI 素材）
-> 成片：`deliverables/01-skill-demo.mp4`（7,512,597 字节 · 39.57s）
+> 选题：《用灭霸做灭霸视频》——从漫威霸主到「灭霸的霸爸爸是灭建国」玩梗爆火，再到用 AI 亲手做一条灭霸小剧场（知识科普）
+> 成片：`deliverables/01-skill-demo.mp4`（41,684,580 B · 225.967s / 3:45.97 · 6779 帧 · 1920×1080 / 30fps / H.264 + AAC 48kHz 双声道）
 > 分镜：`storyboards/01-skill-demo.storyboard.md` + `storyboards/01-skill-demo.json`
-> HyperFrames 项目：`video-projects/01-skill-demo/`（新建，未改 `hyperframes-demo/`）
+> HyperFrames 项目：`video-projects/01-skill-demo/`（29 镜，工具脚本 `tools/*.cjs` 程序化生成；未改 `hyperframes-demo/`）
+> 版本说明：本版按用户 2026-12-27 反馈**重做**，取代旧的 39.54s 短版；旧版工程、分镜、成片、报告、check 已备份到 `out/archive-01-short-40s/`（`out/` 被 `.gitignore` 忽略，不入库）。
 
-## 1. 输入与分镜
+## 1. 输入、重做原因与分镜
 
-- 输入：用户提供的 `用灭霸做灭霸视频-分镜脚本.docx`（29 镜 / 3 分 46 秒）压缩为 7 镜 39.54s 短版；素材为 `视频素材/` 中灵光 AI 生成的 8 秒片段（`e028d6d0…mp4`，转码为 `clip-a.mp4`）与三镜拼接成片前 4.9s（`5a6c2253…mp4` → `clip-b.mp4`）。
-- 7 个镜头：`s1` 钩子 3.70s → `s2` 素材原声 8.04s → `s3` 三步流程 4.80s → `s4` 8 秒铁律 4.45s → `s5` 三段提示词要点 8.45s → `s6` 成片节选原声 4.90s → `s7` 公式 + 「下课」印章收尾 5.20s，总时长 **39.54s**。
-- 旁白 5 段（s2/s6 保留素材原声、无旁白），其余文字与图形全部 HTML/CSS/SVG 自绘；中文字体 `@font-face local("Microsoft YaHei")`，不联网；未用 BGM，仅 media-use 内置 Pixabay 音效（whoosh×5、pop×1、impact×1），`assets/sfx/CREDITS.md` 随项目保留。
-- 迭代自评（信息节奏 / 文本可读性 / 视觉一致性 / 音画同步，改前→改后）见 `storyboards/01-skill-demo.storyboard.md` 末节。
+**用户脚本**：`用灭霸做灭霸视频-分镜脚本.docx`（29 镜，原案约 3 分 46 秒；5 个素材位：4 段 8 秒 + 1 段 24 秒成片；素材位播放时旁白静音、保留素材原声）。
+**用户重命名后的素材**（`视频素材/` 目录下共 5 个文件，全部使用）：
 
-## 2. TTS 合成（逐镜头）
+| 用户素材（重命名后） | 实测规格 | 工程转码文件 | 对应素材位 | 全片使用镜头与时间段 | 播放方式 |
+| --- | --- | --- | --- | --- | --- |
+| `开头钩子.mp4` | 620×840 · 24fps · 8.043s · 313,994 B | `assets/video/hook-teacher.mp4` | 素材① 灭霸教棍版 | s05，25.54–33.58（8.04s） | 完整播放 · 保留原声 · 不叠旁白 |
+| `圣诞素材1.mp4` | 620×840 · 24fps · 8.043s · 379,932 B | `assets/video/xmas1.mp4` | 素材② 第一镜 | s13，92.32–100.36（8.04s） | 完整播放 · 保留原声 · 不叠旁白 |
+| `圣诞素材2.mp4` | 620×840 · 24fps · 8.043s · 676,509 B | `assets/video/xmas2.mp4` | 素材③ 第二镜 | s18，126.56–134.60（8.04s） | 完整播放 · 保留原声 · 不叠旁白 |
+| `圣诞素材3.mp4` | 620×840 · 24fps · 8.043s · 395,968 B | `assets/video/xmas3.mp4` | 素材④ 第三镜 | s23，163.69–171.73（8.04s） | 完整播放 · 保留原声 · 不叠旁白 |
+| `成片（剪辑后）.mp4` | 720×976 · 30fps · 24.776s · 2,078,751 B | `assets/video/final24.mp4` | 素材⑤ 成片 24 秒 | s27，187.82–212.60（24.78s） | 完整播放 · 保留原声 · 播放器 UI |
 
-命令模板（工作区根目录执行，密钥只从 `.env` 读取）：
+五段素材合计 4×8.043 + 24.776 = **56.94s**，全部从第 0 帧播放至最后一帧（转码为 H.264 + AAC 48kHz 双声道，时长不变）。
+
+**旧短版（39.54s）的问题（用户反馈）**：
+1. 开头钩子错：旧版直接从「怎么又是灭霸」进三步教学，没有先立起漫威里高高在上的灭霸，没有讲「灭霸的霸爸爸是灭建国」谐音梗带火，也没有呈现课堂/厨房/宿舍/父子各种小剧场刷屏的现象。
+2. 科普被压扁：29 镜原案被压成 7 镜，梗科普与提示词要点几乎消失。
+3. 素材残缺、位置不对：只用了 2 段素材，且 24.78s 成片被截成 4.9s 节选；另外 3 段素材完全没出现。
+
+**本次完整版 29 镜 225.91s（3 分 46 秒）结构**：
+- **钩子（s01–s05，25.54s）**：s01 漫威紫脸灭霸 + 无限手套六颗宝石随旁白逐颗点亮（「一个响指毁灭宇宙」）→ s02 黑板语文课「你爸叫灭建国」+ 巨字「灭霸的霸爸爸是灭建国」+「全网爆火」红章 → s03 课堂/厨房/宿舍/父子四卡小剧场「刷都刷不完」→ s04 手机信息流桥接「看得我手痒，我也用 AI 做了一条」→ s05 素材① 灭霸教棍版完整 8.04s 原声。
+- **梗科普（s06–s07，15.62s）**：s06 宇宙霸主 vs 中国式日常的反差「越严肃越离谱」→ s07 一本正经紫脸配最家常台词的冷幽默「这就是流量密码」。
+- **手艺教学（s08–s26，138.62s）**：s08 三步走（写提示词 → 灵光 AI 生成 8 秒 → 剪映拼起来）+ s09 铁律（8 秒 = 1 个镜头 + 1 句台词，塞两句第二句被切掉）；随后三回合各 5 镜：
+  - 第一回合 s10 提示词（灭霸沙发玩手机 + 台词）→ s11 划重点（人物场景 / 台词即字幕 / 暖调自然光影）→ s12 点发送 → s13 素材② 第一镜完整 8.04s 原声 → s14 点评「一句台词，一个人，够了」；
+  - 第二回合 s15 提示词（承接上一幕 + 小浣熊钻出扑来）→ s16 划重点（接、动、氛围）→ s17 再点一次 → s18 素材③ 第二镜完整 8.04s 原声 → s19 点评「人物一动，梗就出来了」；
+  - 第三回合 s20 提示词（扶额苦笑 + 亲一口反转）→ s21 划重点（情绪写出来 + 括号补「带着笑容」）→ s22 发送 → s23 素材④ 第三镜完整 8.04s 原声 → s24 点评「有反转，才有结尾」；
+  - s25 剪映 mock（三段拖入对齐、BGM 音量 30%、自动字幕改错字、导出 1080P）→ s26 导出成功「24 秒，成了」。
+- **成片与收束（s27–s29，38.09s）**：s27 素材⑤ 成片完整 24.78s 原声播放（极简播放器 UI + 三段刻度进度条 + 时间码 00:24）→ s28 五词公式（谁/在哪/干什么/说什么/什么情绪 → 生成 8 秒 × 3 段 = 24 秒）→ s29 举教棍「下课」彩蛋 3.2s。
+
+**「有时间限制吗？」**：作业第 6 条建议「3 条视频，每条 20–40 秒」，所以旧版做成了 39.54s；`skills/video-production/SKILL.md` 里 15–40s 的 `RULES` 是 `video-agent` App 内的输入约束。本次按你的明确要求做完整长版 3 分 46 秒（与 docx 原案一致），不受旧短版时长限制；02、03 两条仍为 30 秒级短片。
+
+## 2. TTS 合成（逐镜头，23 段）
+
+命令模板（工作区根目录执行，密钥仅从 `.env` 读取，不打印）：
 
 ```powershell
-node qwen-tts.mjs "最近刷手机，首页怎么全是灭霸？" --out video-projects/01-skill-demo/assets/audio/s1.wav --voice longanlingxin_v3.1 --speed 1.05
+node qwen-tts.mjs "你印象里的灭霸，是漫威里那个戴着无限手套、一个响指毁灭宇宙的霸主。" --out video-projects/01-skill-demo/assets/audio/s01.wav --model qwen-audio-3.1-tts-plus --voice longanlingxin_v3.1 --speed 1.08
 ```
 
-| 镜头 | 模型 / 音色 | speed | 文本 | 实测时长（ffprobe） | 文件字节 |
-| --- | --- | --- | --- | --- | --- |
-| s1 | qwen-audio-3.1-tts-plus / longanlingxin_v3.1 | 1.05 | 最近刷手机，首页怎么全是灭霸？ | 3.276s | 157,302 |
-| s3 | 同上 | 1.05 | 其实就三步：写提示词，生成八秒，再拼起来。 | 4.267s | 204,844 |
-| s4 | 同上 | 1.05 | 铁律：八秒里，只放一个镜头、一句台词。 | 4.038s | 193,872 |
-| s5 | 同上 | 1.12 | 三段提示词，三个关键词：人物台词写清楚，承接上一幕加动作，情绪写进括号里。 | 8.143s | 390,902 |
-| s7 | 同上 | 1.05 | 三段八秒，拼成二十四秒。下课！ | 3.810s | 182,902 |
+实际由 `video-projects/01-skill-demo/tools/synth.cjs` 遍历 23 个有旁白的镜头逐镜调用 `qwen-tts.mjs` 合成，`ffprobe` 实测时长写入 `tools/audio-meta.json`：
 
-时间轴按实测时长排：镜头时长 = 0.25s 留白 + 音频时长 + 0.3s 尾（末镜 2.2s 收尾）；字幕按标点分组、按字数比例落在 `[audioStart, audioEnd]` 内，切换时先隐后显，无叠字。
+| 镜头 | 旁白文本 | 实测时长（ffprobe） | 文件 | 字节 |
+| --- | --- | --- | --- | --- |
+| s01 | 你印象里的灭霸，是漫威里那个戴着无限手套、一个响指毁灭宇宙的霸主。 | 6.148s | assets/audio/s01.wav | 295,156 |
+| s02 | 可谁能想到，这位高高在上的霸主，竟被一句谐音梗“灭霸的霸爸爸是灭建国”彻底带火。 | 7.852s | assets/audio/s02.wav | 376,932 |
+| s03 | 课堂版、厨房版、宿舍版、父子版，各种灭霸小剧场一个比一个离谱，刷都刷不完。 | 6.667s | assets/audio/s03.wav | 320,044 |
+| s04 | 看得我手痒，我也用 AI 做了一条。 | 2.667s | assets/audio/s04.wav | 128,044 |
+| s06 | 为什么偏偏是灭霸？因为反差：宇宙级反派，被塞进课堂讲辈分梗，越严肃越离谱。 | 7.259s | assets/audio/s06.wav | 348,488 |
+| s07 | 一本正经的紫脸，配最家常的台词，这种冷幽默谁都能接两句，这就是流量密码。 | 7.259s | assets/audio/s07.wav | 348,488 |
+| s08 | 看懂梗，再说手艺：把提示词发给灵光 AI，它回你一段 8 秒视频；换个词再来一段；最后丢进剪映拼起来、配乐、加字幕。 | 10.593s | assets/audio/s08.wav | 508,488 |
+| s09 | 记住一条铁律：8 秒里只放一个镜头、一句台词。塞两句，后面那句一定被切掉，等于白做。 | 7.778s | assets/audio/s09.wav | 373,378 |
+| s10 | 第一段，我写的是：灭霸窝在沙发上玩手机，手机亮着圣诞壁纸；他一边划一边说：老妹在学校没人陪她过圣诞，给她发个小红包吧。 | 10.667s | assets/audio/s10.wav | 512,044 |
+| s11 | 三个要点：人物和场景要写清楚；台词单独写一句，再补上“说的话就是字幕”；最后，写出暖调和自然光影。 | 8.889s | assets/audio/s11.wav | 426,710 |
+| s12 | 行，点发送，等一两分钟。 | 2.444s | assets/audio/s12.wav | 117,378 |
+| s14 | 一句台词，一个人，够了。 | 2.519s | assets/audio/s14.wav | 120,932 |
+| s15 | 第二段加动作：承接上一幕，手机炸开金色雪花，戴圣诞帽的小浣熊钻出来扑向灭霸，大喊：谢谢老姐，我爱你就像老鼠爱大米！ | 10.593s | assets/audio/s15.wav | 508,488 |
+| s16 | 重点：接、动、氛围。“承接上一幕”让两镜接得上；“钻出来、扑过来”，人物才动得起来；雪花，是给画面加滤镜。 | 8.741s | assets/audio/s16.wav | 419,600 |
+| s17 | 再点一次。 | 1.111s | assets/audio/s17.wav | 53,378 |
+| s19 | 人物一动，梗就出来了。 | 2.000s | assets/audio/s19.wav | 96,044 |
+| s20 | 第三段加反转：灭霸扶额苦笑，慢慢坐下说：扎啤老妹，你也是神了。小浣熊掏出圣诞帽扣在他头上，亲了他一口。 | 10.074s | assets/audio/s20.wav | 483,600 |
+| s21 | 关键是情绪：笑和苦笑都要写出来，再在括号里补一句“此刻带着笑容”，不然只剩一张面无表情的紫脸；最后亲一口，是反转，也是结尾。 | 12.519s | assets/audio/s21.wav | 600,932 |
+| s22 | 最后一段，发送。 | 1.556s | assets/audio/s22.wav | 74,710 |
+| s24 | 有反转，才有结尾。 | 1.926s | assets/audio/s24.wav | 92,488 |
+| s25 | 打开剪映：按顺序拖进去，首尾对齐；圣诞配乐音量压到三成；自动字幕改错字，导出 1080P。 | 8.963s | assets/audio/s25.wav | 430,266 |
+| s26 | 一条 24 秒的灭霸视频，成了。 | 3.333s | assets/audio/s26.wav | 160,044 |
+| s28 | 所以真不难：谁、在哪、干什么、说什么、什么情绪，一句话写清楚；生成 8 秒，凑三段，剪映一拼。 | 9.556s | assets/audio/s28.wav | 458,710 |
+
+- 23 段旁白实测总时长 **151.114s**；5 段素材原声 **56.94s**；其余为镜头留白（前 0.25s + 尾 0.3s）与结尾定格，总时间轴 **225.91s**（3:46，与 docx 原案「约 3 分 46 秒」一致）。
+- 镜头时长 = 0.25s 留白 + 实测音频时长 + 0.3s 尾（最短 2.7s）；素材镜时长 = 素材实测时长；s29 收尾 3.2s。
+- 字幕按中文标点切为 1–4 组（每组 ≤18 字），组内时间按字数比例分配；字幕 bottom 84px、44px 白字 + 半透明黑底；切换先隐后显。画面重点（划线、要点卡、发送、素材切换）用字幕分句时刻驱动。
+- 音效 18 处来自 media-use 内置 Pixabay 库（`assets/sfx/CREDITS.md`）：whoosh×9、pop×4、click×4、impact×1，音量 0.14–0.32 压在旁白之下；未用 BGM。
 
 ## 3. HyperFrames 校验（check）
 
-- 首次 `.\hyperframes.cmd check`：**1 个 Layout error** —— `s4` 中 `#s4-stamp`（红章「被切掉」）与 `.s4-bubble`（气泡「第二句台词」）文字重叠；另有 `s1` 装饰色块溢出告警、`s3` SVG 角标字号偏小（22 → 32）与 `s6` 素材裁长 5.2s 大于资源可用 4.9s。
-- 修复：`s4` 气泡移到进度条下方独立一行，容器 `.s4-bubble-wrap` 标注 `data-layout-allow-overlap`；`s1` 色块标注 `data-layout-allow-overflow`；`s3` SVG 文字调大；重排时间轴后 `clip-b` 裁到 4.9s。
-- 最终 `check`（退出码 0，报告副本 `deliverables/check-01.json`，`ok: true`）：
+- 首轮 check（报告 `2ccfaedd-…json`）：`Check passed`，0 error；发现若干 warning：`s01 #s01-glabel` 缺 id 导致 GSAP 空目标警告；s29 教棍旋转溢出 top 48.81px；s29 结尾文案 `line_unread`（1.69s < 2.00s）。
+- 修复（真实改动）：`layouts-a.cjs` 的 s01 补 `id="s01-glabel"`；`layouts-c.cjs` 的 s29 教棍改用 `svgOrigin: "304 250"` 并给 SVG 加 `data-layout-allow-overflow`；`build.cjs` 的 s29 时长 2.8 → 3.2s；重建 29 镜 HTML、根 `index.html` 与分镜 JSON。
+- 最终 `check`（退出码 0，`ok: true`，报告副本 `deliverables/check-01.json`，原报告 `e671c676-1ff6-4be7-b77f-0f7c92c55ead.json`）：
 
-| 分节 | ok | error | warning |
-| --- | --- | --- | --- |
-| lint | true | 0 | 7（全部 `font_face_local_only`：本机字体，预期） |
-| runtime | true | 0 | 1（`clip_media_fit`：根级 `<audio>` 探针误报，见 §6） |
-| layout | true | 0 | 0 |
-| motion | true | 0 | 0 |
-| contrast | true | 0 | 0 |
-| craft | true | 0 | 1（`line_unread`：短暂镜头停留阈值提示） |
-| audio | true | 0 | 0 |
+| 分节 | ok | error | warning | info | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| lint | true | 0 | 30 | 0 | `font_face_local_only`×29（本机字体，预期）+ `composition_file_too_large`×1（根 index 29 镜宿主，355 行） |
+| runtime | true | 0 | 1 | 0 | `clip_media_fit`：根级 `<audio>` 探针误报（成片响度实测有声，见 §5） |
+| layout | true | 0 | 0 | 3 | info：s11 提示词节选条形遮挡、s22 光标 SVG 压过「发送」、s27 播放器视频 alpha 不可读（均为装饰层/视频层提示） |
+| motion | true | 0 | 0 | 0 | — |
+| contrast | true | 0 | 0 | 0 | 35/35 采样点 WCAG AA 通过 |
+| craft | true | 0 | 20 | 0 | 均为 `line_unread`：短字幕/短文案停留时长阈值提示（如「再点一次。」0.75s、「亲了他一口。」1.13s），不影响 0 error 判定 |
+| audio | true | 0 | 0 | 0 | — |
 
-- 关键帧预览：`.\hyperframes.cmd snapshot --review --no-browser-gpu` 输出到 `video-projects/01-skill-demo/.hyperframes/review-01/`（13 张 beat PNG + `elements.json` 元素盒模型，共 45 个文件）；用于核对每个元素在 1920×1080 内的包围盒（无越界、无文本盒相交）。
+- 素材完整性校验：s05/s13/s18/s23/s27 的 `<video class="clip" data-has-audio="true" data-start="0" data-duration="…">` 时长分别为 8.04/8.04/8.04/8.04/24.78s，与源素材实测时长一致；素材镜均无旁白字幕与旁白音轨。
 
 ## 4. 渲染
 
+### 4.1 单次全片渲染为什么没走通（如实记录）
+
+- **环境限制**：本机只有浏览器 `D:\translation\DangoTranslator\rdr\chromium\chrome.exe` 可用（无 SwiftShader/ANGLE dll）。`--workers 4` 时 HyperFrames 打印 `[Parallel] Chrome has no WebGL context; capturing on one worker`，退回单 worker；用 `HYPERFRAMES_BROWSER_PATH` 指向 Edge 试 4 workers 时卡在 `Starting browsers (0/4 ready)` 超时放弃。单 worker 截图约 0.7s/帧，6779 帧理论约 80 分钟。
+- **全片渲染失败**：对 canonical `video-projects/01-skill-demo/` 跑完整渲染时，提取 5 段视频帧与音轨后，在音频阶段报 `[best-effort] Render blocked by 1 correctness warning: audio_processing_failed: Audio mix failed; output would be video-only`（`generateAudioMs=357,286`，`FFmpeg exited with code 4294967274`，AAC 容器 `Duration 00:04:37.74`，`Error writing trailer: Invalid argument`），画面截图只到 60/6778 帧。判断为 HyperFrames 0.10.68 对本片 41 条根音频（23 旁白 + 18 音效）+ 5 条视频内嵌音轨、总长 >60s 的 AAC 编码/拼接问题；旧 39.54s 单段版本无此问题。
+
+### 4.2 采用的渲染链路（画面全部由 HyperFrames 渲染）
+
+1. **拆 5 个无声分段工程**：`node video-projects\01-skill-demo\tools\build-parts.cjs` 读取 `storyboards/01-skill-demo.json`，把 29 镜拆成 `out/parts-01/p1..p5`（`out/` 被 `.gitignore` 忽略，不入库）。每段复用 canonical `compositions/sNN.html`，仅将 `<video>` 改为 `muted` 且 `data-has-audio="false"`、去掉根级 `<audio>`；视频标签的 `data-duration`、`object-fit` 与画面时间轴不变。
+2. **5 段并发渲染**（每段独立工程目录 + 独立 `HYPERFRAMES_CACHE_DIR=C:\Users\x3667\AppData\Local\Temp\hf-cache-pN` 规避全局渲染锁）：
+
 ```powershell
-Push-Location video-projects\01-skill-demo
-..\..\hyperframes.cmd render --workers 4 --no-browser-gpu --output renders\01-skill-demo.mp4
+cd out\parts-01\pN
+$env:HYPERFRAMES_CACHE_DIR="C:\Users\x3667\AppData\Local\Temp\hf-cache-pN"
+..\..\..\hyperframes.cmd render --workers 1 --no-browser-gpu --experimental-fast-capture --output renders\01-pN.mp4
 ```
 
-- 退出码 **0**；输出：`7.2 MB · 39.6s video · rendered in 7m 16.8s`（software gpu；setup 0.2s / compile 5.4s / capture 5m 12.6s / extract 17.5s / audio 17.0s / encode 1.1s / assemble 3.1s）。
-- 参数决策：本机无系统 Chrome，`hyperframes.cmd` 自动探测到本机 Chromium；硬件 GPU 实测过慢（3.7s 片段约 4m55s），改用 `--no-browser-gpu --workers 4` 提速约 5 倍；`--workers 8` 实测无提升。
-- 渲染后清理了 3 个速度测试片段（`renders/test-*.mp4`），成片复制到 `deliverables/01-skill-demo.mp4`。
+| 分段 | 镜头 | 时间轴（规划） | 实际帧数 | 实际时长 | 输出大小 | 渲染窗口（本机时间） | 结果 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| p1 | s01–s07 | 0–49.20s | 1476 | 49.200s | 6,636,182 B | 01:20:36 → 01:38:10（17m34s） | 一次成功 |
+| p2 | s08–s13 | 49.20–100.36s | 1535 | 51.167s | 6,065,510 B | 01:20:36 首轮失败；01:39:39 → 01:46:48 重跑（7m09s） | 重跑成功 |
+| p3 | s14–s19 | 100.36–137.30s | 1109 | 36.967s | 6,080,328 B | 01:20:36 首轮失败；01:43:29 → 01:48:04 重跑（4m35s） | 重跑成功 |
+| p4 | s20–s26 | 137.30–187.82s | 1516 | 50.533s | 6,533,585 B | 01:20:36 → 01:40:24（19m48s） | 一次成功 |
+| p5 | s27–s29 | 187.82–225.91s | 1143 | 38.100s | 11,121,116 B | 01:20:36 → 01:43:10（22m34s） | 一次成功 |
+
+- 合计 6779 帧 / 225.9667s；整批墙钟 01:20:36 → 01:48:42 约 **28m06s**（含 2 段重跑）。成功日志均含 `100% Render complete` 与 `@hf-result`。
+- 首轮 p2/p3 失败原因（日志原文）：`[Render] The composition's script kept the page busy for 45000ms ...` / `page.goto failed ... timeoutMs=60000 elapsedMs=52724 url=.../index.html error=Navigating frame was detached`（5 路并发同时启动浏览器 + 拷贝抽取帧时的资源竞争，`stageTimings.videoExtractMs≈455s`）；降低并发后重跑均成功，渲染内容未改动。
+- 每段日志保留在 `out/parts-01/pN/renders/`（不入库）；5 个 mp4 同为 1920×1080 / 30fps / H.264 only（无声）。
+
+3. **拼接无声画面**（`out/concat-01.txt` 顺序列出 5 段）：
+
+```powershell
+hyperframes\tools\ffmpeg\bin\ffmpeg.exe -y -f concat -safe 0 -i out\concat-01.txt -c copy -movflags +faststart out\video-01-silent.mp4
+# ffprobe：225.966667s / 6779 packets / 1920x1080 / 30fps / h264 / 36,433,825 B
+```
+
+4. **按 canonical `index.html` 时间轴混合全片音频**：`node video-projects\01-skill-demo\tools\mix-final-audio.cjs`
+
+- 解析 canonical `index.html` 的 23 条旁白 + 18 个音效（`data-start` / `data-duration` / `data-volume`），加 5 段素材原声（素材镜的 `<video>` 音轨，音量 1.0、时机为镜头起点、时长 8.04/8.04/8.04/8.04/24.776s），共 **46 轨**；
+- 每轨统一 `aresample=48000`、48kHz 立体声、按控件音量、裁到实测时长、`adelay` 到镜头时间点，`amix=inputs=46:normalize=0`（不压总音量），输出 `out/mix-01.wav`（PCM 16-bit / 48kHz / 立体声 / **225.966667s** / 43,385,678 B）；
+- 因分段渲染帧数取整，p3/p4/p5 实际起点相对规划累计偏移 +0.0067 / +0.0333 / +0.0467s；脚本把对应分段的全部旁白/音效/素材原声同步平移同样偏移，音画严格对齐（p1、p2 偏移 0）。
+- 说明：音频**未**由 HyperFrames 混音（原因见 4.1），但各声源文件、时间点、音量均来自 canonical 工程；画面 100% 由 HyperFrames 渲染，ffmpeg 只负责 concat、按原时间轴混音与封装。
+
+5. **混流封装**：
+
+```powershell
+hyperframes\tools\ffmpeg\bin\ffmpeg.exe -y -i out\video-01-silent.mp4 -i out\mix-01.wav `
+  -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart `
+  out\01-skill-demo-final.mp4
+```
+
+- 产物 `out/01-skill-demo-final.mp4` = `deliverables/01-skill-demo.mp4` = `video-projects/01-skill-demo/renders/01-skill-demo.mp4`（三处 SHA-256 一致：`5CFF8D687DBAE25B33AC991BC8CC6A4C65584485C843834360FD88F6601DFB87`）。
 
 ## 5. 成片验证
 
-**ffprobe**（`hyperframes\tools\ffmpeg\bin\ffprobe.exe -v error -print_format json -show_format -show_streams deliverables\01-skill-demo.mp4`）：
-
-| 项 | 结果 |
-| --- | --- |
-| 容器 / 时长 | mov,mp4 / **39.5667s**（时间轴 39.54s，差 0.027s：1187 帧按 30fps 取整） |
-| 视频流 | **h264**，**1920×1080**，**30/1 fps**，`yuv420p`，1187 帧 |
-| 音频流 | **aac**，48000 Hz，双声道 |
-| 大小 | 7,512,597 字节 |
-
-**黑帧检测**：`ffmpeg -i deliverables\01-skill-demo.mp4 -vf "blackdetect=d=0.1:pix_th=0.05" -an -f null -` → 无任何 `black_start` 段落（0 黑帧）。
-
-**响度检测**：`ffmpeg -i deliverables\01-skill-demo.mp4 -vn -af volumedetect -f null -` → `mean_volume: -22.8 dB`、`max_volume: -3.6 dB`，确认旁白、素材原声与音效混音存在且未削波。
-
-**抽帧**（0% / 25% / 50% / 75% / 100%，对应帧号 0 / 296 / 593 / 889 / 1186）：
-
-| 文件 | 对应时间 | 字节 |
+| 检查项 | 命令/方法 | 实测结果 |
 | --- | --- | --- |
-| `deliverables/frames/01-skill-demo-01.jpg` | 0.00s（s1 钩子） | 96,900 |
-| `deliverables/frames/01-skill-demo-02.jpg` | 9.87s（s2 素材镜） | 175,691 |
-| `deliverables/frames/01-skill-demo-03.jpg` | 19.77s（s4 铁律） | 156,473 |
-| `deliverables/frames/01-skill-demo-04.jpg` | 29.63s（s6 成片节选） | 113,691 |
-| `deliverables/frames/01-skill-demo-05.jpg` | 39.53s（s7 结束定格） | 152,078 |
+| 封装与规格 | `ffprobe -show_entries format=duration,size,bit_rate -show_entries stream=...` | `duration=225.966667s`（3:45.97）；`size=41,684,580 B`；`bit_rate=1,475,778 bps`；视频流 `h264 1920×1080 30fps 6779 帧`；音频流 `aac 48000Hz 2ch 225.966667s` |
+| SHA-256 | `Get-FileHash -Algorithm SHA256` | 成片、`renders/`、`out/` 三份一致：`5CFF8D68…601DFB87` |
+| 画面完整性 | `blackdetect=d=0.1:pix_th=0.10` | 7 段被标记：0–0.133、6.700–6.833、15.100–15.233、22.333–22.500、33.600–33.733、184.000–184.233、212.667–212.900s（均 0.13–0.23s），无长黑段 |
+| 深色转场并非纯黑 | `signalstats` 抽样 0 / 6.75 / 15.15 / 22.4 / 33.65s | `YAVG=28.17~28.54`、`YMIN=19~22`、`YMAX=50~112`、`UAVG≈136`：为全片深紫底 `#140b20`（`reference_background rgb [20,11,32]`）的转场低谷，仍有画面内容与紫色色度，非空白黑帧 |
+| 全片响度 | `volumedetect` | `mean_volume: -24.0 dB` / `max_volume: -2.7 dB` |
+| 素材①原声（s05，25.54s 起 8.04s） | `-ss 25.54 -t 8.04 -af volumedetect` | `mean -23.5 dB` / `max -5.1 dB` |
+| 素材②原声（s13，92.32s 起 8.04s） | `-ss 92.32 -t 8.04` | `mean -34.4 dB` / `max -14.5 dB`（素材本身较轻） |
+| 素材③原声（s18，126.567s 起 8.04s） | `-ss 126.567 -t 8.04` | `mean -21.1 dB` / `max -3.4 dB` |
+| 素材④原声（s23，163.723s 起 8.04s） | `-ss 163.723 -t 8.04` | `mean -28.0 dB` / `max -8.6 dB` |
+| 素材⑤原声（s27，187.867s 起 24.777s） | `-ss 187.867 -t 24.777` | `mean -19.2 dB` / `max -2.7 dB` |
 
-抽帧命令：`ffmpeg -y -v error -i deliverables\01-skill-demo.mp4 -vf "select='eq(n\,0)+eq(n\,296)+eq(n\,593)+eq(n\,889)+eq(n\,1186)'" -fps_mode passthrough -q:v 2 deliverables\frames\01-skill-demo-%02d.jpg`（退出码 0）。五帧体积 97–176KB 且互不相同，非纯色/非黑帧。
+- 5 段素材区段均检测到连续原声，且素材镜内无旁白音轨叠加；素材画面/原声按 4.2 节偏移量平移 0–47ms 以对齐分段帧取整。
+- 抽帧（模型不能读图，全部留档人工复核；单帧 `signalstats` 均有内容）：
 
-> 说明：当前对话模型无法读取图片（Read/browser 子代理均返回 `Current model cannot read image`），因此**画面内容未目视确认**，抽帧已留存供人工复核；画面质量由 `check` 的 layout / contrast / motion / craft 静态检查、snapshot `elements.json` 盒模型与上述像素级检测（黑帧、响度、帧大小）共同佐证。
+| 文件 | 时间点 | 大小 | YAVG / YMAX |
+| --- | --- | --- | --- |
+| `deliverables/frames/01-skill-demo-01.jpg` | 0.50s（0% 取开场淡入后） | 152,389 B | 31.24 / 255 |
+| `deliverables/frames/01-skill-demo-02.jpg` | 56.49s（25%） | 201,771 B | 27.12 / 255 |
+| `deliverables/frames/01-skill-demo-03.jpg` | 112.98s（50%） | 198,148 B | 109.71 / 255 |
+| `deliverables/frames/01-skill-demo-04.jpg` | 169.48s（75%） | 176,052 B | 36.04 / 252 |
+| `deliverables/frames/01-skill-demo-05.jpg` | 225.30s（100% 末镜定格） | 144,822 B | 28.07 / 255 |
+| `deliverables/frames/01-skill-demo-material-1.jpg` | 29.56s（素材①播放中） | 189,786 B | 48.98 / 255 |
+| `deliverables/frames/01-skill-demo-material-2.jpg` | 96.34s（素材②播放中） | 171,081 B | 37.06 / 255 |
+| `deliverables/frames/01-skill-demo-material-3.jpg` | 130.59s（素材③播放中） | 170,936 B | 37.01 / 254 |
+| `deliverables/frames/01-skill-demo-material-4.jpg` | 167.74s（素材④播放中） | 167,253 B | 34.20 / 253 |
+| `deliverables/frames/01-skill-demo-material-5.jpg` | 200.26s（素材⑤成片播放中） | 149,520 B | 30.09 / 249 |
+
+- 旧短版 `01-skill-demo-01..05.jpg` 已全部覆盖为完整版抽帧。
 
 ## 6. 已知告警与说明
 
-- `runtime: clip_media_fit … failed to load`（1 条 warning）：对根级 `<audio>` 的探针误报；证据：渲染产物 `volumedetect` 为 mean −22.8 dB / max −3.6 dB，且 3.7s 测试片段（`test-s1.mp4`）实测 mean −23.7 dB / max −8.2 dB，人声确实在成片中。
-- `lint: font_face_local_only`（7 条）：按要求仅使用本机 Microsoft YaHei，不使用在线字体。
-- `craft: line_unread`（1 条 warning）：个别短停留文字的提示性阈值，不影响可读性判定为 error。
-- 全片未用 BGM，未引用未授权素材。
+- `runtime: clip_media_fit`（1 条 warning）：check 内对根级 `<audio>` 的加载探针误报。证据：成片 `volumedetect` 与 5 段素材区段音量（见 §5）均检测到人声/原声。
+- `lint: font_face_local_only`（29 条）：按要求仅使用本机 Microsoft YaHei，不使用在线字体。
+- `lint: composition_file_too_large`（1 条）：29 个镜头宿主的根 `index.html`，警告性质，check 通过。
+- `craft: line_unread`（20 条）：口语化短句（如「再点一次。」）按 TTS 实测时长排轴，停留略低于提示阈值，不影响 0 error；如需全部消除可整体放慢语速或提高 `speed` 到 1.0，但会拉长全片。
+- layout 的 3 条 info 分别为：s11 提示词节选行上的高亮条/行框遮挡提示、s22 光标图标压过发送按钮、s27 播放器视频 alpha 不可读，均为装饰/视频层，非文本可读性错误。
+- 当前模型无法读图：未做目视检查，抽帧留档供人工复核；画面质量由 check（layout/motion/contrast/craft）、ffprobe、blackdetect、volumedetect（含逐素材区段）、抽帧体积与像素统计共同佐证。
+- 全片 16:9 1920×1080；5 段用户素材为竖屏，统一置于中央带边框的圆角舞台内完整显示（`object-fit: cover`），未被裁剪时长或切段。
+- `blackdetect` 的 7 段 0.13–0.23s 标记：跨镜转场处深紫背景 `#140b20` 的短暂低谷（YAVG≈28，仍有画面内容，见 §5 signalstats），不是空白黑帧，也不在 5 段素材播放区间内。
 
 ## 7. 交付清单
 
 | 交付物 | 路径 |
 | --- | --- |
-| 成片 | `deliverables/01-skill-demo.mp4` |
-| 抽帧 | `deliverables/frames/01-skill-demo-01..05.jpg` |
+| 成片（3:46 完整版） | `deliverables/01-skill-demo.mp4` |
+| 抽帧（0/25/50/75/100%） | `deliverables/frames/01-skill-demo-01..05.jpg` |
+| 素材位抽帧（5 段素材播放中） | `deliverables/frames/01-skill-demo-material-*.jpg` |
 | check 报告 | `deliverables/check-01.json` |
 | 分镜 | `storyboards/01-skill-demo.storyboard.md`、`storyboards/01-skill-demo.json` |
-| 项目源码 | `video-projects/01-skill-demo/`（index.html、compositions/s1..s7.html、assets/audio、assets/video、assets/sfx、assets/vendor） |
+| 项目源码 | `video-projects/01-skill-demo/`（`index.html`、`compositions/s01..s29.html`、`tools/*.cjs`（含 `build-parts.cjs` 分段脚本与 `mix-final-audio.cjs` 混音脚本）、`assets/audio`、`assets/video`、`assets/sfx`、`assets/vendor`） |
+| 旧短版归档（不入库） | `out/archive-01-short-40s/` |

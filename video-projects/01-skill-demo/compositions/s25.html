@@ -1,0 +1,86 @@
+<template>
+  <style>
+
+@font-face { font-family: "YaHei"; src: local("Microsoft YaHei"), local("微软雅黑"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "YaHei", sans-serif; color: #f7f1e3; background: #140b20; }
+.bg { position: absolute; inset: 0; background-color: #140b20; background-image: radial-gradient(rgba(124, 77, 255, 0.22) 1.6px, transparent 1.7px); background-size: 34px 34px; }
+.cap { position: absolute; left: 0; right: 0; bottom: 84px; text-align: center; opacity: 0; z-index: 60; }
+.cap span { display: inline-block; padding: 12px 36px; border-radius: 12px; background: rgba(8, 4, 14, 0.86); color: #ffffff; font-size: 44px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.pill { display: inline-block; padding: 10px 26px; border-radius: 14px; border: 4px solid #f7f1e3; font-weight: 900; }
+.gold { color: #ffc53d; }
+.shadow { text-shadow: 9px 9px 0 rgba(0, 0, 0, 0.85); }
+
+    #root { background: #140b20; }
+
+    .ed-pill { position: absolute; left: 110px; top: 64px; background: #ffc53d; color: #140b20; font-size: 42px; font-weight: 900; padding: 6px 26px; border-radius: 12px; }
+    .ed-export { position: absolute; left: 1500px; top: 62px; width: 310px; height: 86px; background: #ff4d6d; color: #ffffff; border: 4px solid #f7f1e3; border-radius: 16px; box-shadow: 8px 8px 0 rgba(0,0,0,0.85); font-size: 44px; font-weight: 900; display: flex; align-items: center; justify-content: center; z-index: 8; }
+    .ed-bin { position: absolute; left: 110px; top: 158px; width: 1700px; height: 238px; background: #161022; border: 4px solid rgba(247,241,227,0.3); border-radius: 20px; }
+    .ed-binl { position: absolute; left: 24px; top: 12px; font-size: 32px; font-weight: 800; color: #b9a8d6; }
+    .ed-bin-card { position: absolute; top: 62px; width: 300px; height: 140px; background: #241238; border: 4px solid #f7f1e3; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 900; }
+    .ed-bc1 { left: 70px; } .ed-bc2 { left: 420px; } .ed-bc3 { left: 770px; }
+    .ed-tl { position: absolute; left: 110px; top: 420px; width: 1700px; height: 400px; background: #161022; border: 4px solid rgba(247,241,227,0.3); border-radius: 20px; }
+    .ed-trk { position: absolute; left: 40px; top: 18px; font-size: 30px; font-weight: 800; color: #b9a8d6; }
+    .ed-slot { position: absolute; top: 64px; width: 500px; height: 92px; border: 4px dashed rgba(247,241,227,0.35); border-radius: 14px; }
+    .ed-slot1 { left: 40px; } .ed-slot2 { left: 560px; } .ed-slot3 { left: 1080px; }
+    .ed-blk { position: absolute; top: 64px; width: 500px; height: 92px; border: 4px solid #f7f1e3; border-radius: 14px; box-shadow: 8px 8px 0 rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 900; }
+    .ed-blk1 { left: 40px; background: #7c4dff; color: #ffffff; }
+    .ed-blk2 { left: 560px; background: #ffc53d; color: #140b20; }
+    .ed-blk3 { left: 1080px; background: #b06bff; color: #ffffff; }
+    .ed-bgm { position: absolute; left: 40px; top: 190px; width: 1580px; height: 66px; background: #241238; border: 3px dashed #ffc53d; border-radius: 12px; display: flex; align-items: center; padding-left: 24px; font-size: 36px; font-weight: 900; color: #ffc53d; }
+    .ed-sub { position: absolute; left: 40px; top: 276px; width: 1580px; height: 66px; background: #241238; border: 3px dashed #d8cbe8; border-radius: 12px; display: flex; align-items: center; padding-left: 24px; font-size: 36px; font-weight: 900; color: #d8cbe8; }
+  
+  </style>
+  <div id="root" data-composition-id="s25" data-width="1920" data-height="1080">
+    
+    <div class="bg"></div>
+    <div class="ed-pill" id="ed-pill">剪映 · 新建项目 16:9</div>
+    <div class="ed-export" id="ed-export">导出 1080P</div>
+    <div class="ed-bin" id="ed-bin">
+      <div class="ed-binl">素材箱</div>
+      <div class="ed-bin-card ed-bc1" id="ed-bc1">第一镜 8s</div>
+      <div class="ed-bin-card ed-bc2" id="ed-bc2">第二镜 8s</div>
+      <div class="ed-bin-card ed-bc3" id="ed-bc3">第三镜 8s</div>
+    </div>
+    <div class="ed-tl" id="ed-tl">
+      <div class="ed-trk">时间轴</div>
+      <div class="ed-slot ed-slot1"></div>
+      <div class="ed-slot ed-slot2"></div>
+      <div class="ed-slot ed-slot3"></div>
+      <div class="ed-blk ed-blk1" id="ed-blk1">第一镜 8s</div>
+      <div class="ed-blk ed-blk2" id="ed-blk2">第二镜 8s</div>
+      <div class="ed-blk ed-blk3" id="ed-blk3">第三镜 8s</div>
+      <div class="ed-bgm" id="ed-bgm">圣诞 BGM · 音量 30%</div>
+      <div class="ed-sub" id="ed-sub">自动字幕 · 已校对</div>
+    </div>
+    <!-- 字幕 -->
+    <div class="cap" id="s25-cap0"><span>打开剪映：按顺序拖进去，首尾对齐；</span></div>
+    <div class="cap" id="s25-cap1"><span>圣诞配乐音量压到三成；</span></div>
+    <div class="cap" id="s25-cap2"><span>自动字幕改错字，导出 1080P。</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ed-pill", { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.26, ease: "power2.out" }, 0.04);
+      tl.fromTo("#ed-export", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 0.14);
+      tl.fromTo("#ed-bin", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.06);
+      tl.fromTo(".ed-bin-card", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.26, stagger: 0.1, ease: "back.out(1.6)" }, 0.16);
+      tl.fromTo("#ed-tl", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.1);
+      tl.fromTo("#ed-blk1", { opacity: 0, x: 30, y: -264 }, { opacity: 1, x: 0, y: 0, duration: 0.36, ease: "power2.out" }, 0.19);
+      tl.fromTo("#ed-blk2", { opacity: 0, x: -140, y: -264 }, { opacity: 1, x: 0, y: 0, duration: 0.36, ease: "power2.out" }, 0.49);
+      tl.fromTo("#ed-blk3", { opacity: 0, x: -310, y: -264 }, { opacity: 1, x: 0, y: 0, duration: 0.36, ease: "power2.out" }, 0.79);
+      tl.fromTo("#ed-bgm", { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.34, ease: "power2.out" }, 3.97);
+      tl.fromTo("#ed-sub", { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.34, ease: "power2.out" }, 6.17);
+      tl.to("#ed-export", { scale: 0.9, duration: 0.08, ease: "power2.in" }, 7.36);
+      tl.to("#ed-export", { scale: 1, duration: 0.16, ease: "back.out(2)" }, 7.44);
+      tl.fromTo("#s25-cap0", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.25);
+      tl.set("#s25-cap0", { opacity: 0 }, 3.59);
+      tl.fromTo("#s25-cap1", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 3.63);
+      tl.set("#s25-cap1", { opacity: 0 }, 5.79);
+      tl.fromTo("#s25-cap2", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 5.83);
+      tl.set("#s25-cap2", { opacity: 0 }, 9.17);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s25"] = tl;
+    })();
+  </script>
+</template>

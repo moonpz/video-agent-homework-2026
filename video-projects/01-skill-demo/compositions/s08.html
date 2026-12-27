@@ -1,0 +1,80 @@
+<template>
+  <style>
+
+@font-face { font-family: "YaHei"; src: local("Microsoft YaHei"), local("微软雅黑"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "YaHei", sans-serif; color: #f7f1e3; background: #140b20; }
+.bg { position: absolute; inset: 0; background-color: #140b20; background-image: radial-gradient(rgba(124, 77, 255, 0.22) 1.6px, transparent 1.7px); background-size: 34px 34px; }
+.cap { position: absolute; left: 0; right: 0; bottom: 84px; text-align: center; opacity: 0; z-index: 60; }
+.cap span { display: inline-block; padding: 12px 36px; border-radius: 12px; background: rgba(8, 4, 14, 0.86); color: #ffffff; font-size: 44px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.pill { display: inline-block; padding: 10px 26px; border-radius: 14px; border: 4px solid #f7f1e3; font-weight: 900; }
+.gold { color: #ffc53d; }
+.shadow { text-shadow: 9px 9px 0 rgba(0, 0, 0, 0.85); }
+
+    #root { background: #140b20; }
+
+    .s08-kicker { position: absolute; left: 112px; top: 66px; font-size: 42px; font-weight: 800; color: #b79cff; letter-spacing: 0.06em; }
+    .s08-title { position: absolute; left: 108px; top: 120px; font-size: 96px; font-weight: 900; text-shadow: 10px 10px 0 rgba(0,0,0,0.85); }
+    .s08-title .hl { color: #ffc53d; }
+    .s08-mods { position: absolute; left: 110px; top: 300px; width: 1700px; height: 470px; }
+    .s08-mod { position: absolute; top: 0; width: 520px; height: 452px; background: #1e1033; border: 5px solid rgba(247,241,227,0.4); border-radius: 24px; box-shadow: 12px 12px 0 rgba(0,0,0,0.8); padding: 30px 32px; }
+    .s08-mod1 { left: 0; } .s08-mod2 { left: 590px; } .s08-mod3 { left: 1180px; }
+    .s08-ring { position: absolute; inset: -6px; border: 6px solid #ffc53d; border-radius: 28px; opacity: 0; }
+    .s08-badge { display: inline-block; background: #ffc53d; color: #140b20; font-size: 40px; font-weight: 900; padding: 6px 22px; border-radius: 12px; }
+    .s08-mt { margin-top: 24px; font-size: 64px; font-weight: 900; }
+    .s08-ms { margin-top: 14px; font-size: 34px; font-weight: 700; color: #d8cbe8; line-height: 1.4; }
+    .s08-ico { margin-top: 26px; }
+    .s08-arrow { position: absolute; top: 420px; width: 58px; text-align: center; font-size: 64px; font-weight: 900; color: #ffc53d; opacity: 0; }
+    .s08-a1 { left: 536px; } .s08-a2 { left: 1126px; }
+  
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1920" data-height="1080">
+    
+    <div class="bg"></div>
+    <div class="s08-kicker" id="s08-kicker">看懂梗，再说手艺</div>
+    <div class="s08-title" id="s08-title">用 AI 做灭霸视频，就<span class="hl">三步</span></div>
+    <div class="s08-mods">
+      <div class="s08-mod s08-mod1" id="s08-m1"><div class="s08-ring" id="s08-r1"></div><span class="s08-badge">①</span><div class="s08-mt">写提示词</div><div class="s08-ms">把提示词发给灵光 AI</div>
+        <div class="s08-ico"><svg viewBox="0 0 300 120" width="300" height="120" aria-hidden="true"><rect x="12" y="14" width="276" height="80" rx="22" fill="#241238" stroke="#f7f1e3" stroke-width="4" /><rect x="38" y="40" width="170" height="10" rx="5" fill="#d8cbe8" /><rect x="38" y="62" width="110" height="10" rx="5" fill="#b79cff" /></svg></div>
+      </div>
+      <div class="s08-mod s08-mod2" id="s08-m2"><div class="s08-ring" id="s08-r2"></div><span class="s08-badge">②</span><div class="s08-mt">生成 8 秒</div><div class="s08-ms">换个词再来一段，凑齐镜头</div>
+        <div class="s08-ico"><svg viewBox="0 0 300 120" width="300" height="120" aria-hidden="true"><circle cx="68" cy="60" r="42" fill="none" stroke="#d8cbe8" stroke-width="10" /><path d="M68 18 A42 42 0 0 1 110 60" fill="none" stroke="#ffc53d" stroke-width="10" stroke-linecap="round" /><rect x="146" y="28" width="126" height="64" rx="14" fill="#7c4dff" stroke="#f7f1e3" stroke-width="4" /><text x="209" y="72" text-anchor="middle" font-size="36" font-weight="900" fill="#ffffff" font-family="YaHei">8 秒</text></svg></div>
+      </div>
+      <div class="s08-mod s08-mod3" id="s08-m3"><div class="s08-ring" id="s08-r3"></div><span class="s08-badge">③</span><div class="s08-mt">剪映拼起来</div><div class="s08-ms">配乐 · 字幕 · 导出</div>
+        <div class="s08-ico"><svg viewBox="0 0 300 120" width="300" height="120" aria-hidden="true"><rect x="12" y="26" width="82" height="66" rx="10" fill="#7c4dff" /><rect x="109" y="26" width="82" height="66" rx="10" fill="#ff8a3d" /><rect x="206" y="26" width="82" height="66" rx="10" fill="#ff4d6d" /><rect x="12" y="98" width="276" height="8" rx="4" fill="#ffc53d" /></svg></div>
+      </div>
+      <div class="s08-arrow s08-a1" id="s08-a1">→</div>
+      <div class="s08-arrow s08-a2" id="s08-a2">→</div>
+    </div>
+    <!-- 字幕 -->
+    <div class="cap" id="s08-cap0"><span>看懂梗，再说手艺：把提示词发给灵光 AI，</span></div>
+    <div class="cap" id="s08-cap1"><span>它回你一段 8 秒视频；</span></div>
+    <div class="cap" id="s08-cap2"><span>换个词再来一段；最后丢进剪映拼起来、</span></div>
+    <div class="cap" id="s08-cap3"><span>配乐、加字幕。</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s08-kicker", { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.26, ease: "power2.out" }, 0.04);
+      tl.fromTo("#s08-title", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 0.12);
+      tl.fromTo("#s08-m1", { opacity: 0.3, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.3);
+      tl.fromTo("#s08-r1", { opacity: 0 }, { opacity: 1, duration: 0.24 }, 0.40);
+      tl.fromTo("#s08-a1", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.24 }, 3.86);
+      tl.fromTo("#s08-m2", { opacity: 0.3, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 4.02);
+      tl.fromTo("#s08-r2", { opacity: 0 }, { opacity: 1, duration: 0.24 }, 4.12);
+      tl.fromTo("#s08-a2", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.24 }, 7.88);
+      tl.fromTo("#s08-m3", { opacity: 0.3, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 8.04);
+      tl.fromTo("#s08-r3", { opacity: 0 }, { opacity: 1, duration: 0.24 }, 8.14);
+      tl.fromTo("#s08-cap0", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.25);
+      tl.set("#s08-cap0", { opacity: 0 }, 4.04);
+      tl.fromTo("#s08-cap1", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 4.08);
+      tl.set("#s08-cap1", { opacity: 0 }, 6.24);
+      tl.fromTo("#s08-cap2", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 6.28);
+      tl.set("#s08-cap2", { opacity: 0 }, 9.52);
+      tl.fromTo("#s08-cap3", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 9.56);
+      tl.set("#s08-cap3", { opacity: 0 }, 10.8);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s08"] = tl;
+    })();
+  </script>
+</template>

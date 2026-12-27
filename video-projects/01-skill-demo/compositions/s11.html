@@ -1,0 +1,85 @@
+<template>
+  <style>
+
+@font-face { font-family: "YaHei"; src: local("Microsoft YaHei"), local("微软雅黑"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "YaHei", sans-serif; color: #f7f1e3; background: #140b20; }
+.bg { position: absolute; inset: 0; background-color: #140b20; background-image: radial-gradient(rgba(124, 77, 255, 0.22) 1.6px, transparent 1.7px); background-size: 34px 34px; }
+.cap { position: absolute; left: 0; right: 0; bottom: 84px; text-align: center; opacity: 0; z-index: 60; }
+.cap span { display: inline-block; padding: 12px 36px; border-radius: 12px; background: rgba(8, 4, 14, 0.86); color: #ffffff; font-size: 44px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.pill { display: inline-block; padding: 10px 26px; border-radius: 14px; border: 4px solid #f7f1e3; font-weight: 900; }
+.gold { color: #ffc53d; }
+.shadow { text-shadow: 9px 9px 0 rgba(0, 0, 0, 0.85); }
+
+    #root { background: #140b20; }
+
+    .hl-pill { position: absolute; left: 110px; top: 68px; background: #ffc53d; color: #140b20; font-size: 42px; font-weight: 900; padding: 6px 26px; border-radius: 12px; }
+    .hl-card { position: absolute; left: 110px; top: 156px; width: 870px; height: 636px; background: #1e1033; border: 5px solid #f7f1e3; border-radius: 24px; box-shadow: 14px 14px 0 rgba(0,0,0,0.85); padding: 30px 34px; }
+    .hl-ct { font-size: 32px; font-weight: 900; color: #b79cff; letter-spacing: 0.06em; margin-bottom: 22px; }
+    .hl-line { font-size: 38px; font-weight: 700; line-height: 78px; color: #f7f1e3; white-space: nowrap; }
+    .hl { position: relative; display: inline-block; }
+    .hl-t { position: relative; }
+    .hl-bar { position: absolute; left: -2px; right: -2px; bottom: 6px; height: 12px; background: #ffc53d; transform-origin: left center; }
+    .hlnote { color: #ffc53d; font-weight: 900; }
+    .hl-rows { position: absolute; left: 1034px; top: 156px; width: 772px; }
+    .hl-row { position: relative; height: 196px; margin-bottom: 24px; background: #1e1033; border: 4px solid rgba(247,241,227,0.36); border-radius: 22px; box-shadow: 10px 10px 0 rgba(0,0,0,0.8); padding: 22px 26px; display: flex; align-items: center; gap: 24px; }
+    .hl-ring { position: absolute; inset: -7px; border: 6px solid #ffc53d; border-radius: 26px; opacity: 0; }
+    .hl-num { flex-shrink: 0; width: 82px; height: 82px; border-radius: 50%; background: #ffc53d; color: #140b20; font-size: 48px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .hl-rt { font-size: 46px; font-weight: 900; line-height: 1.25; color: #f7f1e3; }
+    .hl-rd { margin-top: 8px; font-size: 30px; font-weight: 700; line-height: 1.35; color: #d8cbe8; }
+    .hl-foot { position: absolute; left: 110px; top: 820px; }
+    .hl-foot span { display: inline-block; background: #ffc53d; color: #140b20; font-size: 42px; font-weight: 900; padding: 8px 28px; border-radius: 14px; border: 4px solid #140b20; }
+  
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1920" data-height="1080">
+    
+    <div class="bg"></div>
+    <div class="hl-pill" id="s11-pill">第一回合 · 划重点</div>
+    <div class="hl-card" id="s11-card">
+      <div class="hl-ct">提示词节选 · 第一段</div>
+      <div class="hl-line"><span class="hl"><span class="hl-bar s11-hb-h1" id="s11-bar-1"></span><span class="hl-t">灭霸窝在沙发上玩手机</span></span><span class="hl"><span class="hl-bar s11-hb-，镜头慢慢拉近，" id="s11-bar-2"></span><span class="hl-t"></span></span></div>
+        <div class="hl-line">手机屏幕亮着圣诞壁纸，背景温馨居家；</div>
+        <div class="hl-line">他一边划手机一边说：“老妹在学校没</div>
+        <div class="hl-line">一个人过圣诞节，<span class="hl"><span class="hl-bar s11-hb-h2" id="s11-bar-3"></span><span class="hl-t">给她发个小红包吧。”</span></span><span class="hl"><span class="hl-bar s11-hb-" id="s11-bar-4"></span><span class="hl-t"></span></span></div>
+        <div class="hl-line"><span class="hl"><span class="hl-bar s11-hb-h3" id="s11-bar-5"></span><span class="hl-t">暖调，自然光影</span></span><span class="hl"><span class="hl-bar s11-hb-；" id="s11-bar-6"></span><span class="hl-t">h2b</span></span><span class="hl"><span class="hl-bar s11-hb-（说的话就是字幕）" id="s11-bar-7"></span><span class="hl-t"></span></span></div>
+    </div>
+    <div class="hl-rows">
+      <div class="hl-row" id="s11-r1"><div class="hl-ring" id="s11-ring1"></div><span class="hl-num">①</span><div><div class="hl-rt">人物 + 场景</div><div class="hl-rd">谁、在哪、干什么，先写清楚</div></div></div>
+      <div class="hl-row" id="s11-r2"><div class="hl-ring" id="s11-ring2"></div><span class="hl-num">②</span><div><div class="hl-rt">台词 = 字幕</div><div class="hl-rd">台词单独写一句，再补上“说的话就是字幕”</div></div></div>
+      <div class="hl-row" id="s11-r3"><div class="hl-ring" id="s11-ring3"></div><span class="hl-num">③</span><div><div class="hl-rt">光线 + 氛围</div><div class="hl-rd">暖调、自然光影，决定画面有没有“AI 味”</div></div></div>
+    </div>
+    <div class="hl-foot" id="s11-foot"><span>人物 / 台词 / 光线</span></div>
+    <!-- 字幕 -->
+    <div class="cap" id="s11-cap0"><span>三个要点：人物和场景要写清楚；</span></div>
+    <div class="cap" id="s11-cap1"><span>台词单独写一句，</span></div>
+    <div class="cap" id="s11-cap2"><span>再补上“说的话就是字幕”；最后，</span></div>
+    <div class="cap" id="s11-cap3"><span>写出暖调和自然光影。</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s11-pill", { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.26, ease: "power2.out" }, 0.04);
+      tl.fromTo("#s11-card", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out" }, 0.1);
+      tl.fromTo("#s11-foot", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 0.55);
+      tl.fromTo("#s11-r1", { opacity: 0.34, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 1.1);
+      tl.fromTo("#s11-ring1", { opacity: 0 }, { opacity: 1, duration: 0.24 }, 1.18);
+      tl.fromTo(".s11-hb-h1", { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "power2.out" }, 1.20);
+      tl.fromTo("#s11-r2", { opacity: 0.34, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 2.91);
+      tl.fromTo("#s11-ring2", { opacity: 0 }, { opacity: 1, duration: 0.24 }, 2.99);
+      tl.fromTo(".s11-hb-h2", { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "power2.out" }, 3.01);
+      tl.fromTo("#s11-r3", { opacity: 0.34, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 7.63);
+      tl.fromTo("#s11-ring3", { opacity: 0 }, { opacity: 1, duration: 0.24 }, 7.71);
+      tl.fromTo(".s11-hb-h3", { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "power2.out" }, 7.73);
+      tl.fromTo("#s11-cap0", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.25);
+      tl.set("#s11-cap0", { opacity: 0 }, 2.93);
+      tl.fromTo("#s11-cap1", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.97);
+      tl.set("#s11-cap1", { opacity: 0 }, 4.38);
+      tl.fromTo("#s11-cap2", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 4.42);
+      tl.set("#s11-cap2", { opacity: 0 }, 7.29);
+      tl.fromTo("#s11-cap3", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 7.33);
+      tl.set("#s11-cap3", { opacity: 0 }, 9.1);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s11"] = tl;
+    })();
+  </script>
+</template>

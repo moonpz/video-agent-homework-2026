@@ -1,0 +1,87 @@
+<template>
+  <style>
+
+@font-face { font-family: "YaHei"; src: local("Microsoft YaHei"), local("微软雅黑"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "YaHei", sans-serif; color: #f7f1e3; background: #140b20; }
+.bg { position: absolute; inset: 0; background-color: #140b20; background-image: radial-gradient(rgba(124, 77, 255, 0.22) 1.6px, transparent 1.7px); background-size: 34px 34px; }
+.cap { position: absolute; left: 0; right: 0; bottom: 84px; text-align: center; opacity: 0; z-index: 60; }
+.cap span { display: inline-block; padding: 12px 36px; border-radius: 12px; background: rgba(8, 4, 14, 0.86); color: #ffffff; font-size: 44px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.pill { display: inline-block; padding: 10px 26px; border-radius: 14px; border: 4px solid #f7f1e3; font-weight: 900; }
+.gold { color: #ffc53d; }
+.shadow { text-shadow: 9px 9px 0 rgba(0, 0, 0, 0.85); }
+
+    #root { background: #140b20; }
+
+    .s01-kicker { position: absolute; left: 112px; top: 130px; font-size: 42px; font-weight: 800; color: #b79cff; letter-spacing: 0.06em; }
+    .s01-title { position: absolute; left: 104px; top: 190px; font-size: 230px; font-weight: 900; line-height: 1; letter-spacing: 0.02em; text-shadow: 14px 14px 0 rgba(0,0,0,0.85); }
+    .s01-bar { position: absolute; left: 116px; top: 462px; width: 360px; height: 24px; background: #7c4dff; transform-origin: left center; }
+    .s01-sub { position: absolute; left: 112px; top: 530px; width: 900px; font-size: 62px; font-weight: 900; line-height: 1.5; }
+    .s01-sub .hl { color: #ffc53d; }
+    .s01-foot { position: absolute; left: 112px; top: 834px; background: #ffc53d; color: #140b20; font-size: 44px; font-weight: 900; padding: 10px 30px; border-radius: 14px; border: 4px solid #140b20; }
+    .s01-card { position: absolute; left: 1170px; top: 96px; width: 650px; height: 800px; background: #1e1033; border: 6px solid #f7f1e3; border-radius: 30px; box-shadow: 18px 18px 0 rgba(0,0,0,0.85); }
+    .s01-face { position: absolute; left: 125px; top: 42px; }
+    .s01-glove { position: absolute; left: 175px; top: 498px; }
+    .s01-gem { transform-origin: center center; }
+    .s01-glabel { position: absolute; left: 0; right: 0; top: 692px; text-align: center; font-size: 40px; font-weight: 800; color: #d8cbe8; }
+    .s01-glabel b { color: #ffc53d; }
+  
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+    
+    <div class="bg"></div>
+    <div class="s01-kicker" id="s01-kicker">漫威宇宙 · 终极反派</div>
+    <div class="s01-title" id="s01-title">灭霸</div>
+    <div class="s01-bar" id="s01-bar"></div>
+    <div class="s01-sub" id="s01-sub">戴着<span class="hl">无限手套</span>，<br />一个响指，<span class="hl">毁灭宇宙</span>。</div>
+    <div class="s01-foot" id="s01-foot">他本来高高在上</div>
+    <div class="s01-card" id="s01-card">
+      <div class="s01-face"><svg id="s01-face-svg" viewBox="0 0 200 220" width="400" height="440" aria-hidden="true">
+        <rect x="24" y="10" width="152" height="190" rx="38" fill="#7c4dff" stroke="#f7f1e3" stroke-width="6" />
+        <rect x="42" y="64" width="116" height="13" rx="6" fill="#2a1450" />
+        <rect x="52" y="88" width="32" height="14" rx="7" fill="#ffc53d" />
+        <rect x="116" y="88" width="32" height="14" rx="7" fill="#ffc53d" />
+        <path d="M100 106 V130" stroke="#2a1450" stroke-width="8" stroke-linecap="round" />
+        <path d="M64 160 H136" stroke="#2a1450" stroke-width="11" stroke-linecap="round" fill="none" />
+        <path d="M84 190 V204 M100 190 V206 M116 190 V204" stroke="#2a1450" stroke-width="6" stroke-linecap="round" />
+      </svg></div>
+      <div class="s01-glove">
+        <svg viewBox="0 0 240 160" width="300" height="200" aria-hidden="true">
+          <rect x="58" y="22" width="26" height="56" rx="13" fill="#ffc53d" stroke="#f7f1e3" stroke-width="4" />
+          <rect x="90" y="10" width="26" height="68" rx="13" fill="#ffc53d" stroke="#f7f1e3" stroke-width="4" />
+          <rect x="122" y="10" width="26" height="68" rx="13" fill="#ffc53d" stroke="#f7f1e3" stroke-width="4" />
+          <rect x="154" y="22" width="26" height="56" rx="13" fill="#ffc53d" stroke="#f7f1e3" stroke-width="4" />
+          <rect x="34" y="66" width="172" height="72" rx="26" fill="#ffc53d" stroke="#f7f1e3" stroke-width="4" />
+          <circle class="s01-gem" cx="34" cy="92" r="12" fill="#ff4d6d" stroke="#f7f1e3" stroke-width="3" /><circle class="s01-gem" cx="63" cy="92" r="12" fill="#ff8a3d" stroke="#f7f1e3" stroke-width="3" /><circle class="s01-gem" cx="92" cy="92" r="12" fill="#ffc53d" stroke="#f7f1e3" stroke-width="3" /><circle class="s01-gem" cx="121" cy="92" r="12" fill="#3ddc97" stroke="#f7f1e3" stroke-width="3" /><circle class="s01-gem" cx="150" cy="92" r="12" fill="#4da3ff" stroke="#f7f1e3" stroke-width="3" /><circle class="s01-gem" cx="179" cy="92" r="12" fill="#b06bff" stroke="#f7f1e3" stroke-width="3" />
+        </svg>
+      </div>
+      <div class="s01-glabel" id="s01-glabel">无限手套 · <b>一个响指</b></div>
+    </div>
+    <div class="s01-slash" style="display:none"></div>
+    <!-- 字幕 -->
+    <div class="cap" id="s01-cap0"><span>你印象里的灭霸，</span></div>
+    <div class="cap" id="s01-cap1"><span>是漫威里那个戴着无限手套、</span></div>
+    <div class="cap" id="s01-cap2"><span>一个响指毁灭宇宙的霸主。</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s01-kicker", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 0.05);
+      tl.fromTo("#s01-title", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(1.4)" }, 0.12);
+      tl.fromTo("#s01-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 0.3);
+      tl.fromTo("#s01-sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.36, ease: "power2.out" }, 0.42);
+      tl.fromTo("#s01-card", { opacity: 0, x: 90, rotate: 2 }, { opacity: 1, x: 0, rotate: 0, duration: 0.46, ease: "power3.out" }, 0.1);
+      tl.fromTo(".s01-gem", { opacity: 0.18, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.24, stagger: 0.42, ease: "back.out(2)" }, 1.7);
+      tl.fromTo("#s01-glabel", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 4.15);
+      tl.fromTo("#s01-foot", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 4.1);
+      tl.fromTo("#s01-cap0", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.25);
+      tl.set("#s01-cap0", { opacity: 0 }, 1.7);
+      tl.fromTo("#s01-cap1", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 1.74);
+      tl.set("#s01-cap1", { opacity: 0 }, 4.12);
+      tl.fromTo("#s01-cap2", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 4.16);
+      tl.set("#s01-cap2", { opacity: 0 }, 6.36);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>
