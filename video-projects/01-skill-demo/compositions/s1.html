@@ -1,0 +1,219 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "YaHei";
+      src: local("Microsoft YaHei"), local("微软雅黑");
+      font-weight: 100 900;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "YaHei", sans-serif;
+      color: #f7f1e3;
+      background: #140b20;
+    }
+    .s1-bg {
+      position: absolute;
+      inset: 0;
+      background-color: #140b20;
+      background-image: radial-gradient(rgba(124, 77, 255, 0.22) 1.6px, transparent 1.7px);
+      background-size: 34px 34px;
+    }
+    .s1-slab {
+      position: absolute;
+      width: 760px;
+      height: 1500px;
+      right: -90px;
+      top: -210px;
+      background: #241238;
+      transform: rotate(14deg);
+    }
+    .s1-left {
+      position: absolute;
+      left: 110px;
+      top: 126px;
+      width: 1000px;
+    }
+    .s1-kicker {
+      font-size: 40px;
+      font-weight: 700;
+      color: #b79cff;
+      letter-spacing: 0.04em;
+      margin-bottom: 28px;
+    }
+    .s1-title {
+      font-size: 168px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      text-shadow: 10px 10px 0 rgba(0, 0, 0, 0.85);
+      transform-origin: left center;
+    }
+    .s1-title .hl { color: #ffc53d; }
+    .s1-underline {
+      width: 340px;
+      height: 22px;
+      background: #7c4dff;
+      margin: 26px 0 0 6px;
+      transform-origin: left center;
+    }
+    .s1-sub {
+      margin-top: 34px;
+      font-size: 42px;
+      font-weight: 700;
+      color: #d8cbe8;
+      letter-spacing: 0.02em;
+    }
+    .s1-feed {
+      position: absolute;
+      right: 64px;
+      top: 56px;
+      width: 380px;
+    }
+    .s1-card {
+      position: relative;
+      width: 380px;
+      height: 250px;
+      margin-bottom: 20px;
+      background: #1e1033;
+      border: 5px solid #f7f1e3;
+      border-radius: 20px;
+      box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.85);
+      padding: 26px 24px;
+    }
+    .s1-face {
+      position: absolute;
+      left: 22px;
+      top: 26px;
+    }
+    .s1-name {
+      position: absolute;
+      left: 134px;
+      top: 40px;
+      font-size: 48px;
+      font-weight: 900;
+    }
+    .s1-views {
+      position: absolute;
+      left: 26px;
+      bottom: 22px;
+      font-size: 30px;
+      font-weight: 700;
+      color: #b9a8d6;
+    }
+    .s1-boom {
+      position: absolute;
+      right: -18px;
+      top: -18px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #ff5a4e;
+      border: 4px solid #f7f1e3;
+      color: #ffffff;
+      font-size: 36px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s1-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 84px;
+      text-align: center;
+      opacity: 0;
+    }
+    .s1-cap span {
+      display: inline-block;
+      padding: 12px 36px;
+      border-radius: 12px;
+      background: rgba(8, 4, 14, 0.84);
+      color: #ffffff;
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <div class="s1-bg"></div>
+    <div class="s1-slab" data-layout-allow-overflow></div>
+
+    <div class="s1-left">
+      <div class="s1-kicker" id="s1-kicker">AI 是怎么把一段文字变成视频的</div>
+      <div class="s1-title" id="s1-title">怎么又是<br /><span class="hl">灭霸</span>？</div>
+      <div class="s1-underline" id="s1-underline"></div>
+      <div class="s1-sub" id="s1-sub">3 步 · 7 个镜头 · 40 秒看懂</div>
+    </div>
+
+    <div class="s1-feed">
+      <div class="s1-card" id="s1-card1">
+        <span class="s1-face">
+          <svg viewBox="0 0 120 120" width="92" height="92" aria-hidden="true">
+            <rect x="16" y="8" width="88" height="104" rx="22" fill="#7c4dff" />
+            <rect x="30" y="40" width="18" height="11" rx="5" fill="#ffc53d" />
+            <rect x="72" y="40" width="18" height="11" rx="5" fill="#ffc53d" />
+            <path d="M40 80 H80" stroke="#2a1450" stroke-width="9" stroke-linecap="round" />
+            <path d="M50 90 V100 M70 90 V100" stroke="#2a1450" stroke-width="7" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="s1-name">厨房版</span>
+        <span class="s1-views">128w+ 播放</span>
+        <span class="s1-boom" data-boom>爆</span>
+      </div>
+      <div class="s1-card" id="s1-card2">
+        <span class="s1-face">
+          <svg viewBox="0 0 120 120" width="92" height="92" aria-hidden="true">
+            <rect x="16" y="8" width="88" height="104" rx="22" fill="#7c4dff" />
+            <rect x="30" y="40" width="18" height="11" rx="5" fill="#ffc53d" />
+            <rect x="72" y="40" width="18" height="11" rx="5" fill="#ffc53d" />
+            <path d="M40 80 H80" stroke="#2a1450" stroke-width="9" stroke-linecap="round" />
+            <path d="M50 90 V100 M70 90 V100" stroke="#2a1450" stroke-width="7" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="s1-name">教室版</span>
+        <span class="s1-views">96w+ 播放</span>
+        <span class="s1-boom" data-boom>爆</span>
+      </div>
+      <div class="s1-card" id="s1-card3">
+        <span class="s1-face">
+          <svg viewBox="0 0 120 120" width="92" height="92" aria-hidden="true">
+            <rect x="16" y="8" width="88" height="104" rx="22" fill="#7c4dff" />
+            <rect x="30" y="40" width="18" height="11" rx="5" fill="#ffc53d" />
+            <rect x="72" y="40" width="18" height="11" rx="5" fill="#ffc53d" />
+            <path d="M40 80 H80" stroke="#2a1450" stroke-width="9" stroke-linecap="round" />
+            <path d="M50 90 V100 M70 90 V100" stroke="#2a1450" stroke-width="7" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="s1-name">宿舍版</span>
+        <span class="s1-views">73w+ 播放</span>
+        <span class="s1-boom" data-boom>爆</span>
+      </div>
+    </div>
+
+    <div class="s1-cap" id="s1-cap"><span>最近刷手机，首页怎么全是灭霸？</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s1-title", { scale: 0.94 }, { scale: 1, duration: 0.32, ease: "power3.out" }, 0);
+      tl.fromTo("#s1-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.04);
+      tl.fromTo("#s1-underline", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 0.18);
+      tl.fromTo("#s1-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.24);
+      tl.fromTo(
+        ".s1-card",
+        { opacity: 0, y: 340, rotate: 4 },
+        { opacity: 1, y: 0, rotate: 0, duration: 0.5, stagger: 0.16, ease: "back.out(1.2)" },
+        0.1
+      );
+      tl.fromTo(".s1-boom", { scale: 0 }, { scale: 1, duration: 0.26, stagger: 0.16, ease: "back.out(2)" }, 0.46);
+      tl.fromTo("#s1-cap", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.25);
+      tl.to("#s1-cap", { opacity: 0, duration: 0.12, ease: "power1.in" }, 3.42);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

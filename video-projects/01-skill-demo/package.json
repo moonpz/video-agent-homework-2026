@@ -1,0 +1,9 @@
+{
+  "name": "01-skill-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "..\\..\\hyperframes.cmd check",
+    "render": "..\\..\\hyperframes.cmd render"
+  }
+}

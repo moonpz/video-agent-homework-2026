@@ -1,0 +1,349 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\01-skill-demo\\compositions\\s1.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\01-skill-demo\\compositions\\s2.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\01-skill-demo\\compositions\\s3.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\01-skill-demo\\compositions\\s4.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\01-skill-demo\\compositions\\s5.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\01-skill-demo\\compositions\\s6.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\01-skill-demo\\compositions\\s7.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      }
+    ],
+    "filesScanned": 8
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "12 media element(s) failed to load (vo-s1, vo-s3, vo-s4, vo-s5, vo-s7, sfx-whoosh-1, sfx-whoosh-2, sfx-whoosh-3, sfx-whoosh-4, sfx-whoosh-5, sfx-pop-1, sfx-impact-1), so their slot vs. source fit was not checked. A longer --timeout will not help: check that the source exists and plays in Chrome.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "39.54",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 18.334,
+        "selector": "#s4-cap1 > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 802.91,
+          "top": 925,
+          "right": 1117.08,
+          "bottom": 984,
+          "width": 314.17,
+          "height": 59
+        },
+        "containerSelector": "#s4-cap2 > span:nth-of-type(1)",
+        "text": "铁律：八秒里，",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 802.91,
+          "y": 925,
+          "width": 314.17,
+          "height": 59
+        },
+        "firstSeen": 18.334,
+        "lastSeen": 18.334,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.334
+        ]
+      }
+    ],
+    "duration": 39.54,
+    "samples": [
+      2.197,
+      6.59,
+      10.983,
+      15.377,
+      19.77,
+      24.163,
+      28.557,
+      32.95,
+      37.343,
+      39.507
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.197,
+      10.983,
+      19.77,
+      28.557,
+      37.343
+    ],
+    "checked": 56,
+    "passed": 56
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"下课\" (1 word) is on screen 1.84 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "下课",
+        "selector": "div.s7-stamp-wrap",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s7.html",
+        "bbox": {
+          "x": 763.47,
+          "y": 593.5,
+          "width": 391.76,
+          "height": 267.0799999999999
+        },
+        "time": 37.7,
+        "words": 1,
+        "seconds": 1.844,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 37.42,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 37.544,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 37.669,
+            "opacity": 0.25,
+            "heightPx": 672
+          },
+          {
+            "time": 37.794,
+            "opacity": 1,
+            "heightPx": 267
+          },
+          {
+            "time": 37.918,
+            "opacity": 1,
+            "heightPx": 267
+          },
+          {
+            "time": 38.043,
+            "opacity": 1,
+            "heightPx": 267
+          },
+          {
+            "time": 38.168,
+            "opacity": 1,
+            "heightPx": 267
+          },
+          {
+            "time": 39.041,
+            "opacity": 1,
+            "heightPx": 267
+          },
+          {
+            "time": 39.166,
+            "opacity": 1,
+            "heightPx": 267
+          },
+          {
+            "time": 39.291,
+            "opacity": 1,
+            "heightPx": 267
+          },
+          {
+            "time": 39.415,
+            "opacity": 1,
+            "heightPx": 267
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 317
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

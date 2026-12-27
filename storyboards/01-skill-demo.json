@@ -1,0 +1,333 @@
+{
+  "id": "01-skill-demo",
+  "title": "用灭霸做灭霸视频：AI 是怎么把一段文字变成视频的",
+  "type": "知识科普",
+  "audience": "刷到过 AI 梗视频、想自己复刻一条的普通用户",
+  "aspect": "16:9",
+  "resolution": "1920x1080",
+  "fps": 30,
+  "voice": "longanlingxin_v3.1",
+  "ttsModel": "qwen-audio-3.1-tts-plus",
+  "source": "用户提供的《用灭霸做灭霸视频》分镜脚本（29 镜 / 3 分 46 秒）压缩为 7 镜短版；素材取自用户文件夹 视频素材/ 与 灵光 AI 提示词",
+  "totalDuration": 39.54,
+  "theme": {
+    "look": "漫画分镜海报：深紫墨底 + 暖白大字 + 金色重点 + 硬边投影",
+    "ground": "#140b20",
+    "ink": "#f7f1e3",
+    "accent": "#ffc53d",
+    "purple": "#7c4dff",
+    "red": "#ff5a4e",
+    "font": "Microsoft YaHei（本机 @font-face local）"
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "index": 1,
+      "start": 0,
+      "duration": 3.7,
+      "kind": "graphics",
+      "spoken": "最近刷手机，首页怎么全是灭霸？",
+      "onScreenText": [
+        "怎么又是灭霸？",
+        "AI 是怎么把一段文字变成视频的",
+        "厨房版 / 教室版 / 宿舍版",
+        "爆 128w+ 播放"
+      ],
+      "visual": "左侧大标题「怎么又是灭霸？」配金色下划块；右侧竖排三张漫画信息流卡片，每张是自绘紫色方块脸（灭霸抽象图标）+ 场景标签 + 红色「爆」角标与播放量，卡片像信息流一样依次向上滑入。",
+      "animation": "标题从 0.94 缩放落定并保持静止；三张卡片错峰 0.15s 从下方 340px 滑入，back.out(1.2)；角标弹入。",
+      "transition": "硬切到素材展示（配 whoosh 轻音效）",
+      "tts": {
+        "file": "assets/audio/s1.wav",
+        "speed": 1.05,
+        "duration": 3.276,
+        "audioStart": 0.25,
+        "audioEnd": 3.526
+      },
+      "captions": [
+        {
+          "text": "最近刷手机，首页怎么全是灭霸？",
+          "start": 0.25,
+          "end": 3.53
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "index": 2,
+      "start": 3.7,
+      "duration": 8.04,
+      "kind": "material",
+      "spoken": "",
+      "onScreenText": [
+        "AI 生成 · 8 秒原片（原声）",
+        "先看成片",
+        "一段话，换一段 8 秒视频"
+      ],
+      "visual": "全屏 16:9 舞台左侧放置竖屏素材成片卡片（560×758，漫画粗边框 + 硬投影），右侧大字说明「一段话，换一段 8 秒视频」，标注 AI 生成与原声播放。",
+      "animation": "素材卡片从右侧 120px 滑入并轻微回正；右侧标题错峰弹入；之后画面保持稳定，让素材原声承担节奏。",
+      "transition": "硬切到三步流程图（配 whoosh）",
+      "captions": [],
+      "material": {
+        "mode": "material-original",
+        "source": "视频素材/e028d6d043092199f3f2909220247ff4.mp4",
+        "projectFile": "assets/video/clip-a.mp4",
+        "keepOriginalAudio": true
+      }
+    },
+    {
+      "id": "s3",
+      "index": 3,
+      "start": 11.74,
+      "duration": 4.8,
+      "kind": "graphics",
+      "spoken": "其实就三步：写提示词，生成八秒，再拼起来。",
+      "onScreenText": [
+        "其实就三步",
+        "写提示词",
+        "生成 8 秒",
+        "剪映拼起来",
+        "一句话描述画面 / 一段一段凑齐 / 对齐·配乐·字幕"
+      ],
+      "visual": "横向三联流程图：①对话气泡「写提示词」→ ②带 8 秒角标的播放画面「生成 8 秒」→ ③三段色块时间轴「剪映拼起来」。三个模块初始压暗，念到哪一步就点亮哪一步，箭头随旁白依次画出。",
+      "animation": "模块 0.35s 时亮起第一块，1.50s 第二块，3.60s 第三块：opacity 0.32→1、y 18→0、金色描边浮层淡入；箭头 SVG 用 stroke-dashoffset 画线。",
+      "transition": "硬切到铁律（配 whoosh）",
+      "tts": {
+        "file": "assets/audio/s3.wav",
+        "speed": 1.05,
+        "duration": 4.267,
+        "audioStart": 11.99,
+        "audioEnd": 16.257
+      },
+      "captions": [
+        {
+          "text": "其实就三步：",
+          "start": 11.99,
+          "end": 13.1
+        },
+        {
+          "text": "写提示词，生成八秒，",
+          "start": 13.21,
+          "end": 15.14
+        },
+        {
+          "text": "再拼起来。",
+          "start": 15.24,
+          "end": 16.26
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "index": 4,
+      "start": 16.54,
+      "duration": 4.45,
+      "kind": "graphics",
+      "spoken": "铁律：八秒里，只放一个镜头、一句台词。",
+      "onScreenText": [
+        "铁律",
+        "8 秒 = 1 个镜头 + 1 句台词",
+        "第二句台词",
+        "被切掉"
+      ],
+      "visual": "上方大字等式「8 秒」=「1 个镜头」+「1 句台词」；下方一根 8 格进度条，第一格金色填满代表「镜头 + 台词」；右侧再冒出一个虚线气泡「第二句台词」，随即被红色印章「被切掉」盖住并甩出画面。",
+      "animation": "等式三块依次弹入；进度条第一格 0.2s 拉满；虚线气泡 2.35s 弹出，2.75s 红章砸下（scale 2.2→1，back.out），3.15s 气泡连同红章向右旋转飞出并淡出。",
+      "transition": "硬切到三段提示词（配 whoosh）",
+      "tts": {
+        "file": "assets/audio/s4.wav",
+        "speed": 1.05,
+        "duration": 4.038,
+        "audioStart": 16.79,
+        "audioEnd": 20.828
+      },
+      "captions": [
+        {
+          "text": "铁律：八秒里，",
+          "start": 16.79,
+          "end": 18.29
+        },
+        {
+          "text": "只放一个镜头、一句台词。",
+          "start": 18.32,
+          "end": 20.72
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "index": 5,
+      "start": 20.99,
+      "duration": 8.45,
+      "kind": "graphics",
+      "spoken": "三段提示词，三个关键词：人物台词写清楚，承接上一幕加动作，情绪写进括号里。",
+      "onScreenText": [
+        "三段提示词 · 三个关键词",
+        "第一段 人物 + 台词 写清楚",
+        "第二段 承接上一幕 + 加动作",
+        "第三段 情绪写进（带着笑容）"
+      ],
+      "visual": "三条横向提示词要点卡片依次排列：第一段「人物 + 台词 写清楚」、第二段「承接上一幕 + 加动作」、第三段「情绪写进（带着笑容）」。初始只有标题与压暗的第一行；念到哪一段，哪一行点亮、左移并浮出金色关键词。",
+      "animation": "标题 0–0.3s 落定；三行分别 2.75s / 4.60s / 6.55s 点亮：opacity 0.28→1、x -20→0、金色描边淡入；关键词块按同一时刻做 1.08 倍强调。",
+      "transition": "硬切到成片节选（配 whoosh）",
+      "tts": {
+        "file": "assets/audio/s5.wav",
+        "speed": 1.12,
+        "duration": 8.143,
+        "audioStart": 21.24,
+        "audioEnd": 29.383
+      },
+      "captions": [
+        {
+          "text": "三段提示词，三个关键词：",
+          "start": 21.24,
+          "end": 23.78
+        },
+        {
+          "text": "人物台词写清楚，",
+          "start": 23.88,
+          "end": 25.54
+        },
+        {
+          "text": "承接上一幕加动作，",
+          "start": 25.64,
+          "end": 27.52
+        },
+        {
+          "text": "情绪写进括号里。",
+          "start": 27.62,
+          "end": 29.26
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "index": 6,
+      "start": 29.44,
+      "duration": 4.9,
+      "kind": "material",
+      "spoken": "",
+      "onScreenText": [
+        "8 + 8 + 8 = 24 秒",
+        "三段拼成一条成片",
+        "成片节选 · 原声"
+      ],
+      "visual": "左侧大字「8 + 8 + 8 = 24 秒」与「三段拼成一条成片」；右侧放置 24 秒成片的节选画面（前 5.2 秒，原声），粗边框竖屏卡片。",
+      "animation": "左侧等式 0.1s 起依次弹入；右侧卡片从右 140px 滑入并回正；之后保持稳定，素材原声继续。",
+      "transition": "硬切到收尾公式（配 whoosh）",
+      "captions": [],
+      "material": {
+        "mode": "material-original",
+        "source": "视频素材/5a6c2253f383c2d59d62e10bc8ab9f25.mp4",
+        "projectFile": "assets/video/clip-b.mp4",
+        "keepOriginalAudio": true,
+        "trim": [
+          0,
+          5.2
+        ]
+      }
+    },
+    {
+      "id": "s7",
+      "index": 7,
+      "start": 34.34,
+      "duration": 5.2,
+      "kind": "graphics",
+      "spoken": "三段八秒，拼成二十四秒。下课！",
+      "onScreenText": [
+        "8 + 8 + 8 = 24",
+        "谁 + 在哪 + 干什么 + 说什么 + 什么情绪",
+        "下课"
+      ],
+      "visual": "顶部算式「8 + 8 + 8 = 24」；中间五个金色词块「谁 / 在哪 / 干什么 / 说什么 / 什么情绪」逐个弹出连成一句公式；最后红色边框大印章「下课」旋转砸在画面中央。",
+      "animation": "算式 0–0.4s 落定；五个词块 0.35–1.45s 每隔 0.18s 弹入；3.18s「下课」印章从 2.4 倍缩放砸下并定格，不做持续浮动。",
+      "transition": "结束定格（最后一帧保留「下课」印章）",
+      "tts": {
+        "file": "assets/audio/s7.wav",
+        "speed": 1.05,
+        "duration": 3.81,
+        "audioStart": 34.54,
+        "audioEnd": 38.35
+      },
+      "captions": [
+        {
+          "text": "三段八秒，拼成二十四秒。",
+          "start": 34.54,
+          "end": 37.49
+        },
+        {
+          "text": "下课！",
+          "start": 37.59,
+          "end": 38.34
+        }
+      ]
+    }
+  ],
+  "sound": {
+    "bgm": "未使用（避免未授权音乐；节奏由旁白与素材原声承担）",
+    "sfx": [
+      {
+        "file": "assets/sfx/whoosh-short.mp3",
+        "at": 3.62,
+        "duration": 0.575,
+        "volume": 0.22,
+        "id": "sfx-whoosh-1"
+      },
+      {
+        "file": "assets/sfx/whoosh-short.mp3",
+        "at": 11.68,
+        "duration": 0.575,
+        "volume": 0.2,
+        "id": "sfx-whoosh-2"
+      },
+      {
+        "file": "assets/sfx/whoosh-short.mp3",
+        "at": 16.48,
+        "duration": 0.575,
+        "volume": 0.2,
+        "id": "sfx-whoosh-3"
+      },
+      {
+        "file": "assets/sfx/whoosh-short.mp3",
+        "at": 29.38,
+        "duration": 0.575,
+        "volume": 0.2,
+        "id": "sfx-whoosh-4"
+      },
+      {
+        "file": "assets/sfx/whoosh-short.mp3",
+        "at": 34.28,
+        "duration": 0.575,
+        "volume": 0.2,
+        "id": "sfx-whoosh-5"
+      },
+      {
+        "file": "assets/sfx/pop.mp3",
+        "at": 0.9,
+        "duration": 0.72,
+        "volume": 0.22,
+        "id": "sfx-pop-1"
+      },
+      {
+        "file": "assets/sfx/impact-bass-1.mp3",
+        "at": 37.48,
+        "duration": 1.5,
+        "volume": 0.35,
+        "id": "sfx-impact-1"
+      }
+    ],
+    "license": "SFX 来自 media-use skill 内置 Pixabay 素材（Pixabay Content License，可商用免署名），CREDITS 保留于 assets/sfx/CREDITS.md"
+  },
+  "acceptance": {
+    "check": "0 errors（Lint 0 error / 7 warnings font_face_local_only；Runtime 0 error / 1 warning clip_media_fit 误报；Layout/Motion/Contrast 0 error；Craft 仅 line_unread warning）",
+    "render": "deliverables/01-skill-demo.mp4",
+    "probe": "1920x1080 / 30fps / H.264(yuv420p) + AAC 48kHz 双声道 / 39.57s / 7,512,597 bytes / 1187 帧",
+    "blackdetect": "无黑段",
+    "volumedetect": "mean -22.8 dB / max -3.6 dB",
+    "frames": [
+      "0%",
+      "25%",
+      "50%",
+      "75%",
+      "100%"
+    ]
+  }
+}

@@ -1,0 +1,228 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "YaHei";
+      src: local("Microsoft YaHei"), local("微软雅黑");
+      font-weight: 100 900;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "YaHei", sans-serif;
+      color: #f7f1e3;
+      background: #140b20;
+    }
+    .s4-bg {
+      position: absolute;
+      inset: 0;
+      background-color: #140b20;
+      background-image: radial-gradient(rgba(124, 77, 255, 0.22) 1.6px, transparent 1.7px);
+      background-size: 34px 34px;
+    }
+    .s4-tag {
+      position: absolute;
+      left: 110px;
+      top: 78px;
+      background: #ffc53d;
+      color: #140b20;
+      font-size: 62px;
+      font-weight: 900;
+      padding: 4px 30px 8px;
+      border-radius: 14px;
+      letter-spacing: 0.12em;
+    }
+    .s4-row {
+      position: absolute;
+      left: 110px;
+      top: 214px;
+      width: 1700px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+    .s4-big {
+      font-size: 200px;
+      font-weight: 900;
+      color: #ffc53d;
+      line-height: 1;
+      text-shadow: 10px 10px 0 rgba(0, 0, 0, 0.85);
+      white-space: nowrap;
+    }
+    .s4-eq {
+      font-size: 150px;
+      font-weight: 900;
+      line-height: 1;
+      color: #f7f1e3;
+    }
+    .s4-card {
+      width: 470px;
+      height: 200px;
+      background: #1e1033;
+      border: 5px solid #f7f1e3;
+      border-radius: 20px;
+      box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 74px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .s4-bar {
+      position: absolute;
+      left: 110px;
+      top: 500px;
+      width: 1700px;
+      height: 110px;
+      display: flex;
+      gap: 10px;
+    }
+    .s4-cell {
+      position: relative;
+      flex: 1;
+      border: 3px solid rgba(247, 241, 227, 0.28);
+      border-radius: 12px;
+      background: #2a1a44;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 900;
+    }
+    .s4-cell.on {
+      background: #ffc53d;
+      border-color: #f7f1e3;
+      color: #140b20;
+      flex: 2.2;
+    }
+    .s4-ticks {
+      position: absolute;
+      left: 112px;
+      top: 622px;
+      width: 1696px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 32px;
+      font-weight: 700;
+      color: #b9a8d6;
+    }
+    .s4-bubble-wrap {
+      position: absolute;
+      left: 1080px;
+      top: 716px;
+      width: 600px;
+      height: 140px;
+    }
+    .s4-bubble {
+      position: absolute;
+      inset: 0;
+      border: 4px dashed #b9a8d6;
+      border-radius: 20px;
+      background: #1e1033;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      font-weight: 900;
+      color: #f7f1e3;
+    }
+    .s4-stamp {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      margin-left: -190px;
+      margin-top: -78px;
+      width: 380px;
+      height: 156px;
+      border: 9px solid #ff5a4e;
+      border-radius: 14px;
+      background: rgba(20, 11, 32, 0.94);
+      color: #ff5a4e;
+      font-size: 92px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.06em;
+      opacity: 0;
+    }
+    .s4-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 84px;
+      text-align: center;
+      opacity: 0;
+    }
+    .s4-cap span {
+      display: inline-block;
+      padding: 12px 36px;
+      border-radius: 12px;
+      background: rgba(8, 4, 14, 0.84);
+      color: #ffffff;
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div class="s4-bg"></div>
+
+    <div class="s4-tag" id="s4-tag">铁律</div>
+
+    <div class="s4-row">
+      <div class="s4-big" id="s4-big">8 秒</div>
+      <div class="s4-eq" id="s4-eq">=</div>
+      <div class="s4-card" id="s4-card1">1 个镜头</div>
+      <div class="s4-card" id="s4-card2">1 句台词</div>
+    </div>
+
+    <div class="s4-bar" id="s4-bar">
+      <div class="s4-cell on">镜头 + 一句台词</div>
+      <div class="s4-cell"></div>
+      <div class="s4-cell"></div>
+      <div class="s4-cell"></div>
+      <div class="s4-cell"></div>
+      <div class="s4-cell"></div>
+      <div class="s4-cell"></div>
+      <div class="s4-cell"></div>
+    </div>
+    <div class="s4-ticks" id="s4-ticks"><span>0 秒</span><span>8 秒 = 上限</span></div>
+
+    <div class="s4-bubble-wrap" id="s4-bubble-wrap" data-layout-allow-overlap>
+      <div class="s4-bubble">第二句台词</div>
+      <div class="s4-stamp" id="s4-stamp">被切掉</div>
+    </div>
+
+    <div class="s4-cap" id="s4-cap1"><span>铁律：八秒里，</span></div>
+    <div class="s4-cap" id="s4-cap2"><span>只放一个镜头、一句台词。</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s4-tag", { x: -60, rotate: -3 }, { x: 0, rotate: 0, duration: 0.28, ease: "power3.out" }, 0);
+      tl.fromTo("#s4-big", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.08);
+      tl.fromTo("#s4-eq", { opacity: 0 }, { opacity: 1, duration: 0.18 }, 0.2);
+      tl.fromTo("#s4-card1", { opacity: 0, y: 44, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.5)" }, 1.76);
+      tl.fromTo("#s4-card2", { opacity: 0, y: 44, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.5)" }, 2.78);
+      tl.fromTo("#s4-bar", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.34);
+      tl.fromTo("#s4-ticks", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.46);
+
+      tl.fromTo("#s4-bubble-wrap", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "back.out(1.6)" }, 2.94);
+      tl.fromTo("#s4-stamp", { opacity: 0, scale: 2.4, rotate: -24 }, { opacity: 1, scale: 1, rotate: -9, duration: 0.2, ease: "power4.in" }, 3.24);
+      tl.to("#s4-bubble-wrap", { x: 480, y: -70, rotate: 16, opacity: 0, duration: 0.55, ease: "power2.in" }, 3.6);
+
+      tl.fromTo("#s4-cap1", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.25);
+      tl.to("#s4-cap1", { opacity: 0, duration: 0.1 }, 1.75);
+      tl.fromTo("#s4-cap2", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 1.78);
+      tl.to("#s4-cap2", { opacity: 0, duration: 0.12 }, 4.18);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>
