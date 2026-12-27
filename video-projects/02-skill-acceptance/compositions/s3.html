@@ -1,0 +1,224 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "YaHei";
+      src: local("Microsoft YaHei"), local("微软雅黑");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #101a26;
+      color: #f3ead9;
+      font-family: "YaHei", sans-serif;
+    }
+    #root * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .s3-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(860px 620px at 1520px 200px, rgba(242, 176, 94, 0.13), rgba(242, 176, 94, 0) 62%),
+        linear-gradient(180deg, #0c1622 0%, #101a26 58%, #0c1723 100%);
+    }
+    .s3-waves {
+      position: absolute;
+      left: 1230px;
+      top: 34px;
+      width: 580px;
+      height: 230px;
+    }
+    .s3-title {
+      position: absolute;
+      left: 112px;
+      top: 102px;
+      font-size: 84px;
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #f3ead9;
+      white-space: nowrap;
+    }
+    .s3-bar {
+      position: absolute;
+      left: 116px;
+      top: 228px;
+      width: 96px;
+      height: 8px;
+      border-radius: 4px;
+      background: #f2b05e;
+    }
+    .s3-card {
+      position: absolute;
+      top: 296px;
+      width: 480px;
+      height: 440px;
+      border-radius: 32px;
+      background: rgba(91, 143, 168, 0.1);
+      border: 3px solid #5b8fa8;
+      overflow: hidden;
+      opacity: 0;
+    }
+    .s3-m1 {
+      left: 140px;
+    }
+    .s3-m2 {
+      left: 700px;
+    }
+    .s3-m3 {
+      left: 1260px;
+    }
+    .s3-num {
+      position: absolute;
+      left: 30px;
+      top: 20px;
+      font-size: 34px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #a9b7c6;
+    }
+    .s3-icon {
+      position: absolute;
+      left: 140px;
+      top: 82px;
+      width: 200px;
+      height: 170px;
+    }
+    .s3-name {
+      position: absolute;
+      left: 0;
+      top: 298px;
+      width: 474px;
+      text-align: center;
+      font-size: 56px;
+      line-height: 1.4;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #f3ead9;
+      white-space: nowrap;
+    }
+    .s3-arrow {
+      position: absolute;
+      top: 494px;
+      width: 36px;
+      height: 36px;
+      opacity: 0.9;
+    }
+    .s3-arrow1 {
+      left: 642px;
+    }
+    .s3-arrow2 {
+      left: 1202px;
+    }
+    .s3-caption-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 84px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      z-index: 9;
+    }
+    .s3-cap {
+      grid-area: 1 / 1;
+      display: inline-block;
+      background: rgba(8, 4, 14, 0.84);
+      color: #ffffff;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 10px 30px;
+      border-radius: 12px;
+      white-space: nowrap;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080" data-duration="4.59">
+    <div class="s3-bg"></div>
+    <svg class="s3-waves" viewBox="0 0 580 230" width="580" height="230" aria-hidden="true">
+      <g class="s3-waves-g" fill="none" stroke="#5b8fa8" stroke-width="4" stroke-linecap="round" opacity="0.4">
+        <path d="M 290 196 A 44 44 0 0 1 334 152" />
+        <path d="M 290 196 A 88 88 0 0 1 378 108" />
+        <path d="M 290 196 A 132 132 0 0 1 422 64" />
+        <path d="M 290 196 A 176 176 0 0 1 466 20" />
+        <circle cx="290" cy="196" r="10" fill="#f2b05e" stroke="none" />
+      </g>
+    </svg>
+    <div class="s3-title">广播里的名字</div>
+    <div class="s3-bar"></div>
+    <div class="s3-card s3-m1">
+      <div class="s3-num">01</div>
+      <svg class="s3-icon" viewBox="0 0 200 170" width="200" height="170" aria-hidden="true">
+        <g class="s3-ic1" fill="none" stroke-linecap="round">
+          <line x1="100" y1="18" x2="100" y2="140" stroke="#f2b05e" stroke-width="6" />
+          <circle cx="100" cy="62" r="28" stroke="#f2b05e" stroke-width="6" />
+          <line x1="28" y1="142" x2="172" y2="142" stroke="#f3ead9" stroke-width="6" />
+          <circle cx="100" cy="62" r="10" fill="#f2b05e" stroke="none" />
+        </g>
+      </svg>
+      <div class="s3-name">到站前</div>
+    </div>
+    <div class="s3-card s3-m2">
+      <div class="s3-num">02</div>
+      <svg class="s3-icon" viewBox="0 0 200 170" width="200" height="170" aria-hidden="true">
+        <g class="s3-ic2" fill="none">
+          <rect x="16" y="76" width="24" height="30" rx="7" fill="#f2b05e" />
+          <path d="M 40 76 L 94 40 L 94 142 L 40 106 Z" fill="#f2b05e" />
+          <path d="M 116 62 A 38 38 0 0 1 116 118" stroke="#f2b05e" stroke-width="7" stroke-linecap="round" />
+          <path d="M 138 42 A 64 64 0 0 1 138 138" stroke="#f2b05e" stroke-width="7" stroke-linecap="round" opacity="0.72" />
+          <path d="M 160 24 A 90 90 0 0 1 160 156" stroke="#f2b05e" stroke-width="7" stroke-linecap="round" opacity="0.46" />
+        </g>
+      </svg>
+      <div class="s3-name">广播响起</div>
+    </div>
+    <div class="s3-card s3-m3">
+      <div class="s3-num">03</div>
+      <svg class="s3-icon" viewBox="0 0 200 170" width="200" height="170" aria-hidden="true">
+        <g class="s3-ic3" fill="none">
+          <rect x="38" y="50" width="136" height="72" rx="20" stroke="#f2b05e" stroke-width="7" />
+          <line x1="64" y1="78" x2="132" y2="78" stroke="#f3ead9" stroke-width="7" stroke-linecap="round" />
+          <line x1="64" y1="100" x2="108" y2="100" stroke="#f3ead9" stroke-width="7" stroke-linecap="round" />
+          <path d="M 20 70 A 18 18 0 0 0 20 104" stroke="#5b8fa8" stroke-width="6" stroke-linecap="round" />
+          <path d="M 38 142 L 106 142" stroke="#f2b05e" stroke-width="7" stroke-linecap="round" opacity="0.6" />
+        </g>
+      </svg>
+      <div class="s3-name">念出她的名字</div>
+    </div>
+    <svg class="s3-arrow s3-arrow1" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+      <path class="s3-arrow1-g" d="M 8 5 L 26 18 L 8 31" fill="none" stroke="#f2b05e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <svg class="s3-arrow s3-arrow2" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+      <path class="s3-arrow2-g" d="M 8 5 L 26 18 L 8 31" fill="none" stroke="#f2b05e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <div class="s3-caption-layer caption-layer">
+      <div class="s3-cap s3-cap1">到站前</div>
+      <div class="s3-cap s3-cap2">广播突然响起</div>
+      <div class="s3-cap s3-cap3">念出了她的名字</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(".s3-waves-g", { scale: 1, opacity: 0.35 }, { scale: 1.07, opacity: 0.62, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 2, transformOrigin: "50% 100%" }, 0);
+      tl.fromTo(".s3-title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.08);
+      tl.fromTo(".s3-bar", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.3, ease: "power3.out", transformOrigin: "left center" }, 0.2);
+      tl.fromTo(".s3-m1", { opacity: 0, y: 44, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.46, ease: "back.out(1.6)" }, 0.25);
+      tl.fromTo(".s3-arrow1-g", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.52);
+      tl.fromTo(".s3-m2", { opacity: 0, y: 44, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.46, ease: "back.out(1.6)" }, 1.01);
+      tl.fromTo(".s3-ic2", { scale: 0.8 }, { scale: 1, duration: 0.42, ease: "back.out(2)" }, 1.01);
+      tl.fromTo(".s3-arrow2-g", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.3);
+      tl.fromTo(".s3-m3", { opacity: 0, y: 44, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.46, ease: "back.out(1.6)" }, 2.52);
+      tl.fromTo(".s3-ic3", { scale: 0.8 }, { scale: 1, duration: 0.42, ease: "back.out(2)" }, 2.52);
+      tl.fromTo(".s3-cap1", { opacity: 0 }, { opacity: 1, duration: 0.1, repeat: 1, repeatDelay: 0.56, yoyo: true, ease: "power1.out" }, 0.25);
+      tl.fromTo(".s3-cap2", { opacity: 0 }, { opacity: 1, duration: 0.1, repeat: 1, repeatDelay: 1.31, yoyo: true, ease: "power1.out" }, 1.01);
+      tl.fromTo(".s3-cap3", { opacity: 0 }, { opacity: 1, duration: 0.1, repeat: 1, repeatDelay: 1.57, yoyo: true, ease: "power1.out" }, 2.52);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

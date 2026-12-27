@@ -1,0 +1,222 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "YaHei";
+      src: local("Microsoft YaHei"), local("微软雅黑");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #101a26;
+      color: #f3ead9;
+      font-family: "YaHei", sans-serif;
+    }
+    #root * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .s4-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(820px 660px at 1380px 500px, rgba(242, 176, 94, 0.16), rgba(242, 176, 94, 0) 62%),
+        linear-gradient(180deg, #0c1622 0%, #101a26 58%, #0c1723 100%);
+    }
+    .s4-rain {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .s4-illo {
+      position: absolute;
+      left: 952px;
+      top: 122px;
+      width: 848px;
+      height: 776px;
+    }
+    .s4-title {
+      position: absolute;
+      left: 112px;
+      top: 100px;
+      font-size: 84px;
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #f3ead9;
+      white-space: nowrap;
+    }
+    .s4-bar {
+      position: absolute;
+      left: 116px;
+      top: 226px;
+      width: 96px;
+      height: 8px;
+      border-radius: 4px;
+      background: #f2b05e;
+    }
+    .s4-card {
+      position: absolute;
+      left: 110px;
+      width: 780px;
+      height: 132px;
+      border-radius: 26px;
+      background: rgba(91, 143, 168, 0.1);
+      border: 3px solid #5b8fa8;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding-left: 40px;
+      opacity: 0;
+    }
+    .s4-c1 {
+      top: 292px;
+    }
+    .s4-c2 {
+      top: 452px;
+    }
+    .s4-c3 {
+      top: 612px;
+    }
+    .s4-mark {
+      width: 12px;
+      height: 64px;
+      border-radius: 6px;
+      background: #f2b05e;
+      flex: none;
+    }
+    .s4-txt {
+      font-size: 54px;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #f3ead9;
+      white-space: nowrap;
+    }
+    .s4-txt-hot {
+      color: #f2b05e;
+    }
+    .s4-caption-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 84px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      z-index: 9;
+    }
+    .s4-cap {
+      grid-area: 1 / 1;
+      display: inline-block;
+      background: rgba(8, 4, 14, 0.84);
+      color: #ffffff;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 10px 30px;
+      border-radius: 12px;
+      white-space: nowrap;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080" data-duration="4.82">
+    <div class="s4-bg"></div>
+    <svg class="s4-rain" viewBox="0 0 1920 1080" width="1920" height="1080" aria-hidden="true">
+      <g class="s4-rain-g" stroke="#5b8fa8" stroke-width="2" stroke-linecap="round" opacity="0.3" fill="none">
+        <line x1="60" y1="-110" x2="34" y2="-48" />
+        <line x1="360" y1="-50" x2="334" y2="12" />
+        <line x1="700" y1="-110" x2="674" y2="-48" />
+        <line x1="900" y1="-40" x2="874" y2="22" />
+        <line x1="1860" y1="-60" x2="1834" y2="2" />
+        <line x1="1900" y1="240" x2="1874" y2="302" />
+        <line x1="40" y1="360" x2="14" y2="422" />
+        <line x1="930" y1="520" x2="904" y2="582" />
+        <line x1="910" y1="780" x2="884" y2="842" />
+        <line x1="1860" y1="700" x2="1834" y2="762" />
+        <line x1="260" y1="900" x2="234" y2="962" />
+        <line x1="620" y1="930" x2="594" y2="992" />
+        <line x1="1040" y1="960" x2="1014" y2="1022" />
+        <line x1="1480" y1="940" x2="1454" y2="1002" />
+        <line x1="1740" y1="900" x2="1714" y2="962" />
+        <line x1="560" y1="250" x2="534" y2="312" />
+      </g>
+    </svg>
+    <svg class="s4-illo" viewBox="0 0 840 800" width="848" height="776" aria-hidden="true">
+      <defs>
+        <radialGradient id="s4-warm" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f2b05e" stop-opacity="0.62" />
+          <stop offset="60%" stop-color="#f2b05e" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#f2b05e" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect x="20" y="20" width="800" height="360" rx="32" fill="#0b1522" stroke="#5b8fa8" stroke-width="4" />
+      <g stroke="#5b8fa8" stroke-width="3" stroke-linecap="round" opacity="0.4" fill="none">
+        <line x1="100" y1="60" x2="78" y2="116" />
+        <line x1="240" y1="52" x2="218" y2="108" />
+        <line x1="400" y1="66" x2="378" y2="122" />
+        <line x1="560" y1="54" x2="538" y2="110" />
+        <line x1="710" y1="72" x2="688" y2="128" />
+        <line x1="120" y1="210" x2="98" y2="266" />
+        <line x1="620" y1="196" x2="598" y2="252" />
+        <line x1="730" y1="230" x2="708" y2="286" />
+        <line x1="300" y1="270" x2="278" y2="326" />
+        <line x1="520" y1="286" x2="498" y2="342" />
+      </g>
+      <circle cx="420" cy="470" r="236" fill="url(#s4-warm)" />
+      <ellipse cx="420" cy="562" rx="100" ry="14" fill="#0a121b" opacity="0.5" />
+      <rect x="100" y="560" width="640" height="84" rx="26" fill="#5b8fa8" fill-opacity="0.24" />
+      <rect x="150" y="644" width="26" height="66" rx="10" fill="#5b8fa8" opacity="0.4" />
+      <rect x="664" y="644" width="26" height="66" rx="10" fill="#5b8fa8" opacity="0.4" />
+      <g class="s4-bag">
+        <rect x="360" y="368" width="120" height="24" rx="9" fill="#f7c987" />
+        <path d="M 388 368 C 388 314 452 314 452 368" fill="none" stroke="#d99348" stroke-width="9" stroke-linecap="round" />
+        <path d="M 350 560 L 370 386 L 470 386 L 490 560 Z" fill="#f2b05e" />
+        <path d="M 434 386 L 478 346 L 494 386 Z" fill="#f3ead9" />
+        <line x1="386" y1="452" x2="454" y2="452" stroke="#c98a3f" stroke-width="7" stroke-linecap="round" />
+        <line x1="390" y1="488" x2="446" y2="488" stroke="#c98a3f" stroke-width="7" stroke-linecap="round" />
+      </g>
+      <circle cx="230" cy="420" r="6" fill="#f2b05e" opacity="0.55" />
+      <circle cx="610" cy="390" r="5" fill="#f2b05e" opacity="0.45" />
+      <circle cx="640" cy="452" r="4" fill="#f3ead9" opacity="0.35" />
+    </svg>
+    <div class="s4-title">她回头一看</div>
+    <div class="s4-bar"></div>
+    <div class="s4-card s4-c1">
+      <div class="s4-mark"></div>
+      <div class="s4-txt">座位上</div>
+    </div>
+    <div class="s4-card s4-c2">
+      <div class="s4-mark"></div>
+      <div class="s4-txt s4-txt-hot">一只纸袋</div>
+    </div>
+    <div class="s4-card s4-c3">
+      <div class="s4-mark"></div>
+      <div class="s4-txt s4-txt-hot">被人落下</div>
+    </div>
+    <div class="s4-caption-layer caption-layer">
+      <div class="s4-cap s4-cap1">她回头一看</div>
+      <div class="s4-cap s4-cap2">座位上只有一只被人落下的纸袋</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(".s4-rain-g", { y: 0 }, { y: 64, duration: 2.4, ease: "none", repeat: 1 }, 0);
+      tl.fromTo(".s4-illo", { scale: 0.97, opacity: 0.86 }, { scale: 1, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.04);
+      tl.fromTo(".s4-title", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.1);
+      tl.fromTo(".s4-bar", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.3, ease: "power3.out", transformOrigin: "left center" }, 0.2);
+      tl.fromTo(".s4-c1", { opacity: 0, x: -56 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.25);
+      tl.fromTo(".s4-c2", { opacity: 0, x: -56 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 1.37);
+      tl.fromTo(".s4-bag", { scale: 0.9, opacity: 0.75 }, { scale: 1, opacity: 1, duration: 0.46, ease: "back.out(1.6)" }, 1.37);
+      tl.fromTo(".s4-c3", { opacity: 0, x: -56 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 2.45);
+      tl.fromTo(".s4-cap1", { opacity: 0 }, { opacity: 1, duration: 0.1, repeat: 1, repeatDelay: 0.92, yoyo: true, ease: "power1.out" }, 0.25);
+      tl.fromTo(".s4-cap2", { opacity: 0 }, { opacity: 1, duration: 0.1, repeat: 1, repeatDelay: 2.95, yoyo: true, ease: "power1.out" }, 1.37);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>

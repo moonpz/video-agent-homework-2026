@@ -1,0 +1,586 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\02-skill-acceptance\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\02-skill-acceptance\\compositions\\s1.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\02-skill-acceptance\\compositions\\s2.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\02-skill-acceptance\\compositions\\s3.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\02-skill-acceptance\\compositions\\s4.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\02-skill-acceptance\\compositions\\s5.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\02-skill-acceptance\\compositions\\s6.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      },
+      {
+        "code": "font_face_local_only",
+        "severity": "warning",
+        "message": "@font-face 'yahei' only names a font installed on this machine (src: local()). A local render uses the installed copy; a cloud render or another machine has none and falls back to a different font.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\02-skill-acceptance\\compositions\\s7.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a url() source to the font file (.woff2) inside the project, or use a Google Fonts family, so every render draws the same glyphs."
+      }
+    ],
+    "filesScanned": 8
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "7 media element(s) failed to load (vo-s1, vo-s2, vo-s3, vo-s4, vo-s5, vo-s6, vo-s7), so their slot vs. source fit was not checked. A longer --timeout will not help: check that the source exists and plays in Chrome.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "33.96",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-fps": "30"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 7,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 1.887,
+        "selector": "g.s1-rain-g",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 894,
+          "top": -87.12,
+          "right": 1890,
+          "bottom": 1084.88,
+          "width": 996,
+          "height": 1172
+        },
+        "containerSelector": "svg.s1-rain",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 87.12,
+          "bottom": 4.88
+        },
+        "dataAttributes": {
+          "data-svg-origin": "894 -150"
+        },
+        "sourceFile": "compositions/s1.html",
+        "bbox": {
+          "x": 894,
+          "y": -87.12,
+          "width": 996,
+          "height": 1172
+        },
+        "firstSeen": 1.887,
+        "lastSeen": 1.887,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.887
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 5.66,
+        "selector": "g.s2-rain-g",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 14,
+          "top": -67.54,
+          "right": 1900,
+          "bottom": 1094.46,
+          "width": 1886,
+          "height": 1162
+        },
+        "containerSelector": "svg.s2-rain",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 67.54,
+          "bottom": 14.46
+        },
+        "dataAttributes": {
+          "data-svg-origin": "14 -120"
+        },
+        "sourceFile": "compositions/s2.html",
+        "bbox": {
+          "x": 14,
+          "y": -67.54,
+          "width": 1886,
+          "height": 1162
+        },
+        "firstSeen": 5.66,
+        "lastSeen": 5.66,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.66
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 13.207,
+        "selector": "g.s4-rain-g",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 14,
+          "top": -100.93,
+          "right": 1900,
+          "bottom": 1031.07,
+          "width": 1886,
+          "height": 1132
+        },
+        "containerSelector": "svg.s4-rain",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 100.93
+        },
+        "dataAttributes": {
+          "data-svg-origin": "14 -110"
+        },
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 14,
+          "y": -100.93,
+          "width": 1886,
+          "height": 1132
+        },
+        "firstSeen": 13.207,
+        "lastSeen": 16.98,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          13.207,
+          16.98
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 20.753,
+        "selector": "g.s5-rain-g",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 34,
+          "top": -95.18,
+          "right": 1880,
+          "bottom": 1066.82,
+          "width": 1846,
+          "height": 1162
+        },
+        "containerSelector": "svg.s5-rain",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 95.18
+        },
+        "dataAttributes": {
+          "data-svg-origin": "34 -120"
+        },
+        "sourceFile": "compositions/s5.html",
+        "bbox": {
+          "x": 34,
+          "y": -95.18,
+          "width": 1846,
+          "height": 1162
+        },
+        "firstSeen": 20.753,
+        "lastSeen": 20.753,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.753
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 20.753,
+        "selector": "g.s5-note",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 170,
+          "top": 149.88,
+          "right": 471.8,
+          "bottom": 378.54,
+          "width": 301.8,
+          "height": 228.66
+        },
+        "containerSelector": "svg.s5-illo",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 140,
+          "top": 160,
+          "right": 500,
+          "bottom": 600,
+          "width": 360,
+          "height": 440
+        },
+        "overflow": {
+          "top": 10.12
+        },
+        "dataAttributes": {
+          "data-svg-origin": "30 24"
+        },
+        "sourceFile": "compositions/s5.html",
+        "bbox": {
+          "x": 170,
+          "y": 149.88,
+          "width": 301.8,
+          "height": 228.66
+        },
+        "firstSeen": 20.753,
+        "lastSeen": 20.753,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.753
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 24.527,
+        "selector": "g.s6-rain-g",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 24,
+          "top": -106.77,
+          "right": 1890,
+          "bottom": 1025.23,
+          "width": 1866,
+          "height": 1132
+        },
+        "containerSelector": "svg.s6-rain",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 106.77
+        },
+        "dataAttributes": {
+          "data-svg-origin": "24 -110"
+        },
+        "sourceFile": "compositions/s6.html",
+        "bbox": {
+          "x": 24,
+          "y": -106.77,
+          "width": 1866,
+          "height": 1132
+        },
+        "firstSeen": 24.527,
+        "lastSeen": 28.3,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          24.527,
+          28.3
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 32.073,
+        "selector": "g.s7-rain-g",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 42,
+          "top": -48.64,
+          "right": 1860,
+          "bottom": 1045.36,
+          "width": 1818,
+          "height": 1094
+        },
+        "containerSelector": "svg.s7-rain",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 48.64
+        },
+        "dataAttributes": {
+          "data-svg-origin": "42 -110"
+        },
+        "sourceFile": "compositions/s7.html",
+        "bbox": {
+          "x": 42,
+          "y": -48.64,
+          "width": 1818,
+          "height": 1094
+        },
+        "firstSeen": 32.073,
+        "lastSeen": 33.927,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          32.073,
+          33.927
+        ]
+      }
+    ],
+    "duration": 33.96,
+    "samples": [
+      1.887,
+      5.66,
+      9.433,
+      13.207,
+      16.98,
+      20.753,
+      24.527,
+      28.3,
+      32.073,
+      33.927
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 7,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.887,
+      9.433,
+      16.98,
+      24.527,
+      32.073
+    ],
+    "checked": 20,
+    "passed": 20
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 272
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "f2507659-b231-4d02-a1d9-845a6f9a5642",
+    "revision": "3c7b99b8-e42a-40ff-8f93-de1501de435a",
+    "report": "E:\\FDE前言\\deepseek_项目开发\\default-workspace\\video-projects\\02-skill-acceptance\\.hyperframes\\artifacts\\checks\\f2507659-b231-4d02-a1d9-845a6f9a5642.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.68",
+    "updateAvailable": false
+  }
+}

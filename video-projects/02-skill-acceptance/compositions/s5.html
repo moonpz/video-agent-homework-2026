@@ -1,0 +1,204 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "YaHei";
+      src: local("Microsoft YaHei"), local("微软雅黑");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #101a26;
+      color: #f3ead9;
+      font-family: "YaHei", sans-serif;
+    }
+    #root * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .s5-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(980px 700px at 960px 500px, rgba(242, 176, 94, 0.17), rgba(242, 176, 94, 0) 64%),
+        linear-gradient(180deg, #0c1622 0%, #101a26 56%, #0c1723 100%);
+    }
+    .s5-rain {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .s5-illo {
+      position: absolute;
+      left: 140px;
+      top: 160px;
+      width: 360px;
+      height: 440px;
+    }
+    .s5-mark {
+      position: absolute;
+      left: 1440px;
+      top: 176px;
+      width: 300px;
+      height: 240px;
+    }
+    .s5-l1 {
+      position: absolute;
+      left: 0;
+      top: 330px;
+      width: 1920px;
+      text-align: center;
+      font-size: 128px;
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: #f3ead9;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    .s5-l2 {
+      position: absolute;
+      left: 0;
+      top: 512px;
+      width: 1920px;
+      text-align: center;
+      font-size: 128px;
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: #f2b05e;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    .s5-tag {
+      position: absolute;
+      left: 0;
+      top: 730px;
+      width: 1920px;
+      text-align: center;
+      font-size: 40px;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: 12px;
+      color: #a9b7c6;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    .s5-dash {
+      position: absolute;
+      top: 752px;
+      width: 70px;
+      height: 5px;
+      border-radius: 3px;
+      background: #f2b05e;
+      opacity: 0;
+    }
+    .s5-dash-l {
+      left: 770px;
+    }
+    .s5-dash-r {
+      left: 1080px;
+    }
+    .s5-caption-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 84px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      z-index: 9;
+    }
+    .s5-cap {
+      grid-area: 1 / 1;
+      display: inline-block;
+      background: rgba(8, 4, 14, 0.84);
+      color: #ffffff;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 10px 30px;
+      border-radius: 12px;
+      white-space: nowrap;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1920" data-height="1080" data-duration="6.72">
+    <div class="s5-bg"></div>
+    <svg class="s5-rain" viewBox="0 0 1920 1080" width="1920" height="1080" aria-hidden="true">
+      <g class="s5-rain-g" stroke="#5b8fa8" stroke-width="2" stroke-linecap="round" opacity="0.28" fill="none">
+        <line x1="80" y1="-80" x2="54" y2="-18" />
+        <line x1="420" y1="-120" x2="394" y2="-58" />
+        <line x1="760" y1="-40" x2="734" y2="22" />
+        <line x1="1080" y1="-110" x2="1054" y2="-48" />
+        <line x1="1380" y1="-60" x2="1354" y2="2" />
+        <line x1="1780" y1="-90" x2="1754" y2="-28" />
+        <line x1="1880" y1="260" x2="1854" y2="322" />
+        <line x1="60" y1="420" x2="34" y2="482" />
+        <line x1="1860" y1="620" x2="1834" y2="682" />
+        <line x1="100" y1="760" x2="74" y2="822" />
+        <line x1="620" y1="900" x2="594" y2="962" />
+        <line x1="1320" y1="920" x2="1294" y2="982" />
+        <line x1="1720" y1="880" x2="1694" y2="942" />
+        <line x1="1140" y1="980" x2="1114" y2="1042" />
+        <line x1="470" y1="820" x2="444" y2="882" />
+        <line x1="1500" y1="820" x2="1474" y2="882" />
+        <line x1="240" y1="560" x2="214" y2="622" />
+        <line x1="1660" y1="420" x2="1634" y2="482" />
+      </g>
+    </svg>
+    <svg class="s5-illo" viewBox="0 0 360 440" width="360" height="440" aria-hidden="true">
+      <g class="s5-note" opacity="0">
+        <rect x="30" y="24" width="280" height="196" rx="16" fill="#f3ead9" />
+        <path d="M 64 84 q 22 -16 44 0 t 44 0 t 44 0 t 44 0" fill="none" stroke="#8a6a3c" stroke-width="8" stroke-linecap="round" />
+        <path d="M 64 134 q 22 -16 44 0 t 44 0 t 44 0" fill="none" stroke="#8a6a3c" stroke-width="8" stroke-linecap="round" />
+        <path d="M 64 184 q 22 -16 44 0 t 44 0" fill="none" stroke="#b08a52" stroke-width="8" stroke-linecap="round" />
+        <circle cx="278" cy="52" r="12" fill="#f2b05e" />
+      </g>
+      <g class="s5-bag" opacity="0">
+        <path d="M 92 412 L 106 308 L 210 308 L 224 412 Z" fill="none" stroke="#5b8fa8" stroke-width="6" stroke-linejoin="round" />
+        <path d="M 132 308 C 132 268 186 268 186 308" fill="none" stroke="#5b8fa8" stroke-width="6" stroke-linecap="round" />
+        <path d="M 184 308 L 218 280 L 230 308 Z" fill="#f2b05e" opacity="0.9" />
+      </g>
+    </svg>
+    <svg class="s5-mark" viewBox="0 0 300 240" width="300" height="240" aria-hidden="true">
+      <g class="s5-mark-g" fill="#5b8fa8" opacity="0.5">
+        <path d="M 30 200 C 30 120 76 62 148 44 L 148 90 C 110 102 92 128 92 160 L 148 160 L 148 200 Z" />
+        <path d="M 174 200 C 174 120 220 62 292 44 L 292 90 C 254 102 236 128 236 160 L 292 160 L 292 200 Z" />
+      </g>
+    </svg>
+    <div class="s5-l1">别总赶最后一班</div>
+    <div class="s5-l2">偶尔也等等自己</div>
+    <div class="s5-tag">手写便签</div>
+    <div class="s5-dash s5-dash-l"></div>
+    <div class="s5-dash s5-dash-r"></div>
+    <div class="s5-caption-layer caption-layer">
+      <div class="s5-cap s5-cap1">纸袋里有一张手写便签</div>
+      <div class="s5-cap s5-cap2">别总赶最后一班</div>
+      <div class="s5-cap s5-cap3">偶尔也等等自己</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(".s5-rain-g", { y: 0 }, { y: 64, duration: 2.2, ease: "none", repeat: 2 }, 0);
+      tl.fromTo(".s5-mark", { y: 0 }, { y: 14, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0);
+      tl.fromTo(".s5-note", { opacity: 0, y: -36, rotation: -15 }, { opacity: 1, y: 0, rotation: -7, duration: 0.5, ease: "power3.out" }, 0.1);
+      tl.fromTo(".s5-bag", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.34);
+      tl.fromTo(".s5-l1", { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.82);
+      tl.fromTo(".s5-l2", { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.62);
+      tl.fromTo(".s5-tag", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.36, ease: "power2.out" }, 4.92);
+      tl.fromTo(".s5-dash-l", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.32, ease: "power2.out", transformOrigin: "right center" }, 4.92);
+      tl.fromTo(".s5-dash-r", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.32, ease: "power2.out", transformOrigin: "left center" }, 4.92);
+      tl.fromTo(".s5-l2", { scale: 1 }, { scale: 1.05, duration: 0.24, ease: "power2.out", yoyo: true, repeat: 1 }, 5.3);
+      tl.fromTo(".s5-cap1", { opacity: 0 }, { opacity: 1, duration: 0.1, repeat: 1, repeatDelay: 2.37, yoyo: true, ease: "power1.out" }, 0.25);
+      tl.fromTo(".s5-cap2", { opacity: 0 }, { opacity: 1, duration: 0.1, repeat: 1, repeatDelay: 1.6, yoyo: true, ease: "power1.out" }, 2.82);
+      tl.fromTo(".s5-cap3", { opacity: 0 }, { opacity: 1, duration: 0.1, repeat: 1, repeatDelay: 1.6, yoyo: true, ease: "power1.out" }, 4.62);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s5"] = tl;
+    })();
+  </script>
+</template>

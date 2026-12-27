@@ -1,0 +1,212 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "YaHei";
+      src: local("Microsoft YaHei"), local("微软雅黑");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #101a26;
+      color: #f3ead9;
+      font-family: "YaHei", sans-serif;
+    }
+    #root * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .s7-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(1000px 720px at 960px 560px, rgba(242, 176, 94, 0.16), rgba(242, 176, 94, 0) 64%),
+        linear-gradient(180deg, #0c1622 0%, #101a26 56%, #0c1723 100%);
+    }
+    .s7-rain {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .s7-top {
+      position: absolute;
+      left: 0;
+      top: 118px;
+      width: 1920px;
+      text-align: center;
+      font-size: 62px;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: 10px;
+      color: #f3ead9;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    .s7-chip {
+      position: absolute;
+      top: 252px;
+      width: 260px;
+      height: 84px;
+      border-radius: 42px;
+      background: rgba(91, 143, 168, 0.18);
+      border: 3px solid rgba(242, 176, 94, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #f3ead9;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    .s7-chip1 {
+      left: 680px;
+    }
+    .s7-chip2 {
+      left: 980px;
+    }
+    .s7-glow {
+      position: absolute;
+      left: 360px;
+      top: 432px;
+      width: 1200px;
+      height: 330px;
+      background: radial-gradient(closest-side, rgba(242, 176, 94, 0.26), rgba(242, 176, 94, 0));
+    }
+    .s7-stamp {
+      position: absolute;
+      left: 0;
+      top: 466px;
+      width: 1920px;
+      text-align: center;
+      font-size: 136px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: 8px;
+      color: #f2b05e;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    .s7-illo {
+      position: absolute;
+      left: 560px;
+      top: 650px;
+      width: 800px;
+      height: 260px;
+    }
+    .s7-caption-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 84px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      z-index: 9;
+    }
+    .s7-cap {
+      grid-area: 1 / 1;
+      display: inline-block;
+      background: rgba(8, 4, 14, 0.84);
+      color: #ffffff;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 10px 30px;
+      border-radius: 12px;
+      white-space: nowrap;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1920" data-height="1080" data-duration="3.6">
+    <div class="s7-bg"></div>
+    <svg class="s7-rain" viewBox="0 0 1920 1080" width="1920" height="1080" aria-hidden="true">
+      <g class="s7-rain-g" stroke="#5b8fa8" stroke-width="2.4" stroke-linecap="round" opacity="0.34" fill="none">
+        <line x1="90" y1="-90" x2="62" y2="-26" />
+        <line x1="300" y1="-40" x2="272" y2="24" />
+        <line x1="520" y1="-110" x2="492" y2="-46" />
+        <line x1="760" y1="-60" x2="732" y2="4" />
+        <line x1="1020" y1="-100" x2="992" y2="-36" />
+        <line x1="1260" y1="-30" x2="1232" y2="34" />
+        <line x1="1500" y1="-90" x2="1472" y2="-26" />
+        <line x1="1780" y1="-50" x2="1752" y2="14" />
+        <line x1="70" y1="300" x2="42" y2="364" />
+        <line x1="360" y1="380" x2="332" y2="444" />
+        <line x1="620" y1="560" x2="592" y2="624" />
+        <line x1="1840" y1="320" x2="1812" y2="384" />
+        <line x1="1560" y1="420" x2="1532" y2="484" />
+        <line x1="1320" y1="560" x2="1292" y2="624" />
+        <line x1="180" y1="680" x2="152" y2="744" />
+        <line x1="420" y1="780" x2="392" y2="844" />
+        <line x1="880" y1="760" x2="852" y2="824" />
+        <line x1="1120" y1="800" x2="1092" y2="864" />
+        <line x1="1420" y1="760" x2="1392" y2="824" />
+        <line x1="1680" y1="700" x2="1652" y2="764" />
+        <line x1="1860" y1="820" x2="1832" y2="884" />
+        <line x1="240" y1="880" x2="212" y2="944" />
+        <line x1="1600" y1="880" x2="1572" y2="944" />
+        <line x1="760" y1="900" x2="732" y2="964" />
+        <line x1="1220" y1="920" x2="1192" y2="984" />
+      </g>
+    </svg>
+    <div class="s7-top">她走进雨里</div>
+    <div class="s7-chip s7-chip1">末班地铁</div>
+    <div class="s7-chip s7-chip2">雨夜</div>
+    <div class="s7-glow"></div>
+    <div class="s7-stamp">偶尔也等等自己</div>
+    <svg class="s7-illo" viewBox="0 0 800 260" width="800" height="260" aria-hidden="true">
+      <defs>
+        <radialGradient id="s7-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f2b05e" stop-opacity="0.78" />
+          <stop offset="62%" stop-color="#f2b05e" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#f2b05e" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="400" cy="140" r="114" fill="url(#s7-halo)" />
+      <g stroke="#f2b05e" stroke-width="3" stroke-linecap="round" opacity="0.5" fill="none">
+        <line x1="180" y1="60" x2="164" y2="96" />
+        <line x1="300" y1="28" x2="284" y2="64" />
+        <line x1="520" y1="34" x2="504" y2="70" />
+        <line x1="620" y1="70" x2="604" y2="106" />
+        <line x1="240" y1="180" x2="224" y2="216" />
+        <line x1="580" y1="186" x2="564" y2="222" />
+        <line x1="120" y1="150" x2="104" y2="186" />
+        <line x1="690" y1="160" x2="674" y2="196" />
+      </g>
+      <rect x="20" y="238" width="760" height="6" rx="3" fill="#5b8fa8" opacity="0.45" />
+      <g class="s7-girl">
+        <circle cx="424" cy="90" r="12" fill="#0a121b" />
+        <circle cx="400" cy="112" r="24" fill="#0a121b" />
+        <path d="M 366 234 C 366 176 382 142 400 136 C 418 142 434 176 434 234 Z" fill="#0a121b" />
+        <rect x="434" y="176" width="30" height="38" rx="7" fill="#f2b05e" />
+        <path d="M 450 176 C 450 158 470 158 470 176" fill="none" stroke="#d99348" stroke-width="5" stroke-linecap="round" />
+      </g>
+    </svg>
+    <div class="s7-caption-layer caption-layer">
+      <div class="s7-cap s7-cap1">她走进雨里</div>
+      <div class="s7-cap s7-cap2">偶尔也等等自己</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(".s7-rain-g", { y: 0 }, { y: 64, duration: 1.78, ease: "none", repeat: 1 }, 0);
+      tl.fromTo(".s7-illo", { opacity: 0.82 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.02);
+      tl.fromTo(".s7-top", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.1);
+      tl.fromTo(".s7-chip1", { opacity: 0, scale: 0.78 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 0.24);
+      tl.fromTo(".s7-chip2", { opacity: 0, scale: 0.78 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 0.36);
+      tl.fromTo(".s7-glow", { opacity: 0.45 }, { opacity: 0.92, duration: 0.7, ease: "power2.out" }, 0.45);
+      tl.fromTo(".s7-stamp", { opacity: 0, scale: 0.82, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.56, ease: "back.out(1.6)" }, 0.45);
+      tl.fromTo(".s7-girl", { x: -36 }, { x: 44, duration: 3.1, ease: "none" }, 0.25);
+      tl.fromTo(".s7-cap1", { opacity: 0 }, { opacity: 1, duration: 0.1, repeat: 1, repeatDelay: 1.07, yoyo: true, ease: "power1.out" }, 0.25);
+      tl.fromTo(".s7-cap2", { opacity: 0 }, { opacity: 1, duration: 0.1, repeat: 1, repeatDelay: 1.58, yoyo: true, ease: "power1.out" }, 1.52);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s7"] = tl;
+    })();
+  </script>
+</template>
